@@ -5,9 +5,11 @@
 import { DurableObject } from "cloudflare:workers";
 
 const PRINCIPALE = "sabrinamontella02@gmail.com";
-const N = 21, MAXP = 8, MAX_ADMIN = 20;
-// punti di ogni momento (stesso ordine dell'app): massimo MAXC pronostici sui momenti da 1 punto (Comuni)
-const PUNTI = [1,2,5,1,3,2,3,2,1,2,1,5,3,1,2,3,1,1,1,2,2], MAXC = 4;
+const N = 27, MAXP = 8, MAX_ADMIN = 20;
+// punti di ogni momento (stesso ordine dell'app): Comune 1, Raro 2, Epico 5, Leggendario 10.
+// v77 cartella fissa: al massimo 3 Comuni, 3 Rari, 1 Epico e 1 Leggendario (8 in tutto)
+const PUNTI = [1,2,10,1,5,2,5,2,1,2,1,10,5,1,2,5,1,1,1,2,2,1,2,2,5,10,10];
+const LIM = { 1: [3, "massimo 3 Comuni"], 2: [3, "massimo 3 Rari"], 5: [1, "massimo 1 Epico"], 10: [1, "massimo 1 Leggendario"] };
 const SESS_GIORNI = 60;
 const TAVOLE = ["giocatori", "momenti", "serata", "esclusi"];
 
@@ -212,12 +214,13 @@ export class Serata extends DurableObject {
   controllaPronostici(vecchi, nuovi) {
     if (!Array.isArray(nuovi) || nuovi.length !== N || !nuovi.every(v => typeof v === "boolean")) throw new Error("pronostici non validi");
     const cambiati = nuovi.some((v, i) => v !== !!vecchi[i]);
-    if (!cambiati) return;
+    if (!cambiati) return false;
     if (this.serata.finita) throw new Error("serata finita");
     if (!this.serata.scelte_aperte) throw new Error("scelte chiuse");
     if (nuovi.filter(Boolean).length > MAXP) throw new Error("massimo 8 pronostici");
-    if (nuovi.filter((v, i) => v && PUNTI[i] === 1).length > MAXC) throw new Error("massimo 4 Comuni");
+    for (const [pt, [max, msg]] of Object.entries(LIM)) if (nuovi.filter((v, i) => v && PUNTI[i] === +pt).length > max) throw new Error(msg);
     for (let i = 0; i < N; i++) if (this.momenti[i] && nuovi[i] !== !!vecchi[i]) throw new Error("momento già successo");
+    return true;
   }
   pulisciNome(n) {
     n = String(n ?? "");
@@ -257,10 +260,12 @@ export class Serata extends DurableObject {
         if (this.esclusi.has(u.id)) throw new Error("sei stata tolta dalla partita");
         const vecchio = this.giocatori.get(u.id);
         const segni = val.segni;
-        this.controllaPronostici(vecchio ? vecchio.segni : Array(N).fill(false), segni);
+        const cambiati = this.controllaPronostici(vecchio ? vecchio.segni : Array(N).fill(false), segni);
         const g = { id: u.id, nome: vecchio && !regia ? vecchio.nome : this.pulisciNome(val.nome), // il nome si sceglie una volta sola
           avatar: this.pulisciAvatar(val.avatar), cartella: this.pulisciCartella(val.cartella),
-          segni: segni.slice(), aggiornato_at: now() };
+          segni: segni.slice(), aggiornato_at: now(),
+          // v77 spareggio: quando ha cambiato i pronostici l'ultima volta (chi chiude prima passa avanti a pari punti)
+          scelte_at: cambiati || !vecchio ? now() : vecchio.scelte_at || null };
         await this.salvaGiocatore(g);
         return ok(copia(g));
       }
@@ -279,7 +284,7 @@ export class Serata extends DurableObject {
         if (mio) {
           if ("avatar" in val) n.avatar = this.pulisciAvatar(val.avatar);
           if ("cartella" in val) n.cartella = this.pulisciCartella(val.cartella);
-          if ("segni" in val) { this.controllaPronostici(g.segni, val.segni); n.segni = val.segni.slice(); }
+          if ("segni" in val) { if (this.controllaPronostici(g.segni, val.segni)) n.scelte_at = now(); n.segni = val.segni.slice(); }
         } else if (Object.keys(val).some(k => !["nome", "aggiornato_at"].includes(k))) throw new Error("l'admin può solo rinominare");
         n.aggiornato_at = now();
         await this.salvaGiocatore(n);
