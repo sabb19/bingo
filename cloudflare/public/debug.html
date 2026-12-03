@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Cm4LuQpzfW2tTi14Lc+RTV0Q7gLc92PF3cX67+PGmDs=' 'sha256-2wdCtTQ2KWbwoBZpZCAbz1embJyZvB9kZb58jLIyYIw=' 'sha256-hHYWnKDT3jbG41SIcySnCFy1G/i/NLw+cwQTe0WdARM='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' wss://*.workers.dev; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Cm4LuQpzfW2tTi14Lc+RTV0Q7gLc92PF3cX67+PGmDs=' 'sha256-2wdCtTQ2KWbwoBZpZCAbz1embJyZvB9kZb58jLIyYIw=' 'sha256-naHdrQL3eyUug01zqlkZBQK1bKmMg0Ro9TqjmIGJrRk='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' wss://*.workers.dev; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Santa Officina × Game Awards (debug)</title>
@@ -1031,6 +1031,10 @@ body:has(> .full:not([hidden])){overflow:hidden}
 /* v77 contatori per rarità sotto la barra */
 .cm-tipi{display:inline-flex;gap:8px;margin-left:auto}
 .cm-tipi .cm-ct{font-weight:600}
+
+/* v77 quante card di quella rarità hai già scelto, sotto le stelline */
+#card .cell .qt{position:absolute;top:30px;right:10px;font:600 10px/1 "Geist Mono",ui-monospace,monospace;letter-spacing:.06em;opacity:.55;pointer-events:none}
+#card .cell .qt.pieno{opacity:.9}
 </style>
 </head>
 <body>
@@ -1531,7 +1535,7 @@ function render(){
   me.cartella.forEach((m,i)=>{
     const seg=!!me.segni[m],cf=live.has(m);
     const cls="cell"+(seg&&cf?" on lock":"")+(seg&&!cf?" wait":"")+(!seg&&cf?" miss":"");
-    const cmf=!seg&&!cf&&aperte&&!finita&&pieno(me.segni,m);const key=cls+"|"+m+(cmf?"|f":"");
+    const cmf=!seg&&!cf&&aperte&&!finita&&pieno(me.segni,m);const qn=aperte&&!finita&&!cf?nTipo(me.segni,PUNTI[m]):-1;const key=cls+"|"+m+(cmf?"|f":"")+"|"+qn;
     if(reuse){const o=card.children[i];if(o.dataset.k===key)return;o.remove();}
     const b=document.createElement("button");b.type="button";b.dataset.k=key;
     b.className=cls;
@@ -1539,11 +1543,11 @@ function render(){
     b.setAttribute("aria-label",MOMENTI[m]+", "+PUNTI[m]+(PUNTI[m]===1?" punto":" punti")+(seg&&cf?", indovinato":seg?", tuo pronostico":cf?", già successo":""));
     const n=document.createElement("span");n.className="n p"+TIER[PUNTI[m]];n.textContent=(seg&&cf?"PRESO +":"+")+PUNTI[m];
     const t=document.createElement("span");t.className="t";if(seg&&cf){const h=document.createElement("span");h.className="hls";h.textContent=MOMENTI[m];t.append(h)}else t.textContent=MOMENTI[m];
-    b.append(n,t);if(cmf)b.classList.add("cm-full");b.dataset.r=TIER[PUNTI[m]];{const k=document.createElement("i");k.className="rk";k.textContent=RARITA[PUNTI[m]];b.insertBefore(k,t)}b.addEventListener("click",()=>tap(m));card.insertBefore(b,card.children[i]||null);
+    b.append(n,t);if(qn>=0){const q=document.createElement("span");q.className="qt"+(qn>=LIM[PUNTI[m]]?" pieno":"");q.textContent=qn+"/"+LIM[PUNTI[m]];q.setAttribute("aria-hidden","true");b.append(q)}if(cmf)b.classList.add("cm-full");b.dataset.r=TIER[PUNTI[m]];{const k=document.createElement("i");k.className="rk";k.textContent=RARITA[PUNTI[m]];b.insertBefore(k,t)}b.addEventListener("click",()=>tap(m));card.insertBefore(b,card.children[i]||null);
   });
   const all=players.filter(p=>p.id!==me.id).concat([me]);const cl=classifica(all);const pos=cl.findIndex(x=>x.p===me);const mine=cl[pos];
   $("pt").textContent=mine.pt;$("ptt").textContent=mine.pt===1?"punto":"punti";
-  const sg=$("segs");sg.textContent="";for(let k=0;k<MAXP;k++){const q=document.createElement("i");if(k<st.conf)q.className="ok";else if(k<mine.scelti)q.className="on";if(lastScelti>=0&&mine.scelti>lastScelti&&k===mine.scelti-1)q.classList.add("nw");sg.append(q)}lastScelti=mine.scelti;{$("xpt").innerHTML="";const a=document.createElement("span");a.textContent=mine.scelti+"/"+MAXP+" scelti";$("xpt").append(a);const w=document.createElement("span");w.className="cm-tipi";[1,2,5,10].forEach(pt=>{const nc=nTipo(me.segni,pt);const c=document.createElement("span");c.className="cm-ct"+(nc>=LIM[pt]?" pieno":"");c.textContent=RARITA_PL[pt].charAt(0)+" "+nc+"/"+LIM[pt];c.title=RARITA_PL[pt]+" "+nc+" su "+LIM[pt];w.append(c)});$("xpt").append(w)}
+  const sg=$("segs");sg.textContent="";for(let k=0;k<MAXP;k++){const q=document.createElement("i");if(k<st.conf)q.className="ok";else if(k<mine.scelti)q.className="on";if(lastScelti>=0&&mine.scelti>lastScelti&&k===mine.scelti-1)q.classList.add("nw");sg.append(q)}lastScelti=mine.scelti;{$("xpt").innerHTML="";const a=document.createElement("span");a.textContent=mine.scelti+"/"+MAXP+" scelti";$("xpt").append(a)}
   const h=$("howto");h.classList.toggle("closed",!aperte||finita);
   h.hidden=aperte&&!finita;h.innerHTML=finita?"<b>Serata finita!</b> Sei <b>"+(pos+1)+"°</b> con "+mine.pt+(mine.pt===1?" punto.":" punti."):aperte?"Scegli <b>"+MAXP+" momenti</b> che secondo te succederanno stasera: 3 Comuni, 3 Rari, 1 Epico e 1 Leggendario. Quando un momento succede non si può più cambiare.":"<b>Scelte chiuse.</b> Ora guarda lo show.";
   $("rank").innerHTML="<b>"+(pos+1)+"°</b> su "+all.length+" · "+st.conf+(st.conf===1?" indovinato":" indovinati");
