@@ -1032,6 +1032,16 @@ body:has(> .full:not([hidden])){overflow:hidden}
 #card .cell .rk{display:block!important}
 #card .cell[data-r="5"] .rk{color:var(--m)}
 #card .cell.wait .rk,#card .cell.on .rk,#card .cell.wait[data-r="5"] .rk{color:#FFFFFF99}
+/* v79 (4/12) evidenziatore più sottile ovunque; card scelta = frase sottolineata in verde (evidenziatore), punti in verde */
+.hl{background:linear-gradient(transparent 80%,var(--v) 80%,var(--v) 90%,transparent 90%)!important}
+.pg-t .hl,.r-ttl .hl{background:linear-gradient(transparent 79%,var(--v) 79%,var(--v) 86%,transparent 86%)!important}
+.who .hl,.acc-hero .hl,.acc-hero h2 .hl{background:none!important}
+.hls{background:linear-gradient(transparent 80%,#1BA40C 80%,#1BA40C 90%,transparent 90%)}
+#card .cell.wait{background:var(--s)!important;color:#000!important;box-shadow:none!important}
+#card .cell.wait::after{display:none!important}
+#card .cell.wait .n,#card .cell.wait[data-r="5"] .n{background:#1BA40C!important;color:#fff!important}
+#card .cell.wait .rk,#card .cell.wait[data-r="5"] .rk{color:var(--m)!important}
+#card .cell.wait .t{text-decoration:underline;text-decoration-color:#1BA40C;text-decoration-thickness:2.5px;text-underline-offset:3px;text-decoration-skip-ink:none}
 </style>
 </head>
 <body>
