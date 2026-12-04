@@ -109,6 +109,13 @@ export class Serata extends DurableObject {
     if (!s || s.exp < Date.now()) return null;
     return s;
   }
+  troppe(id) {
+    const ora = Date.now(), f = this.freno || (this.freno = new Map());
+    let x = f.get(id);
+    if (!x || ora - x.t > 10e3) { x = { t: ora, n: 0 }; f.set(id, x); }
+    if (f.size > 5000) for (const [k, v] of f) if (ora - v.t > 10e3) f.delete(k);
+    return ++x.n > 40; // al massimo 40 richieste ogni 10 secondi per persona
+  }
   isRegia(u) { return !!u && this.admin.some(a => a.email === u.email); }
   isPrincipale(u) { return !!u && this.admin.some(a => a.email === u.email && a.principale); }
 
@@ -148,13 +155,18 @@ export class Serata extends DurableObject {
       if (!u) return err("non sei collegata: rifai l'accesso", 401);
       if (p === "/api/live") {
         if (req.headers.get("upgrade") !== "websocket") return err("serve un websocket", 426);
+        // v79 audit: la diretta si apre solo dalle pagine del bingo (niente siti esterni che usano la sessione di chi gioca)
+        const og = req.headers.get("origin");
+        if (og && og !== url.origin) return err("origine non permessa", 403);
         const pair = new WebSocketPair();
         this.ctx.acceptWebSocket(pair[1]);
-        pair[1].serializeAttachment({ id: u.id, regia: this.isRegia(u), tv: url.searchParams.get("tv") === "1", sub: [] });
+        pair[1].serializeAttachment({ id: u.id, regia: this.isRegia(u), tv: this.isRegia(u) && url.searchParams.get("tv") === "1", sub: [] }); // v79 audit: lo schermo TV solo per gli admin
         return new Response(null, { status: 101, webSocket: pair[0] });
       }
       if (req.method !== "POST") return err("metodo non permesso", 405);
       if (req.headers.get("x-bingo") !== "1") return err("richiesta non valida", 403); // niente invii da altri siti
+      // v79 audit: freno per chi manda troppe richieste (un telefono normale ne fa poche al minuto; l'admin non ha freni)
+      if (!this.isRegia(u) && this.troppe(u.id)) return err("troppe richieste, aspetta qualche secondo", 429);
       const body = await req.json();
       if (p === "/api/q") return await this.query(u, body);
       if (p === "/api/rpc") return await this.rpc(u, body.n, body.arg || {});

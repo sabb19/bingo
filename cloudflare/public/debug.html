@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Cm4LuQpzfW2tTi14Lc+RTV0Q7gLc92PF3cX67+PGmDs=' 'sha256-2wdCtTQ2KWbwoBZpZCAbz1embJyZvB9kZb58jLIyYIw=' 'sha256-ww6WxqwDrOLWg+Ha0J8CTLrD1DJfJc0JvUiVrCHX8vw='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' wss://*.workers.dev; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Cm4LuQpzfW2tTi14Lc+RTV0Q7gLc92PF3cX67+PGmDs=' 'sha256-2wdCtTQ2KWbwoBZpZCAbz1embJyZvB9kZb58jLIyYIw=' 'sha256-t/JqwyhDxOmGsybOsgaL5ZgGo2W9pZnohmPCb4zW4zE='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' wss://*.workers.dev; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Santa Officina × Game Awards (debug)</title>
@@ -224,6 +224,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .albo li i{font-style:normal;font-family:var(--px);font-weight:400;font-size:.55em;opacity:.7}
 .albo li small{font-family:var(--px);font-size:.45em;opacity:.7}
 .albo .empty{font-size:clamp(13px,1vw,18px);color:var(--m)}
+#tv-mom li.empty,#tv-mom li.empty:first-child{all:unset;display:block;margin-top:.6vw;font-size:clamp(13px,1vw,18px);line-height:1.4;color:var(--m)}
 .scr-foot{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--m);align-items:center}
 .scr-foot button{border:0;background:none;color:var(--m);text-decoration:underline;text-underline-offset:3px;font-size:13px;padding:0}
 .bigwin{position:fixed;inset:0;z-index:45;background:var(--l);color:var(--n);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2vw;text-align:center;padding:24px}
@@ -1225,7 +1226,7 @@ document.querySelectorAll(".op-st").forEach(setup);theme();
   </form>
 </section>
 
-<div class="wrap" id="game" hidden lang="it">
+<div class="wrap" id="game" hidden lang="it" role="main">
   <section class="tab" id="tab-bingo" role="tabpanel" aria-labelledby="tb-bingo">
     <header class="pgh"><p class="ey"><span class="hd-st" data-st="aperte"><i aria-hidden="true"></i><span class="hd-stt">SCELTE APERTE</span></span></p><h2 class="pg-t">I tuoi <span class="hl">pronostici</span>.</h2></header>
     <div class="who">
@@ -1236,7 +1237,7 @@ document.querySelectorAll(".op-st").forEach(setup);theme();
     <div class="xp"><span id="xpt">0/8 scelti</span></div>
     <p class="rank" id="rank">&nbsp;</p>
     <p class="howto" id="howto"></p>
-    <div class="card" id="card" role="grid" aria-label="Cartella del bingo"></div>
+    <div class="card" id="card" role="group" aria-label="Cartella del bingo"></div>
     <div class="legend"><span><i class="lg-wait"></i>tuo pronostico</span><span><i class="lg-on"></i>indovinato</span><span><i class="lg-miss"></i>successo, non scelto</span></div>
   </section>
   <section class="tab" id="tab-rank" role="tabpanel" aria-labelledby="tb-rank" hidden>
@@ -1297,10 +1298,10 @@ document.querySelectorAll(".op-st").forEach(setup);theme();
     <div id="tv-board"></div>
     <div class="scr-foot"><button id="sc-out" type="button">Esci dallo schermo</button></div>
   </div>
-  <aside class="scr-side">
+  <div class="scr-side" role="complementary" aria-label="QR e momenti successi">
     <div class="join" id="tv-join"><p>Inquadra e gioca</p><div class="qr" id="qr"></div></div>
     <div class="albo"><h3>È successo</h3><ol id="tv-mom"></ol></div>
-  </aside>
+  </div>
 </section>
 <div class="tvc" id="tv-goty" hidden role="region" aria-label="Il GOTY della sala" aria-live="polite"></div>
 <div class="pv-bar" id="pv-bar" hidden role="toolbar" aria-label="Prova schermate"><b>PROVA</b><span id="pv-n"></span><button type="button" id="pv-next">Avanti &rarr;</button><button type="button" id="pv-esci">Esci</button></div>
@@ -1881,7 +1882,7 @@ function tvRender(){
     if(cl.length>3){const ol=document.createElement("ol");ol.className="tv-rank tv-rest";cl.slice(3,11).forEach((x,i)=>ol.append(riga(x,i+3,false)));bd.append(ol)}
   }else tvGoty(bd); // v79: durante la serata la classifica è una sorpresa, in TV vanno i GOTY della sala
   const mo=$("tv-mom");mo.textContent="";
-  if(!live.size){const p=document.createElement("p");p.className="empty";p.textContent="Ancora niente. Il primo momento confermato compare qui.";mo.append(p)}
+  if(!live.size){const p=document.createElement("li");p.className="empty";p.textContent="Ancora niente. Il primo momento confermato compare qui.";mo.append(p)}
   [...live].forEach(i=>{const li=document.createElement("li");const a=document.createElement("i");a.textContent="+"+PUNTI[i];const t=document.createElement("span");t.textContent=MOMENTI[i];
     const c=document.createElement("small");c.textContent=players.filter(p=>p.segni&&p.segni[i]).length+" ✓";li.append(a,t,c);mo.append(li)});
 }
@@ -2132,7 +2133,7 @@ $("ad-yes").addEventListener("click",async()=>{$("ad-conf").hidden=true;const {e
 let qrDone=false;
 function qr(){if(qrDone)return;const box=$("qr");const url=location.origin+location.pathname.replace(/debug\.html$/,"");
   if(typeof QRCode==="undefined"){box.innerHTML='<p class="qr-miss">QR non disponibile: condividi il link della pagina.</p>';return}
-  new QRCode(box,{text:url,width:512,height:512,colorDark:"#000000",colorLight:"#FFFFFF",correctLevel:QRCode.CorrectLevel.M});qrDone=true}
+  new QRCode(box,{text:url,width:512,height:512,colorDark:"#000000",colorLight:"#FFFFFF",correctLevel:QRCode.CorrectLevel.M});box.setAttribute("role","img");box.setAttribute("aria-label","QR code per entrare nel bingo: "+url);box.querySelectorAll("img,canvas").forEach(e=>{e.alt="";e.setAttribute("aria-hidden","true")});qrDone=true}
 function route(){
   const on=isRegia()&&!!user;$("screen").hidden=!on;
   const ad=isAdmin()&&!!user;$("admin").hidden=!ad;$("tabbar").hidden=on||ad||$("game").hidden;
