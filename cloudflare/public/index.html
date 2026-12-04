@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Ikb4D82T6rH4WH91+zbKyti07926n3mFhCddckwy6tM=' 'sha256-YnGxCUmZgdJKWdzPbOhsxjkhxal/4YFSXfBRkNgUWA4='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' wss://*.workers.dev; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Ikb4D82T6rH4WH91+zbKyti07926n3mFhCddckwy6tM=' 'sha256-+eQwe359WQumVJFyi8ljsUEz5oi2Kkfr1ucWDogCoTw='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' wss://*.workers.dev; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Santa Officina × Game Awards</title>
@@ -1185,6 +1185,44 @@ html,body{background:#0B0B0D!important}
 /* il logo non si ricolora: lo appoggiamo su un cartoncino chiaro */
 .scr-head .so img,.tvc .tag img{background:#F4F1EA;padding:6px;border-radius:6px;box-sizing:content-box}
 
+/* v80b (4/12): stile "nero + filo": superfici quasi nere con un filo sottile, neon verde che gira attorno alle card scelte, tab bar con accento verde, niente bianco come accento */
+@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
+:root{--s:#111113!important;--s2:#0E0E10!important}
+.who,#tab-acc .acc-hero,.acc-stats div,.acc-list button,.passi li,.gv-c,.gv-r,.gv-tag,.adm-box,.confirm,.erow,.tab .empty,.my-rank li,.my-mom li,.feed li,.duel,.lg-card,.lp,.steps li,.sheet .box,.strip button,.chips button,.seg,.podio .step,.podio-m .st,.tv-rank li,.albo li,.fig,.howto.closed,.field input,#who-av{box-shadow:inset 0 0 0 1px #26262B}
+.gv-c.sel,.gv-c[aria-pressed="true"]{box-shadow:inset 0 0 0 1.5px #1BA40C!important}
+/* pulsanti grandi: niente bianco */
+.cta{background:#111113!important;color:#F4F1EA!important;box-shadow:inset 0 0 0 1px #26262B!important}
+.reg .cta .arr,.intro .cta .arr,.cta .arr{color:#0B0B0D!important}
+.passi li>b{background:#1C1C20!important;color:#F4F1EA!important;box-shadow:inset 0 0 0 1px #2E2E34!important}
+.fig{--n:#0B0B0D!important;--s:#111113!important;--c:#F4F1EA!important;--m:#9A978F!important;--l:#F4F1EA!important;background:#111113!important;color:#F4F1EA!important;box-shadow:inset 0 0 0 1px #26262B}
+.fig .rg{filter:invert(1) brightness(.45)}
+.fig .bol{background:#1BA40C!important;color:#0B0B0D!important}
+.strip button[aria-pressed="true"]{box-shadow:inset 0 0 0 2px #1BA40C!important}
+.sw button[aria-pressed="true"]{box-shadow:0 0 0 2px #0B0B0D,0 0 0 4px #1BA40C!important}
+/* tab bar */
+.tabbar{background:#111113!important;box-shadow:inset 0 0 0 1px #26262B,0 10px 30px #000c!important}
+.tabbar button[aria-selected="true"]{background:#1BA40C1F!important;color:#1BA40C!important;box-shadow:inset 0 0 0 1px #1BA40C66!important}
+.tabbar button[aria-selected="true"] *{color:#1BA40C!important;stroke:#1BA40C}
+.tabbar button[aria-selected="true"] .ic{background:transparent!important;color:#1BA40C!important}
+/* punti bianchi, linea continua che avanza */
+.who .lines b{color:#F4F1EA!important}
+#segs.segs{display:block!important;position:relative;height:4px!important;border-radius:2px!important;background:#26262B!important;overflow:hidden!important;gap:0!important}
+#segs.segs i{display:none!important}
+#segs.segs::after{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--fill,0%);background:#1BA40C;border-radius:2px;transition:width .45s cubic-bezier(.2,.8,.2,1)}
+#segs.segs::before{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--ok,0%);background:#7CFF6B;border-radius:2px;z-index:1}
+/* card */
+#tab-bingo #card .cell{background:#111113!important;box-shadow:inset 0 0 0 1px #26262B!important;color:#F4F1EA!important;overflow:visible!important}
+#tab-bingo #card .cell .n{background:#1C1C20!important;color:#F4F1EA!important}
+#tab-bingo #card .cell.wait,#tab-bingo #card .cell.on{background:#111113!important;box-shadow:inset 0 0 0 1px #1BA40C40!important;color:#F4F1EA!important}
+#tab-bingo #card .cell.wait::before,#tab-bingo #card .cell.on::before,#tab-bingo #card .cell.wait::after,#tab-bingo #card .cell.on::after{display:none!important;content:none!important}
+#tab-bingo #card .cell.wait .n,#tab-bingo #card .cell.on .n{background:#1BA40C!important;color:#fff!important}
+#tab-bingo #card .cell.wait .rk,#tab-bingo #card .cell.on .rk{color:#9A978F!important}
+#tab-bingo #card .cell .nw{display:none;position:absolute;inset:0;border-radius:inherit;pointer-events:none;filter:drop-shadow(0 0 3px #1BA40C) drop-shadow(0 0 7px #1BA40C)}
+#tab-bingo #card .cell.wait .nw,#tab-bingo #card .cell.on .nw{display:block;animation:neonOn .9s steps(1,end) both!important}
+#tab-bingo #card .cell .nw i{position:absolute;inset:0;border-radius:inherit;padding:2px;background:conic-gradient(from var(--a),transparent 0deg,transparent 200deg,#1BA40C 290deg,#9DFF8F 352deg,transparent 360deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);animation:giro 5s linear infinite!important}
+@keyframes giro{to{--a:360deg}}
+@keyframes neonOn{0%{opacity:0}10%{opacity:1}18%{opacity:.15}26%{opacity:1}34%{opacity:.3}46%{opacity:1}100%{opacity:1}}
+@media (prefers-reduced-motion:reduce){#tab-bingo #card .cell .nw,#tab-bingo #card .cell .nw i{animation:none!important}}
 </style>
 </head>
 <body>
@@ -1711,11 +1749,11 @@ function render(){
     b.setAttribute("aria-label",MOMENTI[m]+", "+PUNTI[m]+(PUNTI[m]===1?" punto":" punti")+(seg&&cf?", indovinato":seg?", tuo pronostico":cf?", già successo":""));
     const n=document.createElement("span");n.className="n p"+TIER[PUNTI[m]];n.textContent=(seg&&cf?"PRESO +":"+")+PUNTI[m];
     const t=document.createElement("span");t.className="t";if(seg&&cf){const h=document.createElement("span");h.className="hls";h.textContent=MOMENTI[m];t.append(h)}else t.textContent=MOMENTI[m];
-    b.append(n,t);if(cmf)b.classList.add("cm-full");b.dataset.r=TIER[PUNTI[m]];{const k=document.createElement("i");k.className="rk";k.textContent=RARITA[PUNTI[m]];b.insertBefore(k,t)}b.addEventListener("click",()=>tap(m));card.insertBefore(b,card.children[i]||null);
+    b.append(n,t);{const nw=document.createElement("span");nw.className="nw";nw.setAttribute("aria-hidden","true");nw.append(document.createElement("i"));b.append(nw)}if(cmf)b.classList.add("cm-full");b.dataset.r=TIER[PUNTI[m]];{const k=document.createElement("i");k.className="rk";k.textContent=RARITA[PUNTI[m]];b.insertBefore(k,t)}b.addEventListener("click",()=>tap(m));card.insertBefore(b,card.children[i]||null);
   });
   const all=players.filter(p=>p.id!==me.id).concat([me]);const cl=classifica(all);const pos=cl.findIndex(x=>x.p===me);const mine=cl[pos];
   $("pt").textContent=mine.pt;$("ptt").textContent=mine.pt===1?"punto":"punti";
-  const sp=spesi(me.segni),spOk=(me.segni||[]).reduce((a,v,i)=>a+(v&&live.has(i)?PUNTI[i]:0),0);const sg=$("segs");sg.textContent="";for(let k=0;k<BUDGET;k++){const q=document.createElement("i");if(k<spOk)q.className="ok";else if(k<sp)q.className="on";sg.append(q)}lastScelti=mine.scelti;{$("xpt").innerHTML="";const a=document.createElement("span");a.textContent=sp+"/"+BUDGET+" coin · ne restano "+(BUDGET-sp);const b=document.createElement("span");b.textContent=mine.scelti+"/"+MAXP+" momenti";$("xpt").append(a,b)}
+  const sp=spesi(me.segni),spOk=(me.segni||[]).reduce((a,v,i)=>a+(v&&live.has(i)?PUNTI[i]:0),0);const sg=$("segs");sg.style.setProperty("--fill",(sp/BUDGET*100)+"%");sg.style.setProperty("--ok",(spOk/BUDGET*100)+"%");lastScelti=mine.scelti;{$("xpt").innerHTML="";const a=document.createElement("span");a.textContent=sp+"/"+BUDGET+" coin · ne restano "+(BUDGET-sp);const b=document.createElement("span");b.textContent=mine.scelti+"/"+MAXP+" momenti";$("xpt").append(a,b)}
   const h=$("howto");h.classList.toggle("closed",!aperte||finita);
   h.hidden=aperte&&!finita;h.innerHTML=finita?"<b>Serata finita!</b> Sei <b>"+(pos+1)+"°</b> con "+mine.pt+(mine.pt===1?" punto.":" punti."):aperte?"Hai <b>"+BUDGET+" coin</b>: ogni momento costa quanto vale. Scegline fino a "+MAXP+". Quando un momento succede non si può più cambiare.":"<b>Scelte chiuse.</b> Ora guarda lo show.";
   $("rank").innerHTML=finita?"<b>"+(pos+1)+"°</b> su "+all.length+" · "+st.conf+(st.conf===1?" indovinato":" indovinati"):"<b>"+st.conf+"</b> "+(st.conf===1?"indovinato":"indovinati"); // v79 classifica a sorpresa: la posizione si scopre a fine serata
