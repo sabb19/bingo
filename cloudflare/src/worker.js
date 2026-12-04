@@ -12,9 +12,9 @@ const PUNTI = [1,2,10,1,5,2,5,2,1,2,1,10,5,1,2,5,1,1,1,2,2,1,2,2,5,10,10];
 const LIM = { 1: [3, "massimo 3 Comuni"], 2: [3, "massimo 3 Rari"], 5: [1, "massimo 1 Epico"], 10: [1, "massimo 1 Leggendario"] };
 const SESS_GIORNI = 60;
 const TAVOLE = ["giocatori", "momenti", "serata", "esclusi", "goty", "gotyv"];
-// v79 "I GOTY della sala": 8 premi dei TGA 2026, il pubblico vota un candidato per premio (stesso ordine dell'app).
+// v79 "Il GOTY della sala": il Game of the Year dei TGA 2026, il pubblico vota un candidato per premio (stesso ordine dell'app).
 // Qui serve solo quanti candidati ha ogni premio, per controllare i voti.
-const GOTY_N = [6, 5, 5, 5, 5, 6, 5, 5];
+const GOTY_N = [6]; // solo il Game of the Year (lei 4/12)
 const gotyVuoto = () => Array(GOTY_N.length).fill(-1);
 
 export default {
