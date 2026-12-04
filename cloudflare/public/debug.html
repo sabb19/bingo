@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Cm4LuQpzfW2tTi14Lc+RTV0Q7gLc92PF3cX67+PGmDs=' 'sha256-2wdCtTQ2KWbwoBZpZCAbz1embJyZvB9kZb58jLIyYIw=' 'sha256-d4ymRCqQ1UBVEUixxYADVstl/DspRAAPBUOBNs4U6hw='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' wss://*.workers.dev; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Cm4LuQpzfW2tTi14Lc+RTV0Q7gLc92PF3cX67+PGmDs=' 'sha256-2wdCtTQ2KWbwoBZpZCAbz1embJyZvB9kZb58jLIyYIw=' 'sha256-JLNzA4dHvgi1fzzq8Oh2aUmkk8sd6OoWHFtJreC0aJo='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' wss://*.workers.dev; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Santa Officina × Game Awards (debug)</title>
@@ -224,6 +224,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .albo li i{font-style:normal;font-family:var(--px);font-weight:400;font-size:.55em;opacity:.7}
 .albo li small{font-family:var(--px);font-size:.45em;opacity:.7}
 .albo .empty{font-size:clamp(13px,1vw,18px);color:var(--m)}
+#tv-mom li.empty,#tv-mom li.empty:first-child{all:unset;display:block;margin-top:.6vw;font-size:clamp(13px,1vw,18px);line-height:1.4;color:var(--m)}
 .scr-foot{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--m);align-items:center}
 .scr-foot button{border:0;background:none;color:var(--m);text-decoration:underline;text-underline-offset:3px;font-size:13px;padding:0}
 .bigwin{position:fixed;inset:0;z-index:45;background:var(--l);color:var(--n);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2vw;text-align:center;padding:24px}
@@ -1027,6 +1028,127 @@ body:has(> .full:not([hidden])){overflow:hidden}
 /* v76 niente retino sulle card */
 #card .cell:not(.wait):not(.on){background-image:none}
 #card .cell:not(.wait):not(.on) .n{box-shadow:none}
+
+/* v78 nome della rarità scritto piccolo sotto i punti (come v63); niente contatori */
+#card .cell .rk{display:block!important}
+#card .cell[data-r="5"] .rk{color:var(--m)}
+#card .cell.wait .rk,#card .cell.on .rk,#card .cell.wait[data-r="5"] .rk{color:#FFFFFF99}
+/* v79 (4/12) evidenziatore più sottile ovunque; card scelta = frase sottolineata in verde (evidenziatore), punti in verde */
+.hl{background:linear-gradient(transparent 80%,var(--v) 80%,var(--v) 90%,transparent 90%)!important}
+.pg-t .hl,.r-ttl .hl{background:linear-gradient(transparent 79%,var(--v) 79%,var(--v) 86%,transparent 86%)!important}
+.who .hl,.acc-hero .hl,.acc-hero h2 .hl{background:none!important}
+.hls{background:linear-gradient(transparent 80%,#1BA40C 80%,#1BA40C 90%,transparent 90%)}
+#card .cell.wait{background:var(--s)!important;color:#000!important;box-shadow:none!important}
+#card .cell.wait::after{display:none!important}
+#card .cell.wait .n,#card .cell.wait[data-r="5"] .n{background:#1BA40C!important;color:#fff!important}
+#card .cell.wait .rk,#card .cell.wait[data-r="5"] .rk{color:var(--m)!important}
+#card .cell.wait .t{text-decoration:underline;text-decoration-color:#1BA40C;text-decoration-thickness:2.5px;text-underline-offset:3px;text-decoration-skip-ink:none}
+/* v79 I GOTY della sala (scheda Vota / Risultati, admin, schermo TV) */
+.gv{--gold:#1BA40C;color:#000;position:relative;padding-bottom:10px}
+.gv .pgh{margin-top:24px}
+.gv-sub{margin:12px 0 0;font-size:14px;line-height:1.4;color:var(--m)}
+.gv-foot{margin:14px 0 0;font-size:12.5px;line-height:1.4;color:var(--m)}
+.gv h3{margin:30px 0 10px}
+.gv-cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+.gv-c{position:relative;border:0;padding:0;margin:0;border-radius:14px;overflow:hidden;background:var(--s);color:#000;text-align:left;font:inherit;cursor:pointer}
+.gv-c img,.gv-c .gv-nofoto{display:block;width:100%;aspect-ratio:2/1;object-fit:cover}
+.gv-c .nm{display:block;padding:10px 11px 12px;font:700 13.5px/1.15 Geist,sans-serif;letter-spacing:-.01em;min-height:44px}
+.gv-c.sel{background:#1BA40C1f;box-shadow:inset 0 0 0 2px var(--gold)}
+.gv-c .bd{position:absolute;top:8px;left:8px;background:var(--gold);color:#fff;font:800 9px/1 Geist,sans-serif;letter-spacing:.1em;text-transform:uppercase;padding:5px 7px;border-radius:20px}
+.gv-c:active{transform:scale(.98)}
+.gv-c .gv-nofoto,.gv-hero .gv-nofoto{display:flex}
+.gv-nofoto{display:flex;align-items:center;justify-content:center;text-align:center;padding:8px;background:radial-gradient(circle,#0000001c 1.1px,transparent 1.3px) 0 0/6px 6px,#E4E4E4;color:#0000004d;font:900 34px/1 Geist,sans-serif;letter-spacing:-.04em;overflow:hidden}
+.gv-back{display:inline-block;margin-top:20px;padding:0;border:0;background:none;font:700 10.5px/1 Geist,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--m);cursor:pointer}
+.gv-back+.pgh{margin-top:12px}
+.gv-l{display:flex;flex-direction:column;gap:8px;margin-top:22px}
+.gv-r{display:grid;grid-template-columns:76px 1fr auto;gap:12px;align-items:center;width:100%;border:0;margin:0;background:var(--s);border-radius:14px;padding:8px 14px 8px 8px;text-align:left;font:inherit;color:#000;cursor:pointer}
+.gv-r .th{width:76px;height:38px;border-radius:7px;object-fit:cover;background:#fff;overflow:hidden}
+.gv-r .th.gv-nofoto{font-size:15px;padding:3px}
+.gv-r .th.vuoto{display:flex;align-items:center;justify-content:center;color:var(--m);font:700 18px Geist,sans-serif}
+.gv-r .cn{display:block;font:700 14.5px/1.15 Geist,sans-serif}
+.gv-r small{display:block;margin-top:4px;font:600 11.5px/1.2 Geist,sans-serif;color:var(--m)}
+.gv-r small b{color:#000;font-weight:700}
+.gv-r .go{font:700 9.5px/1 Geist,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:#000;padding:6px 9px;border-radius:20px}
+.gv-r .go.no{background:transparent;color:var(--m);padding:0}
+.gv-r.attesa{background:transparent;box-shadow:inset 0 0 0 1px #0000001f;cursor:default}
+.gv-r.attesa .th{background:var(--s);display:flex;align-items:center;justify-content:center}
+.gv-r.attesa .th i{width:8px;height:8px;border-radius:50%;background:#0000002e}
+.gv-r.attesa .cn{color:#4D4D4D}
+.gv-r.aperta{background:#1BA40C1f;box-shadow:inset 0 0 0 1.5px var(--gold)}
+.gv-hero{position:relative;margin-top:20px;border-radius:18px;overflow:hidden;background:var(--s);box-shadow:inset 0 0 0 2px var(--gold)}
+.gv-hero img,.gv-hero .gv-nofoto{display:block;width:100%;aspect-ratio:2/1;object-fit:cover}
+.gv-hero .cap{padding:12px 14px 14px}
+.gv-hero .cap span{font:800 9.5px/1 Geist,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.gv-hero .cap b{display:block;margin-top:6px;font:900 24px/1 Geist,sans-serif;letter-spacing:-.04em}
+.gv-mio{margin-top:22px}
+.gv-mio .gv-nofoto{display:flex;font-size:60px}
+.gv-hero .pc{position:absolute;top:12px;right:12px;background:#fff;padding:8px 10px;border-radius:12px;font:900 30px/1 Geist,sans-serif;letter-spacing:-.04em;color:#000}
+.gv-res{display:flex;flex-direction:column;gap:12px;margin-top:18px}
+.gv-x .top{display:flex;justify-content:space-between;gap:10px;font:700 14px/1.2 Geist,sans-serif}
+.gv-x .top i{font-style:normal;font:700 12px/1 "Geist Mono",monospace;color:var(--m)}
+.gv-x .b{height:6px;border-radius:3px;background:#0000000f;margin-top:6px;overflow:hidden}.gv-x .b u{display:block;height:100%;background:#00000040;border-radius:3px}
+.gv-x.me .top span::after{content:"IL TUO VOTO";display:block;margin-top:5px;font:800 8.5px/1 Geist,sans-serif;letter-spacing:.1em;color:var(--gold)}
+.gv-tag{display:flex;gap:10px;align-items:center;margin-top:18px;padding:13px 14px;border-radius:14px;background:var(--s);font:600 13.5px/1.35 Geist,sans-serif;color:var(--m)}
+.gv-tag b{color:#000}
+.gv-tag .tr{flex:none;width:30px;height:30px;border-radius:50%;background:#000;color:#fff;display:flex;align-items:center;justify-content:center;font:900 14px Geist,sans-serif}
+/* admin */
+.adm-goty{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.adm-goty li{background:var(--n);border-radius:12px;padding:10px 12px;box-shadow:inset 0 0 0 1px #0000001a}
+.adm-goty li.ora{box-shadow:inset 0 0 0 2px #1BA40C}
+.adm-goty .hd{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center}
+.adm-goty .hd b{font-weight:800;font-size:15px}
+.adm-goty .hd small{grid-column:1;color:var(--m);font-size:12px}
+.adm-goty .hd .btn{grid-column:2;grid-row:1/3;padding:9px 12px;font-size:12px;white-space:nowrap}
+.adm-goty .uf{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px}
+.adm-goty .uf small{width:100%;color:var(--m);font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.adm-goty .chip{border:0;border-radius:20px;padding:6px 10px;background:var(--s);font:600 12px Geist,sans-serif;color:#000;cursor:pointer}
+.adm-goty .chip.on{background:#1BA40C;color:#fff}
+.adm-goty .uf .ghost{margin-left:auto;font-size:11px}
+/* schermo TV */
+.tvg{display:grid;grid-template-columns:1.25fr 1fr;gap:3vw;margin-top:1.4vw;font-family:Geist,sans-serif;color:#000}
+.tvg .l{display:flex;flex-direction:column;min-width:0}
+.tvg .k{font:600 clamp(11px,1vw,18px)/1 "Geist Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:#4D4D4D}
+.tvg h1{margin:.8vw 0 0;font:900 clamp(28px,3.6vw,72px)/.92 Geist,sans-serif;letter-spacing:-.05em}
+.tvg h1 span{background:linear-gradient(transparent 79%,#1BA40C 79%,#1BA40C 86%,transparent 86%)}
+.tvg .im{position:relative;margin-top:1.6vw;aspect-ratio:2/1;border-radius:1.4vw;overflow:hidden;box-shadow:0 0 0 4px #1BA40C}
+.tvg .im img,.tvg .im .gv-nofoto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;font-size:3vw}
+.tvg .im .cap{position:absolute;left:0;right:0;bottom:0;padding:4vw 1.6vw 1.2vw;background:linear-gradient(transparent,#000d);color:#fff;display:flex;justify-content:space-between;align-items:flex-end;gap:1vw}
+.tvg .im .cap b{font:900 clamp(18px,2.4vw,48px)/1 Geist,sans-serif;letter-spacing:-.04em}.tvg .im .cap span{font:900 clamp(26px,3.6vw,72px)/1 Geist,sans-serif;letter-spacing:-.04em}
+.tvg .r{display:flex;flex-direction:column;justify-content:center;gap:.9vw;min-width:0}
+.tvg .r .x.uf .t span{color:#1BA40C}
+.tvg .r .x .t{display:flex;justify-content:space-between;gap:1vw;font:700 clamp(14px,1.45vw,30px)/1.2 Geist,sans-serif}.tvg .r .x .t i{font:700 clamp(13px,1.3vw,26px) "Geist Mono",monospace;font-style:normal;color:#4D4D4D}
+.tvg .r .x .b{height:.8vw;min-height:8px;border-radius:6px;background:#0000000f;margin-top:.6vw;overflow:hidden}.tvg .r .x .b u{display:block;height:100%;background:#00000035;border-radius:6px}
+.tvg .r .x.w .b u{background:#1BA40C}.tvg .r .x.w .t i{color:#1BA40C}
+.tvg .r .ft,.tvg .ft{margin:.6vw 0 0;font:600 clamp(13px,1.1vw,22px)/1.4 Geist,sans-serif;color:#4D4D4D}
+.tvg.attesa{display:block}
+.tvg.attesa h1{margin-top:1.2vw}
+.tvg .fatti{list-style:none;margin:2vw 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:.8vw 2vw}
+.tvg .fatti li{display:flex;flex-direction:column;gap:.3vw;padding:1vw 1.2vw;border-radius:1vw;background:#1BA40C1f;box-shadow:inset 0 0 0 2px #1BA40C}
+.tvg .fatti span{font:600 clamp(11px,.9vw,18px)/1 "Geist Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:#4D4D4D}
+.tvg .fatti b{font:900 clamp(16px,1.6vw,32px)/1.05 Geist,sans-serif;letter-spacing:-.03em}
+
+/* v79 schermo TV GOTY: manifesto a tutto schermo (layout C) */
+.tvc{position:fixed;inset:0;z-index:31;background:#000;color:#fff;font-family:Geist,sans-serif;overflow:hidden}
+.tvc[hidden],.screen[hidden]~.tvc{display:none}
+.tvc>img,.tvc>.gv-nofoto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;font-size:12vw;background:#222;color:#fff}
+.tvc::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#000e 0%,#000a 42%,#0000 70%),linear-gradient(0deg,#000c,#0000 45%)}
+.tvc .in{position:relative;z-index:1;height:100%;padding:3.4vw 4vw;display:flex;flex-direction:column}
+.tvc .hd{display:flex;justify-content:space-between;align-items:flex-start;gap:2vw}
+.tvc .k{font:600 max(11px,1vw)/1 "Geist Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:#ffffffb3}
+.tvc h1{margin:1.1vw 0 0;font:900 max(24px,3.1vw)/.95 Geist,sans-serif;letter-spacing:-.04em}
+.tvc .tag{display:inline-block;background:#fff;padding:.6vw .8vw}.tvc .tag img{height:max(20px,2.3vw);display:block}
+.tvc .big{margin-top:auto;font:900 15.6vw/.8 Geist,sans-serif;letter-spacing:-.07em}
+.tvc .nm{margin-top:1.1vw;font:900 max(28px,4vw)/.95 Geist,sans-serif;letter-spacing:-.04em}
+.tvc .nm span{background:linear-gradient(transparent 82%,#1BA40C 82%,#1BA40C 90%,transparent 90%)}
+.tvc .bot{display:flex;justify-content:space-between;align-items:flex-end;gap:3vw;margin-top:1.7vw}
+.tvc .ls{display:grid;grid-template-columns:repeat(5,minmax(0,auto));gap:1.7vw;margin:0;padding:0;list-style:none}
+.tvc .ls li{font:700 max(12px,1.2vw)/1.2 Geist,sans-serif;max-width:12vw}
+.tvc .ls i{display:block;font:900 max(18px,2.2vw)/1 Geist,sans-serif;font-style:normal;letter-spacing:-.04em;margin-bottom:.3vw}
+.tvc .ls .uf i::after{content:" ★";color:#1BA40C}
+.tvc .stamp{flex:none;display:inline-block;background:#1BA40C;color:#fff;font:900 max(12px,1.2vw)/1 Geist,sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:.6vw .8vw;transform:rotate(-4deg);white-space:nowrap}
+.tvc .stamp.no{background:#fff;color:#000}
+.tvc .stamp.att{background:transparent;box-shadow:inset 0 0 0 2px #fff;transform:none}
+.tvc .vuoto{margin-top:auto;font:900 max(28px,4vw)/1 Geist,sans-serif;letter-spacing:-.04em}
 </style>
 </head>
 <body>
@@ -1042,7 +1164,7 @@ body:has(> .full:not([hidden])){overflow:hidden}
     <h2 class="r-ttl">Come si <span class="hl">gioca</span>.</h2>
     <ol class="passi">
       <li><b>1</b><div><strong>Scegli 8 momenti</strong><span>Quelli che secondo te succederanno stasera.</span></div></li>
-      <li><b>2</b><div><strong>Massimo 4 da 1 punto</strong><span>Per gli altri rischia: i più rari valgono +2, +3 o +5.</span></div></li>
+      <li><b>2</b><div><strong>3 Comuni, 3 Rari, 1&nbsp;Epico, 1&nbsp;Leggendario</strong><span>Più è rara, più vale: +1, +2, +5, +10.</span></div></li>
       <li><b>3</b><div><strong>Guarda lo show</strong><span>Quando succede sul palco prendi i punti.</span></div></li>
     </ol>
     <p class="nota">* Prima dell'inizio le scelte si chiudono.</p>
@@ -1104,7 +1226,7 @@ document.querySelectorAll(".op-st").forEach(setup);theme();
   </form>
 </section>
 
-<div class="wrap" id="game" hidden lang="it">
+<div class="wrap" id="game" hidden lang="it" role="main">
   <section class="tab" id="tab-bingo" role="tabpanel" aria-labelledby="tb-bingo">
     <header class="pgh"><p class="ey"><span class="hd-st" data-st="aperte"><i aria-hidden="true"></i><span class="hd-stt">SCELTE APERTE</span></span></p><h2 class="pg-t">I tuoi <span class="hl">pronostici</span>.</h2></header>
     <div class="who">
@@ -1115,11 +1237,12 @@ document.querySelectorAll(".op-st").forEach(setup);theme();
     <div class="xp"><span id="xpt">0/8 scelti</span></div>
     <p class="rank" id="rank">&nbsp;</p>
     <p class="howto" id="howto"></p>
-    <div class="card" id="card" role="grid" aria-label="Cartella del bingo"></div>
+    <div class="card" id="card" role="group" aria-label="Cartella del bingo"></div>
     <div class="legend"><span><i class="lg-wait"></i>tuo pronostico</span><span><i class="lg-on"></i>indovinato</span><span><i class="lg-miss"></i>successo, non scelto</span></div>
   </section>
   <section class="tab" id="tab-rank" role="tabpanel" aria-labelledby="tb-rank" hidden>
-    <header class="pgh"><p class="ey">Classifica · dal vivo</p><h2 class="pg-t">Chi sta <span class="hl">vincendo</span>.</h2></header>
+    <div id="cl-wrap" hidden>
+    <header class="pgh"><p class="ey">Classifica finale</p><h2 class="pg-t">Chi ha <span class="hl">vinto</span>.</h2></header>
     <p class="tab-sub" id="cl-sub"></p>
     <div class="podio-m" id="cl-pod" aria-hidden="true"></div>
     <div class="duel" id="cl-duel" hidden></div>
@@ -1128,11 +1251,13 @@ document.querySelectorAll(".op-st").forEach(setup);theme();
     <ul class="feed" id="cl-feed"></ul>
     <h3>È successo</h3>
     <ol class="my-mom" id="cl-mom"></ol>
+    </div>
+    <div class="gv" id="goty"></div>
   </section>
   <section class="tab" id="tab-acc" role="tabpanel" aria-labelledby="tb-acc" hidden>
     <header class="pgh"><p class="ey">Account</p><h2 class="pg-t">Il tuo <span class="hl">profilo</span>.</h2></header>
     <div class="acc-hero"><span id="acc-av"></span><div class="acc-id"><h2 id="acc-nm"></h2><small id="acc-mail"></small></div></div>
-    <div class="acc-stats"><div><b id="acc-pos">–</b><span>posizione</span></div><div><b id="acc-pt">0</b><span>punti</span></div><div><b id="acc-sc">0/8</b><span>pronostici</span></div></div>
+    <div class="acc-stats"><div><b id="acc-pos">–</b><span id="acc-pos-l">posizione</span></div><div><b id="acc-pt">0</b><span>punti</span></div><div><b id="acc-sc">0/8</b><span>pronostici</span></div></div>
     <div class="acc-list">
       <button id="edit-av" type="button">Modifica personaggio</button>
       <button type="button" data-lg="menu">Privacy</button>
@@ -1145,7 +1270,7 @@ document.querySelectorAll(".op-st").forEach(setup);theme();
 </div>
 <nav class="tabbar" id="tabbar" hidden><div class="in" role="tablist" aria-label="Sezioni">
   <button type="button" role="tab" id="tb-bingo" data-tab="bingo" aria-selected="true" aria-controls="tab-bingo"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7.5h10a5 5 0 0 1 4.8 6.4l-1 3.4a2.5 2.5 0 0 1-4.2 1L14.5 16.5h-5l-2.1 1.8a2.5 2.5 0 0 1-4.2-1l-1-3.4A5 5 0 0 1 7 7.5z"/><path d="M7.5 10.5v3.5M5.75 12.25h3.5"/><path d="M16 11h.01M18 13.2h.01" stroke-width="2.6"/></svg></span>Bingo</button>
-  <button type="button" role="tab" id="tb-rank" data-tab="rank" aria-selected="false" aria-controls="tab-rank"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 3.5h9v5.5a4.5 4.5 0 0 1-9 0z"/><path d="M7.5 5.5h-3a3.5 3.5 0 0 0 3.5 4.5M16.5 5.5h3a3.5 3.5 0 0 1-3.5 4.5"/><path d="M12 13.5v3.5M8 20.5h8"/></svg></span>Classifica<span class="badge" id="tb-badge" hidden></span></button>
+  <button type="button" role="tab" id="tb-rank" data-tab="rank" aria-selected="false" aria-controls="tab-rank"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 3.5h9v5.5a4.5 4.5 0 0 1-9 0z"/><path d="M7.5 5.5h-3a3.5 3.5 0 0 0 3.5 4.5M16.5 5.5h3a3.5 3.5 0 0 1-3.5 4.5"/><path d="M12 13.5v3.5M8 20.5h8"/></svg></span><span id="tb-rank-t">Vota</span><span class="badge" id="tb-badge" hidden></span></button>
   <button type="button" role="tab" id="tb-acc" data-tab="acc" aria-selected="false" aria-controls="tab-acc"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20.5c1-3.8 4-5.8 7.5-5.8s6.5 2 7.5 5.8"/></svg></span>Account</button>
 </div></nav>
 
@@ -1173,11 +1298,12 @@ document.querySelectorAll(".op-st").forEach(setup);theme();
     <div id="tv-board"></div>
     <div class="scr-foot"><button id="sc-out" type="button">Esci dallo schermo</button></div>
   </div>
-  <aside class="scr-side">
+  <div class="scr-side" role="complementary" aria-label="QR e momenti successi">
     <div class="join" id="tv-join"><p>Inquadra e gioca</p><div class="qr" id="qr"></div></div>
     <div class="albo"><h3>È successo</h3><ol id="tv-mom"></ol></div>
-  </aside>
+  </div>
 </section>
+<div class="tvc" id="tv-goty" hidden role="region" aria-label="Il GOTY della sala" aria-live="polite"></div>
 <div class="pv-bar" id="pv-bar" hidden role="toolbar" aria-label="Prova schermate"><b>PROVA</b><span id="pv-n"></span><button type="button" id="pv-next">Avanti &rarr;</button><button type="button" id="pv-esci">Esci</button></div>
 <section class="full leg" id="legal" hidden aria-label="Informazioni"><div class="col"><button class="lg-back" id="lg-back" type="button">&larr; Account</button><h2 class="lg-ttl" id="lg-ttl"></h2><div class="lg-body" id="lg-body"></div><div class="lg-del" id="lg-del" hidden><button class="lg-red" id="lg-del-go" type="button">Cancella il mio account</button><div class="confirm" id="lg-del-conf" hidden><p><b>Sei sicuro?</b> Non si può annullare.</p><div class="row"><button class="btn lg-red" id="lg-del-yes" type="button">Sì, cancella</button><button class="btn alt" id="lg-del-no" type="button">No</button></div></div><p class="err" id="lg-del-err" hidden></p></div></div></section>
 <section class="admin" id="admin" hidden aria-label="Pannello admin">
@@ -1193,12 +1319,13 @@ document.querySelectorAll(".op-st").forEach(setup);theme();
       <div class="adm-ges adm-fine"><div class="st"><b id="ad-fst">Fine serata</b><p class="adm-hint" id="ad-fsh">Quando finisce lo show chiudi la serata: tutto si blocca e sullo schermo classifica compare il podio.</p></div>
       <button class="cta" type="button" id="ad-fine"><span id="ad-fine-t">Chiudi la serata</span><span class="px">&#9733;</span></button></div>
       <div class="confirm" id="ad-fconf" hidden><p>Chiudere la serata? Le scelte e i momenti si bloccano, la classifica diventa definitiva e sullo schermo compare il podio. Puoi riaprirla se serve.</p><div class="row"><button class="btn" id="ad-fyes" type="button">Sì, chiudi</button><button class="btn alt" id="ad-fno" type="button">No</button></div></div>
-      <p class="adm-hint"><button class="ghost" id="ad-tv" type="button">Apri lo schermo classifica in una nuova scheda</button></p>
+      <p class="adm-hint"><button class="ghost" id="ad-tv" type="button">Apri lo schermo TV in una nuova scheda</button></p>
     </section>
+    <section class="adm-box" id="ad-goty" hidden><h3>Il GOTY della sala</h3><p class="adm-hint" id="ad-goty-h"></p><ol class="adm-goty" id="ad-goty-l"></ol></section>
     <section class="adm-box" id="ad-prova"><h3>Prova le schermate</h3><p class="adm-hint">Rivedi le schermate come le vede un ospite nuovo. Non cambia niente: niente accesso, niente salvataggi.</p><div class="pv-grid"><button class="btn" type="button" data-pv="0">Tutto da capo</button><button class="btn alt" type="button" data-pv="0" data-solo="1">Scarica l&#39;app</button><button class="btn alt" type="button" data-pv="1" data-solo="1">Accedi</button><button class="btn alt" type="button" data-pv="2" data-solo="1">Crea il mostro</button><button class="btn alt" type="button" data-pv="3" data-solo="1">Come si gioca</button></div></section>
     <div class="adm-grid" id="ad-body">
-      <section class="adm-box"><h3>Momenti della cartella</h3><p class="adm-hint">Quando un momento succede sul palco toccalo due volte: la seconda conferma. Da lì nessuno può più sceglierlo, e chi l'aveva scelto prende i suoi punti (1, 2, 3 o 5). Se sbagli, toccalo di nuovo due volte per annullarlo.</p><ol class="adm-mom" id="ad-mom"></ol></section>
-      <section class="adm-box"><h3>Classifica</h3><p class="adm-hint">Vince chi fa più punti con i pronostici confermati. I momenti valgono 1, 2, 3 o 5 punti: i più rari valgono di più. Ognuno ne sceglie al massimo 8, di cui al massimo 4 da 1 punto. Tocca ⋯ accanto a un nome per rinominarlo o toglierlo.</p><ol class="adm-rank" id="ad-rank"></ol><div id="ad-escw" hidden><h3 style="margin-top:18px">Tolti dalla serata</h3><ol class="adm-esc" id="ad-esc"></ol></div></section>
+      <section class="adm-box"><h3>Momenti della cartella</h3><p class="adm-hint">Quando un momento succede sul palco toccalo due volte: la seconda conferma. Da lì nessuno può più sceglierlo, e chi l'aveva scelto prende i suoi punti (1, 2, 5 o 10). Se sbagli, toccalo di nuovo due volte per annullarlo.</p><ol class="adm-mom" id="ad-mom"></ol></section>
+      <section class="adm-box"><h3>Classifica</h3><p class="adm-hint">Vince chi fa più punti con i pronostici confermati. Comune 1 punto, Raro 2, Epico 5, Leggendario 10. Ognuno sceglie 8 momenti: 3 Comuni, 3 Rari, 1 Epico e 1 Leggendario. A pari punti passa avanti chi ha indovinato la card più rara, poi chi ha chiuso i pronostici per primo. Tocca ⋯ accanto a un nome per rinominarlo o toglierlo.</p><ol class="adm-rank" id="ad-rank"></ol><div id="ad-escw" hidden><h3 style="margin-top:18px">Tolti dalla serata</h3><ol class="adm-esc" id="ad-esc"></ol></div></section>
     </div>
     <section class="adm-box" id="ad-adm" hidden><h3>Admin</h3>
       <p class="adm-hint" id="ad-adm-h">Chi è in questa lista entra nel pannello admin con il suo account Google.</p>
@@ -1228,7 +1355,7 @@ document.querySelectorAll(".op-st").forEach(setup);theme();
     <button type="button" id="x-line">Fai 8 pronostici a caso</button>
     <button type="button" id="x-mom">Conferma un momento a caso</button>
     <button type="button" id="x-admin">Apri il pannello admin</button>
-    <button type="button" id="x-regia">Apri lo schermo classifica</button>
+    <button type="button" id="x-regia">Apri lo schermo TV</button>
     <button type="button" id="x-card">Torna alla cartella</button>
     <button type="button" id="x-fake">Arriva un giocatore finto</button>
     <button type="button" id="x-crowd">Aggiungi 8 giocatori finti</button>
@@ -1243,7 +1370,7 @@ document.querySelectorAll(".op-st").forEach(setup);theme();
 <script src="vendor/qrcode-1.0.0.min.js"></script>
 <script>
 (function(){
-// 21 momenti uguali per tutti. Punti per rarità: Comune 1, Raro 2, Epico 3, Leggendario 5. Massimo 8 pronostici, di cui al massimo 4 Comuni.
+// 27 momenti uguali per tutti. Punti per rarità: Comune 1, Raro 2, Epico 5, Leggendario 10. Si scelgono 8 pronostici: 3 Comuni, 3 Rari, 1 Epico, 1 Leggendario.
 const MOMENTI=[
  "Geoff dice «World Premiere»",
  "Kojima compare, sul palco o in video",
@@ -1265,12 +1392,25 @@ const MOMENTI=[
  "Un attore di Hollywood sul palco",
  "Annunciano un DLC o un'espansione",
  "GTA 6 vince almeno 3 premi",
- "Il trailer di un film o una serie tratta da un videogioco"
+ "Il trailer di un film o una serie tratta da un videogioco",
+ "Si vede il trailer di un gioco Capcom",
+ "Ocarina of Time vince Miglior colonna sonora",
+ "007 First Light vince almeno un premio",
+ "Phantom Blade Zero vince almeno 2 premi",
+ "Ocarina of Time vince più premi di GTA 6",
+ "Resident Evil Requiem vince il Game of the Year"
 ];
-const PUNTI=[1,2,5,1,3,2,3,2,1,2,1,5,3,1,2,3,1,1,1,2,2];
-const MAXC=4;
-const RARITA={1:"Comune",2:"Raro",3:"Epico",5:"Leggendario"}; // massimo 4 Comuni (da 1 punto) tra gli 8 pronostici
-const nComuni=sg=>(sg||[]).reduce((a,v,i)=>a+(v&&PUNTI[i]===1?1:0),0);
+const PUNTI=[1,2,10,1,5,2,5,2,1,2,1,10,5,1,2,5,1,1,1,2,2,1,2,2,5,10,10];
+// v77 cartella fissa: ognuno sceglie 3 Comuni, 3 Rari, 1 Epico e 1 Leggendario (stessi limiti nel server)
+const LIM={1:3,2:3,5:1,10:1};
+const RARITA={1:"Comune",2:"Raro",5:"Epico",10:"Leggendario"};
+const RARITA_PL={1:"Comuni",2:"Rari",5:"Epici",10:"Leggendari"};
+// v79 I GOTY della sala: 8 premi dei TGA 2026 (fonte: candidature annunciate il 17/11/2026), stesso ordine del server
+const GOTY=[["Game of the Year", ["007 First Light", "CONTROL Resonant", "Grand Theft Auto VI", "The Legend of Zelda: Ocarina of Time", "Phantom Blade Zero", "Resident Evil Requiem"]]]; // solo il Game of the Year
+const GIMG={"007 First Light": "007", "CONTROL Resonant": "control", "Grand Theft Auto VI": "gta", "The Legend of Zelda: Ocarina of Time": "zelda", "Phantom Blade Zero": "phantom", "Resident Evil Requiem": "re"}; // foto in public/goty/
+const TIER={1:1,2:2,5:3,10:5}; // codice per lo stile delle card (stelline)
+const nTipo=(sg,pt)=>(sg||[]).reduce((a,v,i)=>a+(v&&PUNTI[i]===pt?1:0),0);
+const pieno=(sg,i)=>nTipo(sg,PUNTI[i])>=LIM[PUNTI[i]];
 const DEBUG=!!window.SQ_DEBUG;
 // ---------- personaggio: mostriciattoli (forma + colore + extra) ----------
 // Mostriciattoli semplici: forme piene, occhietti a stanghetta, niente contorni né ombre.
@@ -1336,6 +1476,16 @@ if(DEBUG){(function(){
   const save=()=>{try{localStorage.setItem(K,JSON.stringify(db))}catch(e){}};
   window.addEventListener("storage",e=>{if(e.key!==K)return;try{db=JSON.parse(e.newValue||"null")||{session:false,giocatori:[],momenti:[]}}catch(_){}if(!db.serata)db.serata=[{id:1,scelte_aperte:true,finita:false}];subs.forEach(x=>x.fn())});
   const U={id:"debug-sabrina",email:"debug",user_metadata:{full_name:"Sabrina"}};
+  const GN=[6];
+  function mockGoty(n,arg){if(!db.goty)db.goty={mostrati:{},attuale:-1,ufficiali:{}};const g=db.goty,uid=(window.__giocatore&&window.__giocatore.id)||U.id,reg=!window.__giocatore;
+    if(n==="goty_vota"){const s=db.serata[0];if(s.finita)return {data:null,error:{message:"serata finita"}};if(!s.scelte_aperte)return {data:null,error:{message:"voti chiusi"}};
+      const pl=db.giocatori.find(x=>x.id===uid);if(!pl)return {data:null,error:{message:"prima crea il tuo player"}};if(!Array.isArray(pl.goty))pl.goty=GN.map(()=>-1);pl.goty[arg.p]=arg.c;save();emit("gotyv");return {data:pl.goty.slice(),error:null}}
+    if(n==="goty_mostra"){if(arg.p===-1)g.attuale=-1;else if(arg.on===false){delete g.mostrati[arg.p];if(g.attuale===arg.p)g.attuale=-1}else{if(!g.mostrati[arg.p])g.mostrati[arg.p]=new Date().toISOString();g.attuale=arg.p}save();emit("goty")}
+    if(n==="goty_ufficiale"){if(arg.c===-1)delete g.ufficiali[arg.p];else g.ufficiali[arg.p]=arg.c;save();emit("goty")}
+    const conta=GN.map(k=>Array(k).fill(0)),tot=GN.map(()=>0);db.giocatori.forEach(p=>(p.goty||[]).forEach((c,i)=>{if(c>=0&&i<GN.length){conta[i][c]++;tot[i]++}}));
+    const vedi=i=>reg||!!g.mostrati[i];
+    return {data:{mostrati:Object.keys(g.mostrati).map(Number).sort((a,b)=>g.mostrati[a].localeCompare(g.mostrati[b])),attuale:g.attuale,ufficiali:Object.assign({},g.ufficiali),
+      voti:conta.map((c,i)=>vedi(i)?c:null),totali:tot.map((t,i)=>vedi(i)?t:null),votanti:reg?db.giocatori.filter(p=>(p.goty||[]).some(c=>c>=0)).length:null},error:null}}
   const auths=[],subs=[];
   const emit=t=>setTimeout(()=>subs.forEach(s=>s.t===t&&s.fn()),120);
   function q(t){let op="sel",val=null,f=null,one=false;
@@ -1353,12 +1503,12 @@ if(DEBUG){(function(){
     auth:{onAuthStateChange(fn){auths.push(fn)},getSession:async()=>({data:{session:db.session?{user:U}:null}}),
       signInWithOAuth:async()=>{db.session=true;save();auths.forEach(fn=>fn("SIGNED_IN",{user:U}));return {error:null}},
       signOut:async()=>{db.session=false;save();auths.forEach(fn=>fn("SIGNED_OUT",null));return {error:null}}},
-    rpc:async (n,arg)=>{if(n==="sono_regia")return {data:!window.__giocatore};
+    rpc:async (n,arg)=>{if(/^goty_/.test(n))return mockGoty(n,arg||{});if(n==="sono_regia")return {data:!window.__giocatore};
       if(n==="sono_principale")return {data:!window.__giocatore&&!window.__secondo};
       if(!db.admin)db.admin=[{email:"sabrinamontella02@gmail.com",principale:true}];
       if(n==="admin_lista")return {data:db.admin.slice(),error:null};
       if(n==="aggiungi_admin"){const e=String(arg.nuova).trim().toLowerCase();if(!db.admin.some(a=>a.email===e))db.admin.push({email:e,principale:false});save();return {error:null}}
-      if(n==="togli_admin"){db.admin=db.admin.filter(a=>a.principale||a.email!==arg.vecchia);save();return {error:null}}if(n==="cancella_account"){const id=(window.__giocatore&&window.__giocatore.id)||U.id;db.giocatori=db.giocatori.filter(g=>g.id!==id);db.esclusi=(db.esclusi||[]).filter(x=>x.user_id!==id);save();emit("giocatori");return {error:null}}if(n==="svuota_tutto"){db.giocatori=[];db.momenti=[];db.esclusi=[];db.serata=[{id:1,scelte_aperte:true,finita:false}];save();emit("giocatori");emit("momenti");emit("serata");return {error:null}}if(n==="azzera_serata"){db.momenti=[];db.giocatori.forEach(g=>{g.segni=Array(21).fill(false)});db.serata=[{id:1,scelte_aperte:true,finita:false}];save();emit("momenti");emit("giocatori");emit("serata");return {error:null}}return {data:null}},
+      if(n==="togli_admin"){db.admin=db.admin.filter(a=>a.principale||a.email!==arg.vecchia);save();return {error:null}}if(n==="cancella_account"){const id=(window.__giocatore&&window.__giocatore.id)||U.id;db.giocatori=db.giocatori.filter(g=>g.id!==id);db.esclusi=(db.esclusi||[]).filter(x=>x.user_id!==id);save();emit("giocatori");return {error:null}}if(n==="svuota_tutto"){db.giocatori=[];db.momenti=[];db.esclusi=[];db.serata=[{id:1,scelte_aperte:true,finita:false}];save();emit("giocatori");emit("momenti");emit("serata");return {error:null}}if(n==="azzera_serata"){db.momenti=[];db.giocatori.forEach(g=>{g.segni=Array(27).fill(false)});db.serata=[{id:1,scelte_aperte:true,finita:false}];save();emit("momenti");emit("giocatori");emit("serata");return {error:null}}return {data:null}},
     from:q,removeChannel(){},
     channel(){const c={on(_e,o,fn){subs.push({t:o.table,fn});return c},subscribe(cb){setTimeout(()=>cb("SUBSCRIBED"),50);return c}};return c}
   };
@@ -1368,13 +1518,13 @@ if(DEBUG){(function(){
 
 const SB_URL=""; // v33: il server è Cloudflare, stesso indirizzo del sito (vedi cloud.js)
 const SB_KEY="";
-const SIZE=4,N=21;
+const SIZE=4,N=27;
 const $=id=>document.getElementById(id);
 const isRegia=()=>location.hash==="#classifica"||location.hash==="#regia";
 const isAdmin=()=>location.hash==="#admin";
-const CARTELLA=[0,1,6,3,5,2,10,7,4,13,9,16,14,12,17,19,11,18,20,15,8]; // ordine delle card, uguale per tutti (rarità mischiate)
+const CARTELLA=[0,1,6,3,24,5,2,10,7,21,4,13,25,9,16,22,14,12,17,19,26,11,18,23,20,15,8]; // ordine delle card, uguale per tutti (rarità mischiate)
 const MAXP=8; // pronostici massimi a testa
-const APP_V=76; // versione dell'app: se version.json ne ha una più nuova, l'app si aggiorna da sola
+const APP_V=79; // versione dell'app: se version.json ne ha una più nuova, l'app si aggiorna da sola
 let sb=null,user=null,me=null,live=new Set(),regia=false,players=[];
 
 function toast(t){const e=$("toast");e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,3200)}
@@ -1383,14 +1533,14 @@ function show(id){["login","naming","intro","game","kicked"].forEach(x=>$(x).hid
 let tab="bingo";try{tab=sessionStorage.getItem("sq-tab")||"bingo"}catch(e){}
 function setTab(t){tab=t;try{sessionStorage.setItem("sq-tab",t)}catch(e){}
   ["bingo","rank","acc"].forEach(x=>{$("tab-"+x).hidden=x!==t;$("tb-"+x).setAttribute("aria-selected",x===t)});
-  if(t==="rank"){$("tb-badge").hidden=true;if(user)loadPlayers()}
+  if(t==="rank"){$("tb-badge").hidden=true;if(user){loadPlayers();loadGoty()}}
   window.scrollTo(0,0);render()}
 document.querySelectorAll(".tabbar button").forEach(b=>b.addEventListener("click",()=>setTab(b.dataset.tab)));
 // un segno vale solo se il momento è stato confermato dall'admin
-function stato(p){const ok=MOMENTI.map((_,i)=>!!(p.segni&&p.segni[i])&&live.has(i));return {ok,conf:ok.filter(Boolean).length,pts:ok.reduce((a,v,i)=>a+(v?PUNTI[i]:0),0)}}
+function stato(p){const ok=MOMENTI.map((_,i)=>!!(p.segni&&p.segni[i])&&live.has(i));return {ok,conf:ok.filter(Boolean).length,pts:ok.reduce((a,v,i)=>a+(v?PUNTI[i]:0),0),top:ok.reduce((a,v,i)=>v?Math.max(a,PUNTI[i]):a,0)}}
 function classifica(list){
   return list.map(p=>{const s=stato(p);return {p,s,pt:s.pts,scelti:(p.segni||[]).filter(Boolean).length}})
-   .sort((a,b)=>b.pt-a.pt||b.s.conf-a.s.conf||String(a.p.nome).localeCompare(String(b.p.nome)))}
+   .sort((a,b)=>b.pt-a.pt||b.s.top-a.s.top||String(a.p.scelte_at||"9").localeCompare(String(b.p.scelte_at||"9"))||String(a.p.nome).localeCompare(String(b.p.nome)))} // v77 pari punti: prima chi ha indovinato la card più rara, poi chi ha chiuso i pronostici per primo
 const sameCard=c=>Array.isArray(c)&&c.length===CARTELLA.length&&c.every((v,i)=>v===CARTELLA[i]);
 function shuffle(n){const a=[...Array(n).keys()];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function setSync(ok,t){const e=$("sync");e.className="sync "+(ok?"ok":"ko");e.textContent=t}
@@ -1412,7 +1562,7 @@ $("google").addEventListener("click",async()=>{
 });
 
 // ---------- v38: privacy, termini, dove vanno i dati, cancella account ----------
-const LEGALE=Object.assign({menu:["Privacy.",'<p class="lg-lead">Tutto su dati, privacy e regole della serata.</p><div class="acc-list lg-menu"><button type="button" data-lg="dati">Dove vanno i tuoi dati</button><button type="button" data-lg="privacy">Informativa privacy</button><button type="button" data-lg="termini">Termini della serata</button></div>']},{"privacy": ["Informativa privacy.", "\n<p class=\"lg-lead\">Come usiamo i tuoi dati nell'app \"Il Bingo dei Game Awards\" di Santa Officina, per la serata del 10 dicembre 2026.<\/p>\n<h3>Chi li tratta<\/h3>\n<p>Santa Officina, che organizza la serata, è titolare del trattamento. Per qualsiasi domanda sui tuoi dati scrivi a <a href=\"mailto:ruinastudio@gmail.com\">ruinastudio@gmail.com<\/a>.<\/p>\n<h3>Quali dati<\/h3>\n<ul>\n<li><b>Dall'accesso con Google:<\/b> nome, email e il codice che identifica il tuo account Google. Non vediamo mai la tua password.<\/li>\n<li><b>Nel gioco:<\/b> il nome che scegli, il tuo mostriciattolo, i pronostici e i punti.<\/li>\n<li><b>Tecnici:<\/b> un cookie per restare collegato e l'indirizzo IP, che il server registra per pochi giorni per sicurezza.<\/li>\n<\/ul>\n<h3>A cosa servono<\/h3>\n<p>Solo a farti giocare: farti entrare, salvare la tua cartella, calcolare la classifica e riconoscere chi organizza. La base è il servizio che chiedi usando l'app (art. 6.1.b GDPR) e, per i log di sicurezza, il nostro interesse a tenere l'app protetta (art. 6.1.f).<\/p>\n<h3>Chi li vede<\/h3>\n<p>Gli altri partecipanti, e lo schermo della serata, vedono solo il nome che scegli, il mostriciattolo, i punti e i momenti indovinati. La tua email non è mostrata a nessuno: serve solo per l'accesso e per riconoscere gli admin.<\/p>\n<h3>Dove sono<\/h3>\n<p>App e dati sono su Cloudflare, con i dati salvati nell'Unione Europea. Google gestisce solo l'accesso, secondo la sua informativa privacy. Non usiamo pubblicità né statistiche, non tracciamo nessuno e non vendiamo o cediamo i dati. Caratteri e librerie arrivano dal nostro server, non da siti esterni.<\/p>\n<h3>Per quanto<\/h3>\n<p>Fino a 30 giorni dopo la serata, cioè entro il 9 gennaio 2027. Poi cancelliamo tutto. L'accesso resta valido al massimo 60 giorni. Puoi cancellare il tuo account prima, quando vuoi, da Account.<\/p>\n<h3>I tuoi diritti<\/h3>\n<p>Puoi chiedere di vedere, correggere, cancellare o portare via i tuoi dati, o di limitarne l'uso o opporti. Il nome e il mostriciattolo li cambi da \"Modifica personaggio\". Per cancellare tutto c'è \"Cancella account\". Per il resto scrivi a <a href=\"mailto:ruinastudio@gmail.com\">ruinastudio@gmail.com<\/a>. Puoi anche fare reclamo al Garante per la protezione dei dati personali (garanteprivacy.it).<\/p>\n<h3>Età<\/h3>\n<p>Per giocare devi avere almeno 14 anni.<\/p>\n<h3>Cookie<\/h3>\n<p>Usiamo solo un cookie tecnico per tenerti collegato, e la memoria del telefono per piccole preferenze, per esempio se hai già visto \"Come si gioca\". Niente cookie di profilazione o di terze parti.<\/p>\n<p class=\"lg-agg\">Ultimo aggiornamento: 25 novembre 2026.<\/p>\n"], "termini": ["Termini della serata.", "\n<p class=\"lg-lead\">Le regole per usare l'app \"Il Bingo dei Game Awards\" di Santa Officina.<\/p>\n<h3>Che cos'è<\/h3>\n<p>Un gioco gratuito tra amici per seguire insieme The Game Awards 2026, giovedì 10 dicembre. Non si paga niente e non si vince denaro: non è una scommessa né un concorso a premi.<\/p>\n<h3>Non è ufficiale<\/h3>\n<p>L'app non è collegata né approvata da The Game Awards o dalle aziende e dai giochi nominati. I loro nomi e marchi appartengono ai rispettivi proprietari e sono usati solo per indicare i momenti dello show.<\/p>\n<h3>Come si gioca<\/h3>\n<ul>\n<li>Scegli al massimo 8 momenti tra i 16 della cartella.<\/li>\n<li>Le scelte si chiudono prima dell'inizio dello show.<\/li>\n<li>I momenti successi li conferma chi organizza. La sua decisione vale per la classifica.<\/li>\n<li>In caso di pareggio decide chi organizza.<\/li>\n<\/ul>\n<h3>Account<\/h3>\n<p>Un account a persona, con Google. Usa un nome rispettoso: chi organizza può cambiarlo o toglierti dalla serata se serve.<\/p>\n<h3>Funzionamento<\/h3>\n<p>L'app è offerta così com'è, per una serata tra amici. Facciamo del nostro meglio, ma può avere errori o fermarsi. Non rispondiamo di eventuali danni causati dall'uso dell'app, salvo quanto la legge non permette di escludere.<\/p>\n<h3>Cambi<\/h3>\n<p>Possiamo aggiornare queste regole. La versione nuova sarà sempre qui.<\/p>\n<h3>Contatti<\/h3>\n<p>Per domande scrivi a <a href=\"mailto:ruinastudio@gmail.com\">ruinastudio@gmail.com<\/a>.<\/p>\n<p class=\"lg-agg\">Ultimo aggiornamento: 25 novembre 2026.<\/p>\n"], "dati": ["Dove vanno i tuoi dati.", "\n<p class=\"lg-lead\">In breve: tre posti, e nient'altro.<\/p>\n<div class=\"lg-cards\">\n<div class=\"lg-card\"><b>01<\/b><strong>Il tuo telefono<\/strong><span>Piccole preferenze, per esempio se hai già visto \"Come si gioca\". Restano solo sul telefono.<\/span><\/div>\n<div class=\"lg-card\"><b>02<\/b><strong>Cloudflare · Unione Europea<\/strong><span>Il tuo account e il gioco: nome, mostriciattolo, pronostici e punti, più l'email per l'accesso. Lì gira l'app.<\/span><\/div>\n<div class=\"lg-card\"><b>03<\/b><strong>Google<\/strong><span>Solo l'accesso. Google sa che sei entrato in questa app, noi non vediamo la tua password.<\/span><\/div>\n<\/div>\n<h3>Dove non vanno<\/h3>\n<p>Niente pubblicità, niente statistiche, nessun tracciamento. Nessuno vende o riceve i tuoi dati.<\/p>\n<h3>Fino a quando<\/h3>\n<p>Fino al 9 gennaio 2027, poi cancelliamo tutto. Puoi cancellare il tuo account prima, quando vuoi.<\/p>\n"], "cancella": ["Cancella account.", "\n<p class=\"lg-lead\">Cancelliamo subito, e per sempre, tutto quello che riguarda il tuo account.<\/p>\n<ul>\n<li>Il tuo nome e il tuo mostriciattolo.<\/li>\n<li>I tuoi pronostici e i tuoi punti: sparisci dalla classifica.<\/li>\n<li>Il tuo accesso, su tutti i telefoni.<\/li>\n<\/ul>\n<p>Non si può annullare. Se rientri con Google ricominci da zero, con una cartella nuova.<\/p>\n"]});
+const LEGALE=Object.assign({menu:["Privacy.",'<p class="lg-lead">Tutto su dati, privacy e regole della serata.</p><div class="acc-list lg-menu"><button type="button" data-lg="dati">Dove vanno i tuoi dati</button><button type="button" data-lg="privacy">Informativa privacy</button><button type="button" data-lg="termini">Termini della serata</button></div>']},{"privacy": ["Informativa privacy.", "\n<p class=\"lg-lead\">Come usiamo i tuoi dati nell'app \"Il Bingo dei Game Awards\" di Santa Officina, per la serata del 10 dicembre 2026.<\/p>\n<h3>Chi li tratta<\/h3>\n<p>Santa Officina, che organizza la serata, è titolare del trattamento. Per qualsiasi domanda sui tuoi dati scrivi a <a href=\"mailto:ruinastudio@gmail.com\">ruinastudio@gmail.com<\/a>.<\/p>\n<h3>Quali dati<\/h3>\n<ul>\n<li><b>Dall'accesso con Google:<\/b> nome, email e il codice che identifica il tuo account Google. Non vediamo mai la tua password.<\/li>\n<li><b>Nel gioco:<\/b> il nome che scegli, il tuo mostriciattolo, i pronostici e i punti.<\/li>\n<li><b>Tecnici:<\/b> un cookie per restare collegato e l'indirizzo IP, che il server registra per pochi giorni per sicurezza.<\/li>\n<\/ul>\n<h3>A cosa servono<\/h3>\n<p>Solo a farti giocare: farti entrare, salvare la tua cartella, calcolare la classifica e riconoscere chi organizza. La base è il servizio che chiedi usando l'app (art. 6.1.b GDPR) e, per i log di sicurezza, il nostro interesse a tenere l'app protetta (art. 6.1.f).<\/p>\n<h3>Chi li vede<\/h3>\n<p>Gli altri partecipanti, e lo schermo della serata, vedono solo il nome che scegli, il mostriciattolo, i punti e i momenti indovinati. La tua email non è mostrata a nessuno: serve solo per l'accesso e per riconoscere gli admin.<\/p>\n<h3>Dove sono<\/h3>\n<p>App e dati sono su Cloudflare, con i dati salvati nell'Unione Europea. Google gestisce solo l'accesso, secondo la sua informativa privacy. Non usiamo pubblicità né statistiche, non tracciamo nessuno e non vendiamo o cediamo i dati. Caratteri e librerie arrivano dal nostro server, non da siti esterni.<\/p>\n<h3>Per quanto<\/h3>\n<p>Fino a 30 giorni dopo la serata, cioè entro il 9 gennaio 2027. Poi cancelliamo tutto. L'accesso resta valido al massimo 60 giorni. Puoi cancellare il tuo account prima, quando vuoi, da Account.<\/p>\n<h3>I tuoi diritti<\/h3>\n<p>Puoi chiedere di vedere, correggere, cancellare o portare via i tuoi dati, o di limitarne l'uso o opporti. Il nome e il mostriciattolo li cambi da \"Modifica personaggio\". Per cancellare tutto c'è \"Cancella account\". Per il resto scrivi a <a href=\"mailto:ruinastudio@gmail.com\">ruinastudio@gmail.com<\/a>. Puoi anche fare reclamo al Garante per la protezione dei dati personali (garanteprivacy.it).<\/p>\n<h3>Età<\/h3>\n<p>Per giocare devi avere almeno 14 anni.<\/p>\n<h3>Cookie<\/h3>\n<p>Usiamo solo un cookie tecnico per tenerti collegato, e la memoria del telefono per piccole preferenze, per esempio se hai già visto \"Come si gioca\". Niente cookie di profilazione o di terze parti.<\/p>\n<p class=\"lg-agg\">Ultimo aggiornamento: 25 novembre 2026.<\/p>\n"], "termini": ["Termini della serata.", "\n<p class=\"lg-lead\">Le regole per usare l'app \"Il Bingo dei Game Awards\" di Santa Officina.<\/p>\n<h3>Che cos'è<\/h3>\n<p>Un gioco gratuito tra amici per seguire insieme The Game Awards 2026, giovedì 10 dicembre. Non si paga niente e non si vince denaro: non è una scommessa né un concorso a premi.<\/p>\n<h3>Non è ufficiale<\/h3>\n<p>L'app non è collegata né approvata da The Game Awards o dalle aziende e dai giochi nominati. I loro nomi e marchi appartengono ai rispettivi proprietari e sono usati solo per indicare i momenti dello show.<\/p>\n<h3>Come si gioca<\/h3>\n<ul>\n<li>Scegli 8 momenti tra i 27 della cartella: 3 Comuni, 3 Rari, 1 Epico e 1 Leggendario.<\/li>\n<li>Le scelte si chiudono prima dell'inizio dello show.<\/li>\n<li>I momenti successi li conferma chi organizza. La sua decisione vale per la classifica.<\/li>\n<li>A pari punti passa avanti chi ha indovinato il momento più raro, poi chi ha chiuso i pronostici per primo.<\/li>\n<\/ul>\n<h3>Account<\/h3>\n<p>Un account a persona, con Google. Usa un nome rispettoso: chi organizza può cambiarlo o toglierti dalla serata se serve.<\/p>\n<h3>Funzionamento<\/h3>\n<p>L'app è offerta così com'è, per una serata tra amici. Facciamo del nostro meglio, ma può avere errori o fermarsi. Non rispondiamo di eventuali danni causati dall'uso dell'app, salvo quanto la legge non permette di escludere.<\/p>\n<h3>Cambi<\/h3>\n<p>Possiamo aggiornare queste regole. La versione nuova sarà sempre qui.<\/p>\n<h3>Contatti<\/h3>\n<p>Per domande scrivi a <a href=\"mailto:ruinastudio@gmail.com\">ruinastudio@gmail.com<\/a>.<\/p>\n<p class=\"lg-agg\">Ultimo aggiornamento: 2 dicembre 2026.<\/p>\n"], "dati": ["Dove vanno i tuoi dati.", "\n<p class=\"lg-lead\">In breve: tre posti, e nient'altro.<\/p>\n<div class=\"lg-cards\">\n<div class=\"lg-card\"><b>01<\/b><strong>Il tuo telefono<\/strong><span>Piccole preferenze, per esempio se hai già visto \"Come si gioca\". Restano solo sul telefono.<\/span><\/div>\n<div class=\"lg-card\"><b>02<\/b><strong>Cloudflare · Unione Europea<\/strong><span>Il tuo account e il gioco: nome, mostriciattolo, pronostici e punti, più l'email per l'accesso. Lì gira l'app.<\/span><\/div>\n<div class=\"lg-card\"><b>03<\/b><strong>Google<\/strong><span>Solo l'accesso. Google sa che sei entrato in questa app, noi non vediamo la tua password.<\/span><\/div>\n<\/div>\n<h3>Dove non vanno<\/h3>\n<p>Niente pubblicità, niente statistiche, nessun tracciamento. Nessuno vende o riceve i tuoi dati.<\/p>\n<h3>Fino a quando<\/h3>\n<p>Fino al 9 gennaio 2027, poi cancelliamo tutto. Puoi cancellare il tuo account prima, quando vuoi.<\/p>\n"], "cancella": ["Cancella account.", "\n<p class=\"lg-lead\">Cancelliamo subito, e per sempre, tutto quello che riguarda il tuo account.<\/p>\n<ul>\n<li>Il tuo nome e il tuo mostriciattolo.<\/li>\n<li>I tuoi pronostici e i tuoi punti: sparisci dalla classifica.<\/li>\n<li>Il tuo accesso, su tutti i telefoni.<\/li>\n<\/ul>\n<p>Non si può annullare. Se rientri con Google ricominci da zero, con una cartella nuova.<\/p>\n"]});
 let lgCur="";
 function apriLegale(k){const p=LEGALE[k];lgCur=k;$("lg-back").innerHTML=(["dati","privacy","termini"].includes(k)?"&larr; Privacy":"&larr; Account");if(!p)return;$("lg-ttl").textContent=p[0];$("lg-body").innerHTML=p[1];
   $("lg-del").hidden=k!=="cancella";$("lg-del-conf").hidden=true;$("lg-del-err").hidden=true;$("lg-del-go").hidden=false;$("legal").hidden=false;$("legal").scrollTop=0}
@@ -1444,6 +1594,7 @@ async function afterAuth(){
   if(await escluso())return;
   await loadSerata();
   await loadMomenti();
+  loadGoty();
   const {data,error}=await sb.from("giocatori").select("*").eq("id",user.id).maybeSingle();
   if(error){setSync(false,"errore di collegamento");toast("Errore: "+error.message)}
   me=data||null;
@@ -1517,23 +1668,23 @@ function render(){
   me.cartella.forEach((m,i)=>{
     const seg=!!me.segni[m],cf=live.has(m);
     const cls="cell"+(seg&&cf?" on lock":"")+(seg&&!cf?" wait":"")+(!seg&&cf?" miss":"");
-    const cmf=PUNTI[m]===1&&!seg&&!cf&&aperte&&!finita&&nComuni(me.segni)>=MAXC;const key=cls+"|"+m+(cmf?"|f":"");
+    const cmf=!seg&&!cf&&aperte&&!finita&&pieno(me.segni,m);const key=cls+"|"+m+(cmf?"|f":"");
     if(reuse){const o=card.children[i];if(o.dataset.k===key)return;o.remove();}
     const b=document.createElement("button");b.type="button";b.dataset.k=key;
     b.className=cls;
     b.setAttribute("aria-pressed",seg);
     b.setAttribute("aria-label",MOMENTI[m]+", "+PUNTI[m]+(PUNTI[m]===1?" punto":" punti")+(seg&&cf?", indovinato":seg?", tuo pronostico":cf?", già successo":""));
-    const n=document.createElement("span");n.className="n p"+PUNTI[m];n.textContent=(seg&&cf?"PRESO +":"+")+PUNTI[m];
+    const n=document.createElement("span");n.className="n p"+TIER[PUNTI[m]];n.textContent=(seg&&cf?"PRESO +":"+")+PUNTI[m];
     const t=document.createElement("span");t.className="t";if(seg&&cf){const h=document.createElement("span");h.className="hls";h.textContent=MOMENTI[m];t.append(h)}else t.textContent=MOMENTI[m];
-    b.append(n,t);if(cmf)b.classList.add("cm-full");b.dataset.r=PUNTI[m];{const k=document.createElement("i");k.className="rk";k.textContent=RARITA[PUNTI[m]];b.insertBefore(k,t)}b.addEventListener("click",()=>tap(m));card.insertBefore(b,card.children[i]||null);
+    b.append(n,t);if(cmf)b.classList.add("cm-full");b.dataset.r=TIER[PUNTI[m]];{const k=document.createElement("i");k.className="rk";k.textContent=RARITA[PUNTI[m]];b.insertBefore(k,t)}b.addEventListener("click",()=>tap(m));card.insertBefore(b,card.children[i]||null);
   });
   const all=players.filter(p=>p.id!==me.id).concat([me]);const cl=classifica(all);const pos=cl.findIndex(x=>x.p===me);const mine=cl[pos];
   $("pt").textContent=mine.pt;$("ptt").textContent=mine.pt===1?"punto":"punti";
-  const sg=$("segs");sg.textContent="";for(let k=0;k<MAXP;k++){const q=document.createElement("i");if(k<st.conf)q.className="ok";else if(k<mine.scelti)q.className="on";if(lastScelti>=0&&mine.scelti>lastScelti&&k===mine.scelti-1)q.classList.add("nw");sg.append(q)}lastScelti=mine.scelti;{const nc=nComuni(me.segni);$("xpt").innerHTML="";const a=document.createElement("span");a.textContent=mine.scelti+"/"+MAXP+" scelti";const c=document.createElement("span");c.className="cm-ct"+(nc>=MAXC?" pieno":"");c.textContent="Comuni "+nc+"/"+MAXC;$("xpt").append(a,c)}
+  const sg=$("segs");sg.textContent="";for(let k=0;k<MAXP;k++){const q=document.createElement("i");if(k<st.conf)q.className="ok";else if(k<mine.scelti)q.className="on";if(lastScelti>=0&&mine.scelti>lastScelti&&k===mine.scelti-1)q.classList.add("nw");sg.append(q)}lastScelti=mine.scelti;{$("xpt").innerHTML="";const a=document.createElement("span");a.textContent=mine.scelti+"/"+MAXP+" scelti";$("xpt").append(a)}
   const h=$("howto");h.classList.toggle("closed",!aperte||finita);
-  h.hidden=aperte&&!finita;h.innerHTML=finita?"<b>Serata finita!</b> Sei <b>"+(pos+1)+"°</b> con "+mine.pt+(mine.pt===1?" punto.":" punti."):aperte?"Scegli fino a <b>"+MAXP+" momenti</b> che secondo te succederanno stasera. Al massimo 4 da 1 punto: per gli altri rischia su quelli da 2, 3 o 5. Quando un momento succede non si può più cambiare.":"<b>Scelte chiuse.</b> Ora guarda lo show.";
-  $("rank").innerHTML="<b>"+(pos+1)+"°</b> su "+all.length+" · "+st.conf+(st.conf===1?" indovinato":" indovinati");
-  renderRank(cl,pos);renderAcc(mine,pos);
+  h.hidden=aperte&&!finita;h.innerHTML=finita?"<b>Serata finita!</b> Sei <b>"+(pos+1)+"°</b> con "+mine.pt+(mine.pt===1?" punto.":" punti."):aperte?"Scegli <b>"+MAXP+" momenti</b> che secondo te succederanno stasera: 3 Comuni, 3 Rari, 1 Epico e 1 Leggendario. Quando un momento succede non si può più cambiare.":"<b>Scelte chiuse.</b> Ora guarda lo show.";
+  $("rank").innerHTML=finita?"<b>"+(pos+1)+"°</b> su "+all.length+" · "+st.conf+(st.conf===1?" indovinato":" indovinati"):"<b>"+st.conf+"</b> "+(st.conf===1?"indovinato":"indovinati"); // v79 classifica a sorpresa: la posizione si scopre a fine serata
+  if(finita)renderRank(cl,pos);renderAcc(mine,pos);renderAcc2();renderGoty();
 }
 let rankIdx={},leader=null,feedVisti=null;
 function renderPodio(cl){const pd=$("cl-pod");pd.textContent="";const top=cl.slice(0,3);if(!top.length)return;
@@ -1580,13 +1731,13 @@ function renderRank(cl,pos){
 function renderAcc(mine,pos){
   $("acc-av").innerHTML=avatarSVG(me.avatar);$("acc-nm").innerHTML='<span class="hl"></span>';$("acc-nm").firstChild.textContent=me.nome;
   $("acc-mail").textContent=(user&&user.email)?user.email:"";
-  $("acc-pos").textContent=(pos+1)+"°";$("acc-pt").textContent=mine.pt;$("acc-sc").textContent=mine.scelti+"/"+MAXP;
+  $("acc-pos").textContent=(pos+1)+"°";$("acc-pos-l").textContent="posizione";$("acc-pt").textContent=mine.pt;$("acc-sc").textContent=mine.scelti+"/"+MAXP;
 }
 // ---------- salvataggio dei pronostici ----------
 // Se manca la rete il pronostico resta in attesa e si riprova da solo; se il database lo rifiuta
 // (scelte chiuse, momento già successo...) il telefono torna a mostrare quello che c'è davvero sul database.
 let saving=Promise.resolve(),pending=0,dirty=false;
-const MOTIVI={"scelte chiuse":"Le scelte sono state chiuse proprio ora: quel pronostico non è stato salvato.","serata finita":"La serata è finita: i pronostici non si cambiano più.","massimo 8 pronostici":"Puoi scegliere al massimo "+MAXP+" momenti.","momento già successo":"Quel momento è già successo: non si può più cambiare.","massimo 4 Comuni":"Hai già 4 Comuni da 1 punto: per gli altri pronostici devi rischiare."};
+const MOTIVI={"scelte chiuse":"Le scelte sono state chiuse proprio ora: quel pronostico non è stato salvato.","serata finita":"La serata è finita: i pronostici non si cambiano più.","massimo 8 pronostici":"Puoi scegliere al massimo "+MAXP+" momenti.","momento già successo":"Quel momento è già successo: non si può più cambiare.","massimo 3 Comuni":"Hai già 3 Comuni: togline una per cambiarla.","massimo 3 Rari":"Hai già 3 Rari: togline uno per cambiarlo.","massimo 1 Epico":"Hai già il tuo Epico: toglilo per cambiarlo.","massimo 1 Leggendario":"Hai già il tuo Leggendario: toglilo per cambiarlo."};
 function spiega(e){const m=(e&&e.message)||"";for(const k in MOTIVI)if(m.includes(k))return MOTIVI[k];return "Non salvato: riprova tra poco."}
 const erroreDiRete=e=>!e.code;
 async function ricaricaMe(){const {data}=await sb.from("giocatori").select("segni").eq("id",user.id).maybeSingle();if(data&&me&&!pending){me.segni=data.segni;render()}}
@@ -1600,7 +1751,7 @@ async function tap(i){
   if(finita){toast("La serata è finita: la classifica è definitiva.");return}
   if(!aperte&&!live.has(i)){toast("Le scelte sono chiuse: ora goditi lo show e guarda se indovini.");return}
   if(live.has(i)){toast(me.segni[i]?"Indovinato! Questo resta tuo.":"Questo momento è già successo: troppo tardi per sceglierlo.");return}
-  if(!me.segni[i]&&PUNTI[i]===1&&nComuni(me.segni)>=MAXC){toast("Hai già "+MAXC+" Comuni da 1 punto: per gli altri pronostici devi rischiare.");const cd=$("card");cd.classList.remove("cmshk");void cd.offsetWidth;cd.classList.add("cmshk");setTimeout(()=>cd.classList.remove("cmshk"),400);return}
+  if(!me.segni[i]&&pieno(me.segni,i)){const pt=PUNTI[i];toast(LIM[pt]>1?"Hai già "+LIM[pt]+" "+RARITA_PL[pt]+": togline uno per cambiarlo.":"Hai già il tuo "+RARITA[pt]+": toglilo per cambiarlo.");const cd=$("card");cd.classList.remove("cmshk");void cd.offsetWidth;cd.classList.add("cmshk");setTimeout(()=>cd.classList.remove("cmshk"),400);return}
   if(!me.segni[i]&&me.segni.filter(Boolean).length>=MAXP){toast("Hai già scelto "+MAXP+" momenti: togline uno per cambiare.");return}
   me.segni=me.segni.slice();me.segni[i]=!me.segni[i];
   render();const cl_=$("card").children[me.cartella.indexOf(i)];cl_.classList.add("thump");cl_.addEventListener("animationend",()=>cl_.classList.remove("thump"),{once:true});
@@ -1660,7 +1811,7 @@ async function loadSerata(){const {data}=await sb.from("serata").select("*").eq(
   aperte=data?data.scelte_aperte!==false:true;finita=!!(data&&data.finita===true);
   {const st=finita?"chiusa":aperte?"aperte":"diretta";document.querySelectorAll(".hd-st").forEach(e=>{e.dataset.st=st;e.querySelector(".hd-stt").textContent={aperte:"SCELTE APERTE",diretta:"IN DIRETTA",chiusa:"SERATA CHIUSA"}[st]})}
   render();adminRender();tvRender();
-  if(serataLetta&&finita&&!prima&&me&&$("admin").hidden&&$("screen").hidden)finale();
+  if(serataLetta&&finita&&!prima&&me&&$("admin").hidden&&$("screen").hidden)loadPlayers().then(()=>finale()); // v79: a fine serata arrivano tutti i giocatori, prima no
   serataLetta=true}
 async function loadMomenti(){const prev=live;const {data}=await sb.from("momenti").select("id");live=new Set((data||[]).map(r=>r.id).filter(i=>i>=0&&i<N));
   if(me){const nuovi=[...live].filter(i=>!prev.has(i)&&me.segni[i]);if(synced&&nuovi.length&&$("admin").hidden&&$("screen").hidden)hit(nuovi[nuovi.length-1])}synced=true;
@@ -1678,7 +1829,7 @@ function loadPlayersPresto(){clearTimeout(lpT);lpT=setTimeout(loadPlayers,300+Ma
 const vedeTutti=()=>regia||isRegia()||isAdmin(); // admin e schermo TV seguono ogni tocco, i giocatori no (meno traffico)
 function reconnect(why){setSync(false,why);clearTimeout(retryT);const wait=Math.min(30000,2000*Math.pow(2,retry++));
   retryT=setTimeout(()=>{subscribed=false;subscribe();refreshAll()},wait)}
-async function refreshAll(){if(!sb||!user)return;if(dirty&&me)save();await loadSerata();await loadMomenti();await loadPlayers();loadEsclusi()}
+async function refreshAll(){if(!sb||!user)return;if(dirty&&me)save();await loadSerata();await loadMomenti();await loadPlayers();loadEsclusi();loadGoty()}
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&user){refreshAll();if(!chanOk)reconnect("riconnessione…")}});
 window.addEventListener("online",()=>{if(user){retry=0;reconnect("riconnessione…")}});
 window.addEventListener("offline",()=>setSync(false,"senza rete, riprovo da solo"));
@@ -1690,8 +1841,9 @@ function subscribe(){
   let c=sb.channel("bingo")
     .on("postgres_changes",{event:"*",schema:"public",table:"esclusi"},()=>{if(regia)loadEsclusi();else escluso()})
     .on("postgres_changes",{event:"*",schema:"public",table:"momenti"},()=>{loadMomenti();if(!tutti)loadPlayersPresto()})
-    .on("postgres_changes",{event:"*",schema:"public",table:"serata"},()=>loadSerata());
-  if(tutti)c=c.on("postgres_changes",{event:"*",schema:"public",table:"giocatori"},()=>loadPlayersSoon());
+    .on("postgres_changes",{event:"*",schema:"public",table:"serata"},()=>loadSerata())
+    .on("postgres_changes",{event:"*",schema:"public",table:"goty"},()=>tutti?loadGotySoon():loadGotyPresto());
+  if(tutti)c=c.on("postgres_changes",{event:"*",schema:"public",table:"giocatori"},()=>loadPlayersSoon()).on("postgres_changes",{event:"*",schema:"public",table:"gotyv"},()=>loadGotySoon());
   chan=c.subscribe(s=>{if(s==="SUBSCRIBED"){chanOk=true;retry=0;setSync(true,"in diretta")}else if(s==="CHANNEL_ERROR"||s==="TIMED_OUT"||s==="CLOSED"){chanOk=false;reconnect("diretta interrotta, riprovo da solo")}});
 }
 
@@ -1719,8 +1871,8 @@ function tvRender(){
   const cl=classifica(players);
   $("st-p").textContent=players.length;$("st-m").textContent=live.size;$("st-f").textContent=finita?"Finita":aperte?"Scelte aperte":"Show in corso";
   $("tv-join").hidden=finita;
-  $("tv-msg").innerHTML=finita?"<b>Serata finita!</b> Ecco il podio dei pronostici.":aperte?"<b>Inquadra il QR</b> e scegli fino a "+MAXP+" momenti: i più rari valgono di più.":"<b>Pronostici chiusi.</b> Ogni momento che succede fa salire la classifica.";
-  const bd=$("tv-board");bd.textContent="";
+  $("tv-msg").innerHTML=finita?"<b>Serata finita!</b> Ecco il podio dei pronostici.":aperte?"<b>Inquadra il QR</b>, scegli i tuoi "+MAXP+" momenti e vota il tuo GOTY.":"<b>Pronostici chiusi.</b> La classifica è una sorpresa: il podio arriva a fine serata.";
+  const bd=$("tv-board");bd.textContent="";$("tv-goty").hidden=true;
   if(finita&&cl.length){
     const po=document.createElement("div");po.className="podio";
     [1,0,2].forEach(k=>{const x=cl[k];const d=document.createElement("div");d.className="pl p"+(k+1);
@@ -1728,12 +1880,9 @@ function tvRender(){
       const st=document.createElement("div");st.className="step";st.textContent=(k+1);d.append(st);po.append(d)});
     bd.append(po);
     if(cl.length>3){const ol=document.createElement("ol");ol.className="tv-rank tv-rest";cl.slice(3,11).forEach((x,i)=>ol.append(riga(x,i+3,false)));bd.append(ol)}
-  }else{
-    const ol=document.createElement("ol");ol.className="tv-rank";
-    if(!cl.length){const p=document.createElement("p");p.className="empty";p.textContent="Ancora nessun giocatore: inquadra il QR e crea il tuo personaggio.";ol.append(p)}
-    cl.slice(0,12).forEach((x,i)=>ol.append(riga(x,i,i===0&&x.pt>0)));bd.append(ol)}
+  }else tvGoty(bd); // v79: durante la serata la classifica è una sorpresa, in TV vanno i GOTY della sala
   const mo=$("tv-mom");mo.textContent="";
-  if(!live.size){const p=document.createElement("p");p.className="empty";p.textContent="Ancora niente. Il primo momento confermato compare qui.";mo.append(p)}
+  if(!live.size){const p=document.createElement("li");p.className="empty";p.textContent="Ancora niente. Il primo momento confermato compare qui.";mo.append(p)}
   [...live].forEach(i=>{const li=document.createElement("li");const a=document.createElement("i");a.textContent="+"+PUNTI[i];const t=document.createElement("span");t.textContent=MOMENTI[i];
     const c=document.createElement("small");c.textContent=players.filter(p=>p.segni&&p.segni[i]).length+" ✓";li.append(a,t,c);mo.append(li)});
 }
@@ -1749,10 +1898,156 @@ function finale(){const all=players.filter(p=>p.id!==me.id).concat([me]);const c
   if(pos<3)confetti($("cf"));w.hidden=false;w.classList.remove("go");void w.offsetWidth;w.classList.add("go")}
 $("sc-out").addEventListener("click",()=>{location.hash=""});
 
+// ---------- v79: I GOTY della sala ----------
+// Il pubblico vota 8 premi dei TGA 2026 (un candidato per premio) da quando entra fino a "Chiudi le scelte".
+// Durante lo show l'admin mostra in TV il risultato della sala di un premio alla volta; i giocatori lo vedono nella scheda Risultati.
+let gotyS={mostrati:[],attuale:-1,ufficiali:{},voti:GOTY.map(()=>null),totali:GOTY.map(()=>null),votanti:null},gotyV="lista",gotyLetto=false,gotyBusy=false;
+const mieiVoti=()=>(me&&Array.isArray(me.goty)&&me.goty.length===GOTY.length)?me.goty:GOTY.map(()=>-1);
+const imgGioco=n=>GIMG[n]?"goty/"+GIMG[n]+".jpg":"";
+function fotoGioco(n,cls){ // foto del gioco, oppure il nome scritto grande se la foto non c'è
+  const f=imgGioco(n);if(f){const i=document.createElement("img");i.src=f;i.alt="";i.loading="lazy";if(cls)i.className=cls;return i}
+  const d=document.createElement("span");d.className="gv-nofoto"+(cls?" "+cls:"");d.textContent=n.replace(/[^A-Za-z0-9 ]/g,"").split(" ").filter(Boolean).slice(0,3).map(w=>w[0]).join("").toUpperCase();return d}
+async function loadGoty(){if(!sb||!user)return;const {data,error}=await sb.rpc("goty_stato");if(error||!data)return;
+  const prima=new Set(gotyS.mostrati);gotyS=data;
+  const nuovi=data.mostrati.filter(p=>!prima.has(p));
+  if(gotyLetto&&nuovi.length&&tab!=="rank"&&!regia){const bd=$("tb-badge");bd.textContent=(+bd.textContent||0)*(bd.hidden?0:1)+nuovi.length;bd.hidden=false}
+  gotyLetto=true;renderGoty();adminRender();tvRender()}
+let gotyT=null;
+function loadGotySoon(){clearTimeout(gotyT);gotyT=setTimeout(loadGoty,400)}
+function loadGotyPresto(){clearTimeout(gotyT);gotyT=setTimeout(loadGoty,200+Math.random()*2800)} // i telefoni non chiedono tutti nello stesso istante
+function perc(p){const v=gotyS.voti[p],t=gotyS.totali[p];if(!v||!t)return null;
+  return GOTY[p][1].map((n,c)=>({n,c,v:v[c],pc:Math.round(v[c]/t*100)})).sort((a,b)=>b.v-a.v||a.c-b.c)}
+function testa(id,ey,html){const h=document.createElement("header");h.className="pgh";h.id=id||"";h.innerHTML='<p class="ey"></p><h2 class="pg-t">'+html+'</h2>';h.firstChild.textContent=ey;return h}
+async function vota(p,c){if(gotyBusy)return;
+  if(finita){toast("La serata è finita: i voti sono chiusi.");return}
+  if(!aperte){toast("I voti sono chiusi: ora guarda i risultati in TV.");return}
+  const prima=mieiVoti().slice(),nuovi=prima.slice();nuovi[p]=nuovi[p]===c?-1:c;me.goty=nuovi;renderGoty();renderAcc2();
+  gotyBusy=true;const {data,error}=await sb.rpc("goty_vota",{p,c:nuovi[p]});gotyBusy=false;
+  if(error){me.goty=prima;renderGoty();renderAcc2();toast(/voti chiusi/.test(error.message)?"I voti sono stati chiusi proprio ora: quel voto non è stato salvato.":"Voto non salvato: "+error.message);return}
+  if(Array.isArray(data))me.goty=data;
+  if(nuovi[p]>=0&&GOTY.length>1){setTimeout(()=>{if(gotyV===p){gotyV="lista";renderGoty();window.scrollTo(0,0)}},450)}}
+function renderGoty(){
+  const box=$("goty");if(!box||!me)return;
+  const tb=$("tb-rank-t");if(tb)tb.textContent=finita?"Classifica":aperte?"Vota":"Risultati";
+  $("cl-wrap").hidden=!finita;
+  box.textContent="";const mv=mieiVoti();
+  if(finita){gotyV="lista"} // a serata chiusa i GOTY vanno sotto la classifica, solo l'elenco
+  if(gotyV!=="lista"&&!(gotyV>=0&&gotyV<GOTY.length))gotyV="lista";
+  if(gotyV!=="lista"&&!aperte&&!gotyS.mostrati.includes(gotyV))gotyV="lista";
+  const uno=GOTY.length===1;
+  if(uno&&!finita){ // un solo premio: niente elenco, si va dritti al voto (o al risultato)
+    if(aperte||gotyS.mostrati.includes(0))gotyV=0;
+    else{const mio=mv[0]>=0?GOTY[0][1][mv[0]]:null;
+      box.append(testa("","Game of the Year",'Il GOTY della <span class="hl">sala</span>.'));
+      const s=document.createElement("p");s.className="gv-sub";s.textContent="I voti sono chiusi. Il risultato della sala arriva in TV durante lo show, prima del vincitore ufficiale.";box.append(s);
+      const c=document.createElement("div");c.className="gv-hero gv-mio";c.append(mio?fotoGioco(mio):Object.assign(document.createElement("span"),{className:"gv-nofoto",textContent:"?"}));
+      const cap=document.createElement("div");cap.className="cap";const cs=document.createElement("span");cs.textContent=mio?"Il tuo voto":"Non hai votato";const cb=document.createElement("b");cb.textContent=mio||"Peccato!";cap.append(cs,cb);c.append(cap);box.append(c);return}}
+  if(gotyV==="lista"){
+    if(finita){const h=document.createElement("h3");h.textContent=GOTY.length===1?"Il GOTY della sala":"I GOTY della sala";box.append(h)}
+    else if(aperte){box.append(testa("","I GOTY della sala",'Vota i tuoi <span class="hl">GOTY</span>.'));
+      const s=document.createElement("p");s.className="gv-sub";s.textContent="Vota prima dello show. I risultati della sala si scoprono in TV, premio per premio.";box.append(s)}
+    else{box.append(testa("","Durante lo show",'I risultati della <span class="hl">sala</span>.'));
+      const s=document.createElement("p");s.className="gv-sub";s.textContent="Un premio alla volta, quando va in TV.";box.append(s)}
+    const l=document.createElement("div");l.className="gv-l";
+    const ordine=aperte&&!finita?GOTY.map((_,p)=>p):gotyS.mostrati.slice().reverse().concat(GOTY.map((_,p)=>p).filter(p=>!gotyS.mostrati.includes(p)));
+    ordine.forEach(p=>{const r=document.createElement("button");r.type="button";r.className="gv-r";const mio=mv[p]>=0?GOTY[p][1][mv[p]]:null;
+      const cn=document.createElement("span");const t=document.createElement("span");t.className="cn";t.textContent=GOTY[p][0];const sm=document.createElement("small");cn.append(t,sm);
+      const go=document.createElement("span");go.className="go";
+      if(aperte&&!finita){
+        r.append(mio?fotoGioco(mio,"th"):Object.assign(document.createElement("span"),{className:"th vuoto",textContent:"?"}));
+        if(mio){sm.append("Il tuo voto: ");const b=document.createElement("b");b.textContent=mio;sm.append(b);go.className="go no";go.textContent="Cambia"}
+        else{sm.textContent="Non hai ancora votato";go.textContent="Vota"}
+        r.addEventListener("click",()=>{gotyV=p;renderGoty();window.scrollTo(0,0)})}
+      else if(gotyS.mostrati.includes(p)){const pc=perc(p);r.classList.add("aperta");
+        r.append(pc?fotoGioco(pc[0].n,"th"):Object.assign(document.createElement("span"),{className:"th vuoto",textContent:"?"}));
+        if(pc){sm.append("Il più votato in sala: ");const b=document.createElement("b");b.textContent=pc[0].n+" · "+pc[0].pc+"%";sm.append(b)}else sm.textContent="Nessuno ha votato questo premio";
+        go.className="go no";go.textContent="›";r.addEventListener("click",()=>{gotyV=p;renderGoty();window.scrollTo(0,0)})}
+      else{r.classList.add("attesa");r.disabled=true;const th=document.createElement("span");th.className="th";th.append(document.createElement("i"));r.append(th);
+        sm.textContent=(finita?"Non mostrato in TV":"Non ancora in TV")+" · tuo voto: "+(mio||"nessuno");go.className="go no"}
+      r.append(cn,go);l.append(r)});
+    box.append(l);
+    if(aperte&&!finita){const fatti=mv.filter(c=>c>=0).length;const f=document.createElement("p");f.className="gv-foot";f.textContent=fatti===GOTY.length?"Hai votato tutti i premi. Puoi cambiare idea fino all'inizio dello show.":"Puoi votare tutti i premi o solo quelli che vuoi.";box.append(f)}
+    return}
+  const p=gotyV,back=document.createElement("button");back.type="button";back.className="gv-back";back.textContent=aperte?"← Tutti i premi":"← Risultati";
+  back.addEventListener("click",()=>{gotyV="lista";renderGoty();window.scrollTo(0,0)});if(!uno)box.append(back);
+  if(aperte){
+    box.append(testa("",GOTY[p][0],p===0?'Chi è il tuo <span class="hl">GOTY</span>?':'Il tuo <span class="hl">voto</span>.'));
+    if(uno){const s=document.createElement("p");s.className="gv-sub";s.textContent="Vota prima dello show. Il risultato della sala si scopre in TV, prima del vincitore ufficiale.";box.append(s)}
+    const g=document.createElement("div");g.className="gv-cards";
+    GOTY[p][1].forEach((n,c)=>{const b=document.createElement("button");b.type="button";b.className="gv-c"+(mv[p]===c?" sel":"");b.setAttribute("aria-pressed",mv[p]===c);
+      b.append(fotoGioco(n));if(mv[p]===c){const bd=document.createElement("span");bd.className="bd";bd.textContent="Il tuo voto";b.append(bd)}
+      const nm=document.createElement("span");nm.className="nm";nm.textContent=n;b.append(nm);b.addEventListener("click",()=>vota(p,c));g.append(b)});
+    box.append(g);const s=document.createElement("p");s.className="gv-foot";s.textContent=mv[p]>=0?"Tocca di nuovo il tuo voto per toglierlo.":"Un solo voto per premio.";box.append(s);return}
+  const pc=perc(p),tot=gotyS.totali[p]||0;
+  box.append(testa("",GOTY[p][0]+" · "+tot+(tot===1?" voto":" voti"),p===0?'Il GOTY della <span class="hl">sala</span>.':'Il voto della <span class="hl">sala</span>.'));
+  if(!pc){const e=document.createElement("p");e.className="gv-sub";e.textContent="Nessuno in sala ha votato questo premio.";box.append(e);return}
+  const hero=document.createElement("div");hero.className="gv-hero";hero.append(fotoGioco(pc[0].n));
+  const pcs=document.createElement("span");pcs.className="pc";pcs.textContent=pc[0].pc+"%";const cap=document.createElement("div");cap.className="cap";
+  const pari=pc.filter(x=>x.v===pc[0].v);const cs=document.createElement("span");cs.textContent=pari.length>1?"Pari merito in sala":"Il più votato in sala";const cb=document.createElement("b");cb.textContent=pari.map(x=>x.n).join(" e ");cap.append(cs,cb);hero.append(pcs,cap);box.append(hero);
+  const res=document.createElement("div");res.className="gv-res";
+  pc.slice(pari.length).forEach(x=>{const d=document.createElement("div");d.className="gv-x"+(mv[p]===x.c?" me":"");
+    d.innerHTML='<div class="top"><span></span><i></i></div><div class="b"><u></u></div>';d.querySelector("span").textContent=x.n;d.querySelector("i").textContent=x.pc+"%";d.querySelector("u").style.width=x.pc+"%";res.append(d)});
+  box.append(res);
+  const uf=gotyS.ufficiali[p];const tag=document.createElement("div");tag.className="gv-tag";const tr=document.createElement("span");tr.className="tr";const tx=document.createElement("span");
+  const b=t=>{const e=document.createElement("b");e.textContent=t;return e};
+  if(uf!=null){tr.textContent="★";tx.append("Vincitore ufficiale: ",b(GOTY[p][1][uf]),". ",pari.some(x=>x.c===uf)?"La sala aveva ragione!":"La sala si è sbagliata.")}
+  else if(mv[p]<0){tr.textContent="?";tx.append("Non avevi votato questo premio. Il vincitore ufficiale arriva dal palco.")}
+  else if(pari.some(x=>x.c===mv[p])){tr.textContent="✓";tx.append("Eri con la ",b("maggioranza"),": hai votato "+GOTY[p][1][mv[p]]+".")}
+  else{tr.textContent="!";tx.append("Eri in ",b("minoranza"),": hai votato "+GOTY[p][1][mv[p]]+".")}
+  tag.append(tr,tx);box.append(tag)}
+function renderAcc2(){if(!me)return;const n=mieiVoti().filter(c=>c>=0).length;
+  if(!finita){$("acc-pos").textContent=GOTY.length===1?(n?"✓":"–"):n+"/"+GOTY.length;$("acc-pos-l").textContent=GOTY.length===1?"voto GOTY":"voti GOTY"}}
+// ---------- admin: GOTY in TV ----------
+function adminGoty(){const box=$("ad-goty-l");if(!box)return;box.textContent="";
+  $("ad-goty-h").textContent=(gotyS.votanti==null?"":gotyS.votanti+(gotyS.votanti===1?" persona ha votato. ":" persone hanno votato. "))+"Si vota fino a \"Chiudi le scelte\". Quando sta per arrivare il Game of the Year tocca \"Mostra in TV\": il risultato della sala va sullo schermo e sui telefoni. Quando il palco annuncia il vincitore, toccalo.";
+  GOTY.forEach(([nome,cand],p)=>{const li=document.createElement("li");if(gotyS.attuale===p)li.className="ora";
+    const pc=perc(p),tot=gotyS.totali[p]||0;const mostrato=gotyS.mostrati.includes(p);
+    const t=document.createElement("div");t.className="hd";const b=document.createElement("b");b.textContent=nome;const sm=document.createElement("small");
+    sm.textContent=tot+(tot===1?" voto":" voti")+(pc?" · in testa "+pc[0].n+" "+pc[0].pc+"%":"");t.append(b,sm);
+    const bt=document.createElement("button");bt.type="button";bt.className="btn"+(gotyS.attuale===p?"":" alt");
+    bt.textContent=gotyS.attuale===p?"In TV ora · togli":mostrato?"Rimetti in TV":"Mostra in TV";
+    bt.addEventListener("click",()=>gotyMostra(gotyS.attuale===p?-1:p,true));t.append(bt);li.append(t);
+    if(mostrato){const ch=document.createElement("div");ch.className="uf";const lb=document.createElement("small");lb.textContent="Vincitore ufficiale:";ch.append(lb);
+      cand.forEach((n,c)=>{const x=document.createElement("button");x.type="button";x.className="chip"+(gotyS.ufficiali[p]===c?" on":"");x.textContent=n;
+        x.addEventListener("click",()=>gotyUfficiale(p,gotyS.ufficiali[p]===c?-1:c));ch.append(x)});
+      const nas=document.createElement("button");nas.type="button";nas.className="ghost";nas.textContent="Nascondi di nuovo ai giocatori";nas.addEventListener("click",()=>gotyMostra(p,false));ch.append(nas);li.append(ch)}
+    box.append(li)})}
+async function gotyMostra(p,on){const {data,error}=await sb.rpc("goty_mostra",{p,on});if(error){toast("Non salvato: "+error.message);return}if(data)gotyS=data;adminRender();renderGoty();tvRender();
+  toast(p<0?"Lo schermo torna alla schermata di attesa":on===false?"Premio nascosto di nuovo":"In TV: "+GOTY[p][0])}
+async function gotyUfficiale(p,c){const {data,error}=await sb.rpc("goty_ufficiale",{p,c});if(error){toast("Non salvato: "+error.message);return}if(data)gotyS=data;adminRender();renderGoty();tvRender()}
+// ---------- schermo TV: risultato della sala ----------
+function tvGotyFull(p){const ov=$("tv-goty");ov.textContent="";
+  const pc=perc(p)||[],tot=gotyS.totali[p]||0,uf=gotyS.ufficiali[p];
+  const top=pc[0];if(top)ov.append(fotoGioco(top.n));
+  const inn=document.createElement("div");inn.className="in";
+  const hd=document.createElement("div");hd.className="hd";const l=document.createElement("div");
+  const k=document.createElement("span");k.className="k";k.textContent="Il GOTY della sala · "+tot+(tot===1?" voto":" voti");
+  const h=document.createElement("h1");h.textContent=GOTY[p][0];l.append(k,h);
+  const tg=document.createElement("span");tg.className="tag";tg.innerHTML='<img src="icons/santa-officina-scritta.png" alt="Santa Officina">';hd.append(l,tg);inn.append(hd);
+  if(!top){const v=document.createElement("p");v.className="vuoto";v.textContent="Nessuno in sala ha votato.";inn.append(v)}
+  else{const b=document.createElement("div");b.className="big";b.textContent=top.pc+"%";
+    const pari=pc.filter(x=>x.v===top.v);const nm=document.createElement("div");nm.className="nm";const s=document.createElement("span");s.textContent=pari.map(x=>x.n).join(" e ");nm.append(s);if(pari.length>1)k.textContent+=" · pareggio";
+    const bot=document.createElement("div");bot.className="bot";const ul=document.createElement("ul");ul.className="ls";
+    pc.slice(pari.length).forEach(x=>{const li=document.createElement("li");if(uf===x.c)li.className="uf";const i=document.createElement("i");i.textContent=x.pc+"%";li.append(i,document.createTextNode(x.n));ul.append(li)});
+    const st=document.createElement("span");st.className="stamp";
+    if(uf==null){st.classList.add("att");st.textContent="Tra poco il vincitore ufficiale"}
+    else if(pari.some(x=>x.c===uf))st.textContent="Vincitore ufficiale · la sala aveva ragione";
+    else{st.classList.add("no");st.textContent="La sala si è sbagliata · vince "+GOTY[p][1][uf]}
+    bot.append(ul,st);inn.append(b,nm,bot)}
+  ov.append(inn);ov.hidden=false}
+function tvGoty(bd){const p=gotyS.attuale;const w=document.createElement("div");w.className="tvg";
+  if(p<0||!gotyS.mostrati.includes(p)){
+    w.classList.add("attesa");const k=document.createElement("span");k.className="k";k.textContent="Il GOTY della sala";const h=document.createElement("h1");h.innerHTML='Chi è il GOTY della <span>sala</span>?';
+    const s=document.createElement("p");s.className="ft";s.textContent=aperte?"Votate il vostro GOTY nella scheda Vota. Il risultato della sala arriva qui durante lo show.":"I voti sono chiusi. Il risultato della sala arriva prima del vincitore ufficiale.";
+    w.append(k,h,s);
+    if(gotyS.mostrati.length){const ol=document.createElement("ol");ol.className="fatti";gotyS.mostrati.slice().reverse().forEach(q=>{const pc=perc(q);if(!pc)return;const li=document.createElement("li");const a=document.createElement("span");a.textContent=GOTY[q][0];const b=document.createElement("b");b.textContent=pc[0].n;li.append(a,b);ol.append(li)});w.append(ol)}
+    bd.append(w);return}
+  tvGotyFull(p)} // v79: layout C a tutto schermo
+
 // ---------- pannello admin ----------
 function adminRender(){
   if($("admin").hidden)return;if(regia&&!adminLetti){adminLetti=true;loadAdmin()}$("ad-adm").hidden=!regia;
-  $("ad-no").hidden=regia;$("ad-body").hidden=!regia;$("ad-reset").hidden=!regia;$("ad-ges").hidden=!regia;
+  $("ad-no").hidden=regia;$("ad-body").hidden=!regia;$("ad-reset").hidden=!regia;$("ad-ges").hidden=!regia;$("ad-goty").hidden=!regia;if(regia)adminGoty();
   $("ad-fine-t").textContent=finita?"Riapri la serata":"Chiudi la serata";$("ad-fine").className="cta"+(finita?" stop":"");
   $("ad-fst").textContent=finita?"Serata chiusa":"Fine serata";$("ad-fsh").textContent=finita?"La classifica è definitiva e lo schermo mostra il podio. Riaprila solo se hai sbagliato.":"Quando finisce lo show chiudi la serata: tutto si blocca e sullo schermo classifica compare il podio.";
   const chi=players.filter(p=>(p.segni||[]).some(Boolean)).length;
@@ -1838,7 +2133,7 @@ $("ad-yes").addEventListener("click",async()=>{$("ad-conf").hidden=true;const {e
 let qrDone=false;
 function qr(){if(qrDone)return;const box=$("qr");const url=location.origin+location.pathname.replace(/debug\.html$/,"");
   if(typeof QRCode==="undefined"){box.innerHTML='<p class="qr-miss">QR non disponibile: condividi il link della pagina.</p>';return}
-  new QRCode(box,{text:url,width:512,height:512,colorDark:"#000000",colorLight:"#FFFFFF",correctLevel:QRCode.CorrectLevel.M});qrDone=true}
+  new QRCode(box,{text:url,width:512,height:512,colorDark:"#000000",colorLight:"#FFFFFF",correctLevel:QRCode.CorrectLevel.M});box.setAttribute("role","img");box.setAttribute("aria-label","QR code per entrare nel bingo: "+url);box.querySelectorAll("img,canvas").forEach(e=>{e.alt="";e.setAttribute("aria-hidden","true")});qrDone=true}
 function route(){
   const on=isRegia()&&!!user;$("screen").hidden=!on;
   const ad=isAdmin()&&!!user;$("admin").hidden=!ad;$("tabbar").hidden=on||ad||$("game").hidden;
@@ -1866,7 +2161,7 @@ if(DEBUG){
   $("x-inst").addEventListener("click",()=>{layoutInst(true);skipInst=false;try{sessionStorage.removeItem("sq-skip-inst")}catch(e){}showInstall(false)});
   $("x-login").addEventListener("click",()=>{location.hash="";$("screen").hidden=true;show("login")});
   $("x-line").addEventListener("click",()=>{if(!ready())return;const free=CARTELLA.filter(i=>!live.has(i));me.segni=me.segni.map((v,i)=>live.has(i)?v:false);
-    shuffle(free.length).map(k=>free[k]).forEach(i=>{if(me.segni.filter(Boolean).length<MAXP&&(PUNTI[i]!==1||nComuni(me.segni)<MAXC))me.segni[i]=true});render();save();toast("Fatti i pronostici: ora conferma qualche momento dal pannello admin")});
+    shuffle(free.length).map(k=>free[k]).forEach(i=>{if(me.segni.filter(Boolean).length<MAXP&&!pieno(me.segni,i))me.segni[i]=true});render();save();toast("Fatti i pronostici: ora conferma qualche momento dal pannello admin")});
   $("x-mom").addEventListener("click",()=>{if(!regia){toast("Prima fai l'accesso");return}const off=MOMENTI.map((_,i)=>i).filter(i=>!live.has(i));if(off.length)toggleMomento(off[Math.random()*off.length|0])});
   $("x-reg").addEventListener("click",()=>{location.hash="";$("screen").hidden=true;openEditor(me?me.nome:"Sabrina",me?me.avatar:avRandom(),!!me)});
   $("x-regia").addEventListener("click",()=>{location.hash="classifica"});
@@ -1874,7 +2169,7 @@ if(DEBUG){
   $("x-card").addEventListener("click",()=>{location.hash="";$("screen").hidden=true;$("admin").hidden=true;if(me)show("game")});
   const NOMI=["Marco","Giulia","Luca","Fede","Ale","Chiara","Davide","Sofi","Matte","Ire","Nico","Bea"];
   const fake=()=>{const id="fake-"+Math.random().toString(36).slice(2,8);const n=NOMI[Math.random()*NOMI.length|0]+" (prova)";const k=3+(Math.random()*6|0);const pick=new Set(shuffle(N).slice(0,k));
-    return {id,nome:n,avatar:avRandom(),cartella:CARTELLA.slice(),segni:MOMENTI.map((_,i)=>pick.has(i)),aggiornato_at:new Date().toISOString()}};
+    return {id,nome:n,avatar:avRandom(),cartella:CARTELLA.slice(),segni:MOMENTI.map((_,i)=>pick.has(i)),goty:GOTY.map(x=>Math.random()<.85?Math.random()*x[1].length|0:-1),aggiornato_at:new Date().toISOString()}};
   $("x-fake").addEventListener("click",()=>{const p=fake();window.__mock.addPlayer(p);toast(p.nome+" è entrato con "+p.segni.filter(Boolean).length+" pronostici")});
   $("x-crowd").addEventListener("click",()=>{for(let i=0;i<8;i++)window.__mock.addPlayer(fake());toast("8 giocatori finti aggiunti, ognuno con i suoi pronostici")});
   $("x-wipe").addEventListener("click",()=>{window.__mock.wipe();location.hash="";location.reload()});

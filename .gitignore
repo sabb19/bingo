@@ -1,0 +1,3 @@
+cloudflare/state*/
+cloudflare/.wrangler/
+node_modules/

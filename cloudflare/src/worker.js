@@ -5,11 +5,17 @@
 import { DurableObject } from "cloudflare:workers";
 
 const PRINCIPALE = "sabrinamontella02@gmail.com";
-const N = 21, MAXP = 8, MAX_ADMIN = 20;
-// punti di ogni momento (stesso ordine dell'app): massimo MAXC pronostici sui momenti da 1 punto (Comuni)
-const PUNTI = [1,2,5,1,3,2,3,2,1,2,1,5,3,1,2,3,1,1,1,2,2], MAXC = 4;
+const N = 27, MAXP = 8, MAX_ADMIN = 20;
+// punti di ogni momento (stesso ordine dell'app): Comune 1, Raro 2, Epico 5, Leggendario 10.
+// v77 cartella fissa: al massimo 3 Comuni, 3 Rari, 1 Epico e 1 Leggendario (8 in tutto)
+const PUNTI = [1,2,10,1,5,2,5,2,1,2,1,10,5,1,2,5,1,1,1,2,2,1,2,2,5,10,10];
+const LIM = { 1: [3, "massimo 3 Comuni"], 2: [3, "massimo 3 Rari"], 5: [1, "massimo 1 Epico"], 10: [1, "massimo 1 Leggendario"] };
 const SESS_GIORNI = 60;
-const TAVOLE = ["giocatori", "momenti", "serata", "esclusi"];
+const TAVOLE = ["giocatori", "momenti", "serata", "esclusi", "goty", "gotyv"];
+// v79 "Il GOTY della sala": il Game of the Year dei TGA 2026, il pubblico vota un candidato per premio (stesso ordine dell'app).
+// Qui serve solo quanti candidati ha ogni premio, per controllare i voti.
+const GOTY_N = [6]; // solo il Game of the Year (lei 4/12)
+const gotyVuoto = () => Array(GOTY_N.length).fill(-1);
 
 export default {
   async fetch(req, env) {
@@ -80,6 +86,8 @@ export class Serata extends DurableObject {
       this.momenti = tutto.get("momenti") || {};           // id -> acceso_at
       this.serata = tutto.get("serata") || { id: 1, scelte_aperte: true, finita: false, aggiornato_at: now() };
       this.admin = tutto.get("admin") || [{ email: PRINCIPALE, principale: true, aggiunto_at: now() }];
+      // v79 GOTY della sala: quali premi l'admin ha mostrato in TV (indice -> ora), quale è in TV adesso, vincitori ufficiali
+      this.goty = tutto.get("goty") || { mostrati: {}, attuale: -1, ufficiali: {} };
       for (const [k, v] of tutto) {
         if (k.startsWith("g:")) this.giocatori.set(k.slice(2), v);
         else if (k.startsWith("x:")) this.esclusi.set(k.slice(2), v);
@@ -101,6 +109,13 @@ export class Serata extends DurableObject {
     if (!s || s.exp < Date.now()) return null;
     return s;
   }
+  troppe(id) {
+    const ora = Date.now(), f = this.freno || (this.freno = new Map());
+    let x = f.get(id);
+    if (!x || ora - x.t > 10e3) { x = { t: ora, n: 0 }; f.set(id, x); }
+    if (f.size > 5000) for (const [k, v] of f) if (ora - v.t > 10e3) f.delete(k);
+    return ++x.n > 40; // al massimo 40 richieste ogni 10 secondi per persona
+  }
   isRegia(u) { return !!u && this.admin.some(a => a.email === u.email); }
   isPrincipale(u) { return !!u && this.admin.some(a => a.email === u.email && a.principale); }
 
@@ -119,7 +134,7 @@ export class Serata extends DurableObject {
         const a = ws.deserializeAttachment() || {};
         a.sub = d.sub.filter(t => TAVOLE.includes(t));
         // la tabella giocatori in diretta solo per admin e schermo TV (tanti messaggi): i giocatori rileggono quando serve
-        if (!a.regia && !a.tv) a.sub = a.sub.filter(t => t !== "giocatori");
+        if (!a.regia && !a.tv) a.sub = a.sub.filter(t => t !== "giocatori" && t !== "gotyv");
         ws.serializeAttachment(a);
         ws.send(JSON.stringify({ ok: "SUBSCRIBED" }));
       }
@@ -140,13 +155,18 @@ export class Serata extends DurableObject {
       if (!u) return err("non sei collegata: rifai l'accesso", 401);
       if (p === "/api/live") {
         if (req.headers.get("upgrade") !== "websocket") return err("serve un websocket", 426);
+        // v79 audit: la diretta si apre solo dalle pagine del bingo (niente siti esterni che usano la sessione di chi gioca)
+        const og = req.headers.get("origin");
+        if (og && og !== url.origin) return err("origine non permessa", 403);
         const pair = new WebSocketPair();
         this.ctx.acceptWebSocket(pair[1]);
-        pair[1].serializeAttachment({ id: u.id, regia: this.isRegia(u), tv: url.searchParams.get("tv") === "1", sub: [] });
+        pair[1].serializeAttachment({ id: u.id, regia: this.isRegia(u), tv: this.isRegia(u) && url.searchParams.get("tv") === "1", sub: [] }); // v79 audit: lo schermo TV solo per gli admin
         return new Response(null, { status: 101, webSocket: pair[0] });
       }
       if (req.method !== "POST") return err("metodo non permesso", 405);
       if (req.headers.get("x-bingo") !== "1") return err("richiesta non valida", 403); // niente invii da altri siti
+      // v79 audit: freno per chi manda troppe richieste (un telefono normale ne fa poche al minuto; l'admin non ha freni)
+      if (!this.isRegia(u) && this.troppe(u.id)) return err("troppe richieste, aspetta qualche secondo", 429);
       const body = await req.json();
       if (p === "/api/q") return await this.query(u, body);
       if (p === "/api/rpc") return await this.rpc(u, body.n, body.arg || {});
@@ -212,12 +232,13 @@ export class Serata extends DurableObject {
   controllaPronostici(vecchi, nuovi) {
     if (!Array.isArray(nuovi) || nuovi.length !== N || !nuovi.every(v => typeof v === "boolean")) throw new Error("pronostici non validi");
     const cambiati = nuovi.some((v, i) => v !== !!vecchi[i]);
-    if (!cambiati) return;
+    if (!cambiati) return false;
     if (this.serata.finita) throw new Error("serata finita");
     if (!this.serata.scelte_aperte) throw new Error("scelte chiuse");
     if (nuovi.filter(Boolean).length > MAXP) throw new Error("massimo 8 pronostici");
-    if (nuovi.filter((v, i) => v && PUNTI[i] === 1).length > MAXC) throw new Error("massimo 4 Comuni");
+    for (const [pt, [max, msg]] of Object.entries(LIM)) if (nuovi.filter((v, i) => v && PUNTI[i] === +pt).length > max) throw new Error(msg);
     for (let i = 0; i < N; i++) if (this.momenti[i] && nuovi[i] !== !!vecchi[i]) throw new Error("momento già successo");
+    return true;
   }
   pulisciNome(n) {
     n = String(n ?? "");
@@ -245,7 +266,13 @@ export class Serata extends DurableObject {
     const risposta = rows => ok(b.one ? (rows[0] || null) : rows);
 
     if (op === "sel") {
-      if (t === "giocatori") return risposta(filtra([...this.giocatori.values()]).map(copia));
+      if (t === "giocatori") {
+        // v79 classifica a sorpresa: durante la serata ogni giocatore vede solo sé stesso.
+        // Admin e schermo TV vedono tutti; a serata chiusa tutti vedono tutti (podio). I voti GOTY degli altri non escono mai.
+        let rows = [...this.giocatori.values()];
+        if (!regia && !this.serata.finita) rows = rows.filter(r => r.id === u.id);
+        return risposta(filtra(rows).map(r => { const c = copia(r); if (!regia && r.id !== u.id) delete c.goty; return c; }));
+      }
       if (t === "momenti") return risposta(filtra(Object.entries(this.momenti).map(([id, at]) => ({ id: +id, acceso_at: at }))));
       if (t === "serata") return risposta(filtra([copia(this.serata)]));
       if (t === "esclusi") return risposta(filtra([...this.esclusi.values()]).map(copia));
@@ -257,10 +284,12 @@ export class Serata extends DurableObject {
         if (this.esclusi.has(u.id)) throw new Error("sei stata tolta dalla partita");
         const vecchio = this.giocatori.get(u.id);
         const segni = val.segni;
-        this.controllaPronostici(vecchio ? vecchio.segni : Array(N).fill(false), segni);
+        const cambiati = this.controllaPronostici(vecchio ? vecchio.segni : Array(N).fill(false), segni);
         const g = { id: u.id, nome: vecchio && !regia ? vecchio.nome : this.pulisciNome(val.nome), // il nome si sceglie una volta sola
           avatar: this.pulisciAvatar(val.avatar), cartella: this.pulisciCartella(val.cartella),
-          segni: segni.slice(), aggiornato_at: now() };
+          segni: segni.slice(), aggiornato_at: now(), goty: vecchio && Array.isArray(vecchio.goty) ? vecchio.goty : gotyVuoto(),
+          // v77 spareggio: quando ha cambiato i pronostici l'ultima volta (chi chiude prima passa avanti a pari punti)
+          scelte_at: cambiati || !vecchio ? now() : vecchio.scelte_at || null };
         await this.salvaGiocatore(g);
         return ok(copia(g));
       }
@@ -279,7 +308,7 @@ export class Serata extends DurableObject {
         if (mio) {
           if ("avatar" in val) n.avatar = this.pulisciAvatar(val.avatar);
           if ("cartella" in val) n.cartella = this.pulisciCartella(val.cartella);
-          if ("segni" in val) { this.controllaPronostici(g.segni, val.segni); n.segni = val.segni.slice(); }
+          if ("segni" in val) { if (this.controllaPronostici(g.segni, val.segni)) n.scelte_at = now(); n.segni = val.segni.slice(); }
         } else if (Object.keys(val).some(k => !["nome", "aggiornato_at"].includes(k))) throw new Error("l'admin può solo rinominare");
         n.aggiornato_at = now();
         await this.salvaGiocatore(n);
@@ -333,7 +362,53 @@ export class Serata extends DurableObject {
     throw new Error("operazione non permessa");
   }
 
+  // ---------- v79 I GOTY della sala ----------
+  gotyStato(u) {
+    const regia = this.isRegia(u), g = this.goty;
+    const conta = GOTY_N.map(n => Array(n).fill(0)), tot = GOTY_N.map(() => 0);
+    for (const p of this.giocatori.values()) (p.goty || []).forEach((c, i) => { if (i < GOTY_N.length && c >= 0 && c < GOTY_N[i]) { conta[i][c]++; tot[i]++; } });
+    // i voti della sala di un premio si vedono solo dopo che l'admin l'ha mostrato in TV (l'admin li vede sempre)
+    const vedi = i => regia || !!g.mostrati[i];
+    return { mostrati: Object.keys(g.mostrati).map(Number).sort((a, b) => g.mostrati[a].localeCompare(g.mostrati[b])), attuale: g.attuale,
+      ufficiali: { ...g.ufficiali }, voti: conta.map((c, i) => vedi(i) ? c : null), totali: tot.map((t, i) => vedi(i) ? t : null),
+      votanti: regia ? [...this.giocatori.values()].filter(p => (p.goty || []).some(c => c >= 0)).length : null };
+  }
+  async salvaGoty() { await this.ctx.storage.put("goty", this.goty); this.avvisa("goty"); }
+
   async rpc(u, n, arg) {
+    if (n === "goty_stato") return ok(this.gotyStato(u));
+    if (n === "goty_vota") {
+      const g = this.giocatori.get(u.id);
+      if (!g) throw new Error("prima crea il tuo player");
+      if (this.serata.finita) throw new Error("serata finita");
+      if (!this.serata.scelte_aperte) throw new Error("voti chiusi");
+      const p = arg.p, c = arg.c;
+      if (!Number.isInteger(p) || p < 0 || p >= GOTY_N.length) throw new Error("premio non valido");
+      if (!Number.isInteger(c) || c < -1 || c >= GOTY_N[p]) throw new Error("candidato non valido");
+      const n2 = { ...g, goty: Array.isArray(g.goty) && g.goty.length === GOTY_N.length ? g.goty.slice() : gotyVuoto() };
+      n2.goty[p] = c; n2.aggiornato_at = now();
+      this.giocatori.set(u.id, n2); await this.ctx.storage.put("g:" + u.id, n2); this.avvisa("gotyv");
+      return ok(n2.goty);
+    }
+    if (n === "goty_mostra") { // l'admin mostra (o toglie) in TV il risultato della sala di un premio
+      if (!this.isRegia(u)) throw new Error("solo l'admin");
+      const p = arg.p;
+      if (!Number.isInteger(p) || p < -1 || p >= GOTY_N.length) throw new Error("premio non valido");
+      if (p === -1) this.goty.attuale = -1;
+      else if (arg.on === false) { delete this.goty.mostrati[p]; if (this.goty.attuale === p) this.goty.attuale = -1; }
+      else { if (!this.goty.mostrati[p]) this.goty.mostrati[p] = now(); this.goty.attuale = p; }
+      await this.salvaGoty();
+      return ok(this.gotyStato(u));
+    }
+    if (n === "goty_ufficiale") { // il vincitore annunciato dal palco
+      if (!this.isRegia(u)) throw new Error("solo l'admin");
+      const p = arg.p, c = arg.c;
+      if (!Number.isInteger(p) || p < 0 || p >= GOTY_N.length) throw new Error("premio non valido");
+      if (!Number.isInteger(c) || c < -1 || c >= GOTY_N[p]) throw new Error("candidato non valido");
+      if (c === -1) delete this.goty.ufficiali[p]; else this.goty.ufficiali[p] = c;
+      await this.salvaGoty();
+      return ok(this.gotyStato(u));
+    }
     if (n === "sono_regia") return ok(this.isRegia(u));
     if (n === "sono_principale") return ok(this.isPrincipale(u));
     if (n === "admin_lista") {
@@ -373,19 +448,21 @@ export class Serata extends DurableObject {
       this.giocatori.clear(); this.esclusi.clear();
       for (let i = 0; i < via.length; i += 100) await this.ctx.storage.delete(via.slice(i, i + 100));
       this.momenti = {}; this.serata = { id: 1, scelte_aperte: true, finita: false, aggiornato_at: now() };
-      await this.ctx.storage.put({ momenti: this.momenti, serata: this.serata });
-      this.avvisa("giocatori"); this.avvisa("esclusi"); this.avvisa("momenti"); this.avvisa("serata");
+      this.goty = { mostrati: {}, attuale: -1, ufficiali: {} };
+      await this.ctx.storage.put({ momenti: this.momenti, serata: this.serata, goty: this.goty });
+      this.avvisa("giocatori"); this.avvisa("esclusi"); this.avvisa("momenti"); this.avvisa("serata"); this.avvisa("goty");
       return ok(null);
     }
     if (n === "azzera_serata") {
       if (!this.isRegia(u)) throw new Error("solo la regia");
       this.serata = { id: 1, scelte_aperte: true, finita: false, aggiornato_at: now() };
       this.momenti = {};
-      const put = { serata: this.serata, momenti: this.momenti };
-      for (const g of this.giocatori.values()) { g.segni = Array(N).fill(false); put["g:" + g.id] = g; }
+      this.goty = { mostrati: {}, attuale: -1, ufficiali: {} };
+      const put = { serata: this.serata, momenti: this.momenti, goty: this.goty };
+      for (const g of this.giocatori.values()) { g.segni = Array(N).fill(false); g.goty = gotyVuoto(); put["g:" + g.id] = g; }
       const voci = Object.entries(put);
       for (let i = 0; i < voci.length; i += 100) await this.ctx.storage.put(Object.fromEntries(voci.slice(i, i + 100)));
-      this.avvisa("serata"); this.avvisa("momenti"); this.avvisa("giocatori");
+      this.avvisa("serata"); this.avvisa("momenti"); this.avvisa("giocatori"); this.avvisa("goty");
       return ok(null);
     }
     throw new Error("funzione sconosciuta");
