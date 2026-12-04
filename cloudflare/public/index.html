@@ -1248,6 +1248,13 @@ body{background:#0B0B0D!important}
 .wrap{padding-left:max(28px,env(safe-area-inset-left,0px))!important;padding-right:max(28px,env(safe-area-inset-right,0px))!important}
 .full:not(.op){padding-left:max(28px,env(safe-area-inset-left,0px))!important;padding-right:max(28px,env(safe-area-inset-right,0px))!important}
 .full .strip{margin-left:-28px!important;margin-right:-28px!important;padding-left:28px!important;padding-right:28px!important;scroll-padding-inline:28px!important}
+/* v81 fluido: niente blur dietro le card (lo sfondo è nero pieno, non si vedeva) e neon che gira con transform invece di ridisegnare il gradiente a ogni frame */
+.who,#tab-acc .acc-hero,.acc-stats div,.acc-list button,.passi li,.gv-c,.gv-r,.gv-tag,.adm-box,.cta,.fig,.strip button,#tab-bingo #card .cell{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+#tab-bingo #card .cell .nw{filter:none!important;padding:2px;overflow:hidden;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+#tab-bingo #card .cell .nw i{inset:auto!important;left:50%!important;top:50%!important;width:200%!important;aspect-ratio:1;height:auto;padding:0!important;border-radius:0!important;-webkit-mask:none!important;mask:none!important;background:conic-gradient(transparent 0deg,transparent 200deg,#1BA40C 290deg,#9DFF8F 352deg,transparent 360deg)!important;transform:translate(-50%,-50%) rotate(0deg);will-change:transform;animation:giro2 5s linear infinite!important}
+@keyframes giro2{to{transform:translate(-50%,-50%) rotate(360deg)}}
+#tab-bingo #card .cell.on,#tab-bingo #card .cell.wait{box-shadow:inset 0 1px 0 #ffffff1f,inset 0 0 0 1px #1BA40C55,0 0 14px #1BA40C40!important}
+@media (prefers-reduced-motion:reduce){#tab-bingo #card .cell .nw i{animation:none!important}}
 </style>
 </head>
 <body>
