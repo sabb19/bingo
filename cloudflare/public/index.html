@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Ikb4D82T6rH4WH91+zbKyti07926n3mFhCddckwy6tM=' 'sha256-0+kjlSw64Rk1XhucRynkTm24zNto+hL1/UGO+rHoZTg='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' wss://*.workers.dev; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Ikb4D82T6rH4WH91+zbKyti07926n3mFhCddckwy6tM=' 'sha256-zeLJg5xiKkVeSDLAzbCB7Zk91gD1g9WYjrvgN8xTWjs='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' wss://*.workers.dev; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Santa Officina × Game Awards</title>
@@ -1248,6 +1248,15 @@ body{background:#0B0B0D!important}
 .wrap{padding-left:max(28px,env(safe-area-inset-left,0px))!important;padding-right:max(28px,env(safe-area-inset-right,0px))!important}
 .full:not(.op){padding-left:max(28px,env(safe-area-inset-left,0px))!important;padding-right:max(28px,env(safe-area-inset-right,0px))!important}
 .full .strip{margin-left:-28px!important;margin-right:-28px!important;padding-left:28px!important;padding-right:28px!important;scroll-padding-inline:28px!important}
+/* v81 fluido: niente blur dietro le card (lo sfondo è nero pieno, non si vedeva) e neon che gira con transform invece di ridisegnare il gradiente a ogni frame */
+.who,#tab-acc .acc-hero,.acc-stats div,.acc-list button,.passi li,.gv-c,.gv-r,.gv-tag,.adm-box,.cta,.fig,.strip button,#tab-bingo #card .cell{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+#tab-bingo #card .cell .nw{filter:none!important;padding:2px;overflow:hidden;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+#tab-bingo #card .cell .nw i{inset:auto!important;left:50%!important;top:50%!important;width:200%!important;aspect-ratio:1;height:auto;padding:0!important;border-radius:0!important;-webkit-mask:none!important;mask:none!important;background:conic-gradient(transparent 0deg,transparent 200deg,#1BA40C 290deg,#9DFF8F 352deg,transparent 360deg)!important;transform:translate(-50%,-50%) rotate(0deg);will-change:transform;animation:giro2 5s linear infinite!important}
+@keyframes giro2{to{transform:translate(-50%,-50%) rotate(360deg)}}
+#tab-bingo #card .cell.on,#tab-bingo #card .cell.wait{box-shadow:inset 0 1px 0 #ffffff1f,inset 0 0 0 1px #1BA40C55,0 0 14px #1BA40C40!important}
+@media (prefers-reduced-motion:reduce){#tab-bingo #card .cell .nw i{animation:none!important}}
+/* v81 card 2 per riga */
+#tab-bingo #card{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}#tab-bingo #card .cell{aspect-ratio:1/0.82!important;padding:14px!important}#tab-bingo #card .cell .t{font-size:15.5px!important}
 </style>
 </head>
 <body>
@@ -1622,7 +1631,7 @@ const isRegia=()=>location.hash==="#classifica"||location.hash==="#regia";
 const isAdmin=()=>location.hash==="#admin";
 const CARTELLA=[0,1,6,3,24,5,2,10,7,21,4,13,25,9,16,22,14,12,17,19,26,11,18,23,20,15,8]; // ordine delle card, uguale per tutti (rarità mischiate)
 const MAXP=8; // pronostici massimi a testa
-const APP_V=80; // versione dell'app: se version.json ne ha una più nuova, l'app si aggiorna da sola
+const APP_V=81; // versione dell'app: se version.json ne ha una più nuova, l'app si aggiorna da sola
 let sb=null,user=null,me=null,live=new Set(),regia=false,players=[];
 
 function toast(t){const e=$("toast");e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,3200)}
