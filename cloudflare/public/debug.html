@@ -2,12 +2,12 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Ikb4D82T6rH4WH91+zbKyti07926n3mFhCddckwy6tM=' 'sha256-2wdCtTQ2KWbwoBZpZCAbz1embJyZvB9kZb58jLIyYIw=' 'sha256-PMEJpMEg5nJdTI6bB2NYJxLJIkkHHP639Q/pCZWINaY='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' wss://*.workers.dev; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Cm4LuQpzfW2tTi14Lc+RTV0Q7gLc92PF3cX67+PGmDs=' 'sha256-2wdCtTQ2KWbwoBZpZCAbz1embJyZvB9kZb58jLIyYIw=' 'sha256-Nwhxlb0uEYsdoiQnS0u30nxp6VSxVvV/LeiUfpQgtls='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' wss://*.workers.dev; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Santa Officina × Game Awards (debug)</title>
 <link rel="manifest" href="manifest-debug.webmanifest">
-<meta name="theme-color" content="#0B0B0D">
+<meta name="theme-color" content="#FFFFFF">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v56.png">
 <link rel="apple-touch-startup-image" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3)" href="icons/avvio/avvio-1320x2868.png">
 <link rel="apple-touch-startup-image" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3)" href="icons/avvio/avvio-1206x2622.png">
@@ -1032,19 +1032,6 @@ body:has(> .full:not([hidden])){overflow:hidden}
 #card .cell .rk{display:block!important}
 #card .cell[data-r="5"] .rk{color:var(--m)}
 #card .cell.wait .rk,#card .cell.on .rk,#card .cell.wait[data-r="5"] .rk{color:#FFFFFF99}
-/* v79 dark mode (4/12): fondo scuro, card scelte con velo verde. Il logo NON si ricolora: la schermata di apertura resta bianca. */
-:root{--n:#0B0B0D!important;--s:#1A1A1F!important;--s2:#131317!important;--c:#F4F1EA!important;--m:#9A978F!important;--l:#F4F1EA!important;--ld:#F4F1EA!important;--r:#F4F1EA!important;--vd:#F4F1EA!important;color-scheme:dark}
-html,body{background:#0B0B0D!important}
-#card .cell.wait,#card .cell.on{background:#1BA40C24!important;color:#F4F1EA!important;box-shadow:inset 0 0 0 1px #1BA40C80!important}
-#card .cell.wait .n,#card .cell.on .n{background:#1BA40C!important;color:#fff!important}
-#card .cell.wait .rk,#card .cell.on .rk{color:#F4F1EAaa!important}
-#card .cell:not(.wait):not(.on) .n{background:#0B0B0D!important;color:var(--c)!important}
-.tabbar{background:#1A1A1F!important;box-shadow:0 0 0 1px #ffffff12,0 10px 30px #000a!important}
-.tabbar button[aria-selected="true"]{background:#F4F1EA!important;color:#0B0B0D!important}
-.tabbar button[aria-selected="true"] *{color:#0B0B0D!important;stroke:#0B0B0D}
-.segs i.on{background:#1BA40C!important}
-.acc-hero .av{background:transparent!important}
-.fig{--n:#FFFFFF;--s:#FFFFFF;--c:#000000;--m:#4D4D4D;--l:#000000;background:#FFFFFF!important;color:#000}
 </style>
 </head>
 <body>
@@ -1101,7 +1088,7 @@ function setup(cv){const sec=cv.closest("section"),anim=cv.dataset.anim,cx=cv.ge
   addEventListener("resize",()=>{if(on){W=0;start()}});
   document.addEventListener("visibilitychange",()=>{if(document.hidden)stop();else check()});
   check()}
-function theme(){if(!meta)return;const dark=[...document.querySelectorAll(".full.op")].some(x=>!x.hidden);meta.setAttribute("content","#0B0B0D")}
+function theme(){if(!meta)return;const dark=[...document.querySelectorAll(".full.op")].some(x=>!x.hidden);meta.setAttribute("content",dark?"#0B0B0B":"#FFFFFF")}
 document.querySelectorAll(".op-st").forEach(setup);theme();
 })();
 </script>
@@ -1304,7 +1291,7 @@ const DEBUG=!!window.SQ_DEBUG;
 // Mostriciattoli semplici: forme piene, occhietti a stanghetta, niente contorni né ombre.
 // Colori delle aree Santa Officina. Il giocatore sceglie forma, colore e un extra.
 const MOS={
-  colori:[["Magenta","#E5007E"],["Arancio","#FF4400"],["Oltremare","#1F3FD1"],["Verde","#1BA40C"],["Giallo","#FFD200"],["Carta","#F4F1EA"]],
+  colori:[["Magenta","#E5007E"],["Arancio","#FF4400"],["Oltremare","#1F3FD1"],["Verde","#1BA40C"],["Giallo","#FFD200"],["Inchiostro","#141414"]],
   extra:["Niente","Cuffie","Guance","Occhiali"],
   forme:[
    ["Ranocchio",[".###....###.","##E##..##E##","##E######E##","############","############","############","############",".##########.",".##########.","..########..",".###....###.","............"]],
@@ -1650,7 +1637,7 @@ $("close").addEventListener("click",()=>{$("win").hidden=true});
 const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
 function salta(big){const w=$("who-av");if(!w||RM)return;w.classList.remove("jmp","jmp2");void w.offsetWidth;w.classList.add(big?"jmp2":"jmp");w.addEventListener("animationend",()=>w.classList.remove("jmp","jmp2"),{once:true})}
 setInterval(()=>{if(document.hidden||RM)return;document.querySelectorAll("#who-av svg,#acc-av svg,.podio-m svg").forEach(v=>{v.classList.add("blink");setTimeout(()=>v.classList.remove("blink"),150)})},3400);
-const PXC=["#E5007E","#FF4400","#1F3FD1","#1BA40C","#FFD200","#F4F1EA"];
+const PXC=["#E5007E","#FF4400","#1F3FD1","#1BA40C","#FFD200","#000000"];
 function burst(cell,txt){if(RM)return;const c=$("card"),r=cell.getBoundingClientRect(),h=c.getBoundingClientRect(),x=r.left-h.left+r.width/2,y=r.top-h.top+r.height/2;
   for(let k=0;k<12;k++){const p=document.createElement("i");p.className="pxb";const a=Math.random()*Math.PI*2,d=36+Math.random()*46;p.style.left=x+"px";p.style.top=y+"px";p.style.background=PXC[k%6];p.style.setProperty("--x",Math.cos(a)*d+"px");p.style.setProperty("--y",Math.sin(a)*d+"px");c.append(p);setTimeout(()=>p.remove(),700)}
   if(txt){const t=document.createElement("span");t.className="xpf";t.textContent=txt;t.style.left=x+"px";t.style.top=(y-24)+"px";c.append(t);setTimeout(()=>t.remove(),950)}}
