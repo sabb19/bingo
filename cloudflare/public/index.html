@@ -2,12 +2,12 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Cm4LuQpzfW2tTi14Lc+RTV0Q7gLc92PF3cX67+PGmDs=' 'sha256-JLNzA4dHvgi1fzzq8Oh2aUmkk8sd6OoWHFtJreC0aJo='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' wss://*.workers.dev; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Ikb4D82T6rH4WH91+zbKyti07926n3mFhCddckwy6tM=' 'sha256-0+kjlSw64Rk1XhucRynkTm24zNto+hL1/UGO+rHoZTg='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' wss://*.workers.dev; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Santa Officina × Game Awards</title>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#FFFFFF">
+<meta name="theme-color" content="#0B0B0D">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v56.png">
 <link rel="apple-touch-startup-image" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3)" href="icons/avvio/avvio-1320x2868.png">
 <link rel="apple-touch-startup-image" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3)" href="icons/avvio/avvio-1206x2622.png">
@@ -1149,6 +1149,105 @@ body:has(> .full:not([hidden])){overflow:hidden}
 .tvc .stamp.no{background:#fff;color:#000}
 .tvc .stamp.att{background:transparent;box-shadow:inset 0 0 0 2px #fff;transform:none}
 .tvc .vuoto{margin-top:auto;font:900 max(28px,4vw)/1 Geist,sans-serif;letter-spacing:-.04em}
+/* v80 */
+/* v80 dark mode + cartella nuova (4/12): fondo scuro, card 3 per riga allineate, coin. Il logo NON si ricolora: la schermata di apertura resta bianca. */
+:root{--n:#0B0B0D!important;--s:#1A1A1F!important;--s2:#131317!important;--c:#F4F1EA!important;--m:#9A978F!important;--l:#F4F1EA!important;--ld:#F4F1EA!important;--r:#F4F1EA!important;--vd:#F4F1EA!important;color-scheme:dark}
+html,body{background:#0B0B0D!important}
+.tabbar{background:#1A1A1F!important;box-shadow:0 0 0 1px #ffffff12,0 10px 30px #000a!important}
+.tabbar button[aria-selected="true"]{background:#F4F1EA!important;color:#0B0B0D!important}
+.tabbar button[aria-selected="true"] *{color:#0B0B0D!important;stroke:#0B0B0D}
+.acc-hero .av{background:transparent!important}
+.fig{--n:#FFFFFF;--s:#FFFFFF;--c:#000000;--m:#4D4D4D;--l:#000000;background:#FFFFFF!important;color:#000}
+/* linea dei coin: 24 tacche */
+#segs.segs{display:flex!important;gap:2px!important;background:transparent!important;border-radius:0!important;overflow:visible!important}
+#segs.segs i{flex:1;height:4px!important;border-radius:1px!important;background:#2A2A31!important;animation:none!important}
+#segs.segs i.on{background:#1BA40C!important}
+#segs.segs i.ok{background:#F4F1EA!important}
+/* card */
+#tab-bingo #card{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;margin-left:0!important;margin-right:0!important;grid-auto-rows:auto!important}
+#tab-bingo #card .cell{position:relative!important;aspect-ratio:auto!important;min-height:132px!important;padding:11px 10px 12px!important;border-radius:14px!important;display:flex!important;flex-direction:column!important;justify-content:flex-start!important;align-items:flex-start!important;gap:0!important;background:#1A1A1F!important;color:#F4F1EA!important;box-shadow:none!important;opacity:1;animation:none!important;transform:none!important;transition:background-color .15s,color .15s,opacity .15s!important;text-align:left!important;isolation:isolate}
+#tab-bingo #card .cell *{animation:none!important;transform:none!important}
+#tab-bingo #card .cell::before,#tab-bingo #card .cell::after,#tab-bingo #card .cell .n::before,#tab-bingo #card .cell .t::before,#tab-bingo #card .cell .t::after{display:none!important;content:none!important}
+#tab-bingo #card .cell .t{all:unset;display:block;margin-top:auto!important;padding-top:12px;font:700 13px/1.2 Geist,sans-serif;letter-spacing:-.015em;color:inherit;hyphens:manual;-webkit-hyphens:manual;overflow-wrap:break-word;text-decoration:none!important}
+#tab-bingo #card .cell .rk{display:block!important;margin:7px 0 0!important;font:700 8.5px/1 Geist,sans-serif!important;font-style:normal!important;letter-spacing:.08em!important;text-transform:uppercase;color:#9A978F!important;white-space:nowrap}
+#tab-bingo #card .cell .n{background:#0B0B0D!important;color:#F4F1EA!important;box-shadow:none!important}
+#tab-bingo #card .cell.cm-full{opacity:.32!important}
+/* scelta: carta chiara con retino che sale dal basso e sfuma */
+#tab-bingo #card .cell.wait,#tab-bingo #card .cell.on{background:#F4F1EA!important;color:#0B0B0D!important}
+#tab-bingo #card .cell.wait .n,#tab-bingo #card .cell.on .n{background:#1BA40C!important;color:#fff!important}
+#tab-bingo #card .cell.wait .rk,#tab-bingo #card .cell.on .rk{color:#0B0B0DA6!important}
+#tab-bingo #card .cell.wait::before,#tab-bingo #card .cell.on::before{all:unset;content:""!important;display:block!important;position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;background:radial-gradient(circle,#0B0B0D38 38%,transparent 42%) 0 0/6px 6px;-webkit-mask:linear-gradient(to top,#000 0%,transparent 75%);mask:linear-gradient(to top,#000 0%,transparent 75%)}
+#tab-bingo #card .cell.on{box-shadow:inset 0 0 0 2px #1BA40C!important}
+#tab-bingo #card .cell.miss{opacity:.45!important}
+/* GOTY e TV: testo chiaro */
+.gv,.gv-c,.gv-r small b,.gv-tag b,.adm-goty .chip,.tvg{color:#F4F1EA!important}
+.gv-hero .pc{background:#0B0B0D!important;color:#F4F1EA!important}
+/* il logo non si ricolora: lo appoggiamo su un cartoncino chiaro */
+.scr-head .so img,.tvc .tag img{background:#F4F1EA;padding:6px;border-radius:6px;box-sizing:content-box}
+
+/* v80b (4/12): stile "nero + filo": superfici quasi nere con un filo sottile, neon verde che gira attorno alle card scelte, tab bar con accento verde, niente bianco come accento */
+@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
+:root{--s:#111113!important;--s2:#0E0E10!important}
+.who,#tab-acc .acc-hero,.acc-stats div,.acc-list button,.passi li,.gv-c,.gv-r,.gv-tag,.adm-box,.confirm,.erow,.tab .empty,.my-rank li,.my-mom li,.feed li,.duel,.lg-card,.lp,.steps li,.sheet .box,.strip button,.chips button,.seg,.podio .step,.podio-m .st,.tv-rank li,.albo li,.fig,.howto.closed,.field input,#who-av{box-shadow:inset 0 0 0 1px #26262B}
+.gv-c.sel,.gv-c[aria-pressed="true"]{box-shadow:inset 0 0 0 1.5px #1BA40C!important}
+/* pulsanti grandi: niente bianco */
+.cta{background:#111113!important;color:#F4F1EA!important;box-shadow:inset 0 0 0 1px #26262B!important}
+.reg .cta .arr,.intro .cta .arr,.cta .arr{color:#0B0B0D!important}
+.passi li>b{background:#1C1C20!important;color:#F4F1EA!important;box-shadow:inset 0 0 0 1px #2E2E34!important}
+.fig{--n:#0B0B0D!important;--s:#111113!important;--c:#F4F1EA!important;--m:#9A978F!important;--l:#F4F1EA!important;background:#111113!important;color:#F4F1EA!important;box-shadow:inset 0 0 0 1px #26262B}
+.fig .rg{filter:invert(1) brightness(.45)}
+.fig .bol{background:#1BA40C!important;color:#0B0B0D!important}
+.strip button[aria-pressed="true"]{box-shadow:inset 0 0 0 2px #1BA40C!important}
+.sw button[aria-pressed="true"]{box-shadow:0 0 0 2px #0B0B0D,0 0 0 4px #1BA40C!important}
+/* card del nome: niente riquadro attorno al player, stesso spazio a destra e a sinistra */
+.who{padding:14px 20px!important}
+.who #who-av{background:transparent!important;box-shadow:none!important;padding:0!important;width:46px!important;height:46px!important;margin-left:-8px!important}
+/* tab bar */
+.tabbar{background:#111113!important;box-shadow:inset 0 0 0 1px #26262B,0 10px 30px #000c!important}
+.tabbar button[aria-selected="true"]{background:#1BA40C1F!important;color:#1BA40C!important;box-shadow:inset 0 0 0 1px #1BA40C66!important}
+.tabbar button[aria-selected="true"] *{color:#1BA40C!important;stroke:#1BA40C}
+.tabbar button[aria-selected="true"] .ic{background:transparent!important;color:#1BA40C!important}
+/* punti bianchi, linea continua che avanza */
+.who .lines b{color:#F4F1EA!important}
+#segs.segs{display:block!important;position:relative;height:4px!important;border-radius:2px!important;background:#26262B!important;overflow:hidden!important;gap:0!important}
+#segs.segs i{display:none!important}
+#segs.segs::after{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--fill,0%);background:#1BA40C;border-radius:2px;transition:width .45s cubic-bezier(.2,.8,.2,1)}
+#segs.segs::before{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--ok,0%);background:#7CFF6B;border-radius:2px;z-index:1}
+/* card */
+#tab-bingo #card .cell{background:#111113!important;box-shadow:inset 0 0 0 1px #26262B!important;color:#F4F1EA!important;overflow:visible!important}
+#tab-bingo #card .cell .n{background:#1C1C20!important;color:#F4F1EA!important}
+#tab-bingo #card .cell.wait,#tab-bingo #card .cell.on{background:#111113!important;box-shadow:inset 0 0 0 1px #1BA40C40!important;color:#F4F1EA!important}
+#tab-bingo #card .cell.wait::before,#tab-bingo #card .cell.on::before,#tab-bingo #card .cell.wait::after,#tab-bingo #card .cell.on::after{display:none!important;content:none!important}
+#tab-bingo #card .cell.wait .n,#tab-bingo #card .cell.on .n{background:#1BA40C!important;color:#fff!important}
+#tab-bingo #card .cell.wait .rk,#tab-bingo #card .cell.on .rk{color:#9A978F!important}
+#tab-bingo #card .cell .nw{display:none;position:absolute;inset:0;border-radius:inherit;pointer-events:none;filter:drop-shadow(0 0 3px #1BA40C) drop-shadow(0 0 7px #1BA40C)}
+#tab-bingo #card .cell.wait .nw,#tab-bingo #card .cell.on .nw{display:block;animation:neonOn .9s steps(1,end) both!important}
+#tab-bingo #card .cell .nw i{position:absolute;inset:0;border-radius:inherit;padding:2px;background:conic-gradient(from var(--a),transparent 0deg,transparent 200deg,#1BA40C 290deg,#9DFF8F 352deg,transparent 360deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);animation:giro 5s linear infinite!important}
+@keyframes giro{to{--a:360deg}}
+@keyframes neonOn{0%{opacity:0}10%{opacity:1}18%{opacity:.15}26%{opacity:1}34%{opacity:.3}46%{opacity:1}100%{opacity:1}}
+@media (prefers-reduced-motion:reduce){#tab-bingo #card .cell .nw,#tab-bingo #card .cell .nw i{animation:none!important}}
+/* v80c (4/12): effetto vetro sulle card, con un leggero bagliore verde sullo sfondo */
+body{background:#0B0B0D!important}
+.who,#tab-acc .acc-hero,.acc-stats div,.acc-list button,.passi li,.gv-c,.gv-r,.gv-tag,.adm-box,.cta,.fig,.strip button,#tab-bingo #card .cell{background:linear-gradient(180deg,#ffffff12,#ffffff06)!important;-webkit-backdrop-filter:blur(16px) saturate(140%);backdrop-filter:blur(16px) saturate(140%);box-shadow:inset 0 1px 0 #ffffff1f,inset 0 0 0 1px #ffffff12!important}
+#tab-bingo #card .cell.wait,#tab-bingo #card .cell.on{background:linear-gradient(180deg,#1BA40C24,#1BA40C0a)!important;box-shadow:inset 0 1px 0 #ffffff1f,inset 0 0 0 1px #1BA40C40!important}
+#tab-bingo #card .cell .n{background:#ffffff14!important}
+#tab-bingo #card .cell.wait .n,#tab-bingo #card .cell.on .n{background:#1BA40C!important}
+.tabbar{background:#16161ae6!important;-webkit-backdrop-filter:blur(20px) saturate(150%)!important;backdrop-filter:blur(20px) saturate(150%)!important;box-shadow:inset 0 1px 0 #ffffff1f,inset 0 0 0 1px #ffffff12,0 10px 30px #000c!important}
+.strip button[aria-pressed="true"]{box-shadow:inset 0 0 0 2px #1BA40C!important}
+/* titoli senza sottolineatura verde, tranne quelli del GOTY (scheda Vota e TV) */
+.hl:not(#tab-rank *):not(#screen *):not(#tv-goty *){background:none!important;box-shadow:none!important;text-decoration:none!important}
+.hl:not(#tab-rank *):not(#screen *):not(#tv-goty *)::before,.hl:not(#tab-rank *):not(#screen *):not(#tv-goty *)::after{display:none!important}
+/* v80: Come si gioca senza player, card uguali con icone coerenti; margine laterale unico 28px */
+#intro .in-av{display:none!important}
+#intro .r-ttl{margin-top:14px}
+.passi{gap:10px!important;margin-top:28px!important}
+.passi li{display:grid!important;grid-template-columns:44px minmax(0,1fr);gap:16px!important;align-items:center!important;min-height:96px;box-sizing:border-box;padding:18px!important;border-radius:18px!important}
+.passi li>b.pi{width:44px!important;height:44px!important;display:grid!important;place-items:center;background:none!important;box-shadow:none!important;color:#1BA40C!important;transform:none!important}
+.passi li>b.pi svg{width:30px;height:30px;display:block}
+.passi strong{font-size:17px!important}.passi span{font-size:14px!important;line-height:1.4!important}
+.wrap{padding-left:max(28px,env(safe-area-inset-left,0px))!important;padding-right:max(28px,env(safe-area-inset-right,0px))!important}
+.full:not(.op){padding-left:max(28px,env(safe-area-inset-left,0px))!important;padding-right:max(28px,env(safe-area-inset-right,0px))!important}
+.full .strip{margin-left:-28px!important;margin-right:-28px!important;padding-left:28px!important;padding-right:28px!important;scroll-padding-inline:28px!important}
 </style>
 </head>
 <body>
@@ -1160,12 +1259,12 @@ body:has(> .full:not([hidden])){overflow:hidden}
 <section class="full auth intro" id="intro" hidden aria-label="Come si gioca">
   <div class="col">
     <p class="ey"><span class="hd-st" data-st="aperte"><i aria-hidden="true"></i><span class="hd-stt">SCELTE APERTE</span></span></p>
-    <div class="in-av" id="in-av"></div>
+    <div class="in-av" id="in-av" hidden></div>
     <h2 class="r-ttl">Come si <span class="hl">gioca</span>.</h2>
     <ol class="passi">
-      <li><b>1</b><div><strong>Scegli 8 momenti</strong><span>Quelli che secondo te succederanno stasera.</span></div></li>
-      <li><b>2</b><div><strong>3 Comuni, 3 Rari, 1&nbsp;Epico, 1&nbsp;Leggendario</strong><span>Più è rara, più vale: +1, +2, +5, +10.</span></div></li>
-      <li><b>3</b><div><strong>Guarda lo show</strong><span>Quando succede sul palco prendi i punti.</span></div></li>
+      <li><b class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6.5" rx="7" ry="3"/><path d="M5 6.5v5.5c0 1.66 3.13 3 7 3s7-1.34 7-3V6.5"/><path d="M5 12v5.5c0 1.66 3.13 3 7 3s7-1.34 7-3V12"/></svg></b><div><strong>Hai 24 coin</strong><span>Ogni momento costa quanto vale: +1, +2, +5 o +10 coin.</span></div></li>
+      <li><b class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".8" fill="currentColor"/></svg></b><div><strong>Rischia o vai sul sicuro</strong><span>Fino a 8 momenti. Più è difficile, più vale.</span></div></li>
+      <li><b class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="11.5" rx="2"/><path d="M9 20h6"/></svg></b><div><strong>Guarda lo show</strong><span>Quando succede sul palco, vinci i punti del momento.</span></div></li>
     </ol>
     <p class="nota">* Prima dell'inizio le scelte si chiudono.</p>
     <button class="cta" type="button" id="intro-go"><span>Alla cartella</span><span class="arr" aria-hidden="true"><svg class="ar-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></svg></span></button>
@@ -1205,7 +1304,7 @@ function setup(cv){const sec=cv.closest("section"),anim=cv.dataset.anim,cx=cv.ge
   addEventListener("resize",()=>{if(on){W=0;start()}});
   document.addEventListener("visibilitychange",()=>{if(document.hidden)stop();else check()});
   check()}
-function theme(){if(!meta)return;const dark=[...document.querySelectorAll(".full.op")].some(x=>!x.hidden);meta.setAttribute("content",dark?"#0B0B0B":"#FFFFFF")}
+function theme(){if(!meta)return;const dark=[...document.querySelectorAll(".full.op")].some(x=>!x.hidden);meta.setAttribute("content","#0B0B0D")}
 document.querySelectorAll(".op-st").forEach(setup);theme();
 })();
 </script>
@@ -1234,7 +1333,7 @@ document.querySelectorAll(".op-st").forEach(setup);theme();
       <div class="lines"><b id="pt">0</b><span id="ptt">punti</span></div>
     </div>
     <div class="segs" id="segs" aria-hidden="true"></div>
-    <div class="xp"><span id="xpt">0/8 scelti</span></div>
+    <div class="xp"><span id="xpt">0/24 coin</span></div>
     <p class="rank" id="rank">&nbsp;</p>
     <p class="howto" id="howto"></p>
     <div class="card" id="card" role="group" aria-label="Cartella del bingo"></div>
@@ -1325,7 +1424,7 @@ document.querySelectorAll(".op-st").forEach(setup);theme();
     <section class="adm-box" id="ad-prova"><h3>Prova le schermate</h3><p class="adm-hint">Rivedi le schermate come le vede un ospite nuovo. Non cambia niente: niente accesso, niente salvataggi.</p><div class="pv-grid"><button class="btn" type="button" data-pv="0">Tutto da capo</button><button class="btn alt" type="button" data-pv="0" data-solo="1">Scarica l&#39;app</button><button class="btn alt" type="button" data-pv="1" data-solo="1">Accedi</button><button class="btn alt" type="button" data-pv="2" data-solo="1">Crea il mostro</button><button class="btn alt" type="button" data-pv="3" data-solo="1">Come si gioca</button></div></section>
     <div class="adm-grid" id="ad-body">
       <section class="adm-box"><h3>Momenti della cartella</h3><p class="adm-hint">Quando un momento succede sul palco toccalo due volte: la seconda conferma. Da lì nessuno può più sceglierlo, e chi l'aveva scelto prende i suoi punti (1, 2, 5 o 10). Se sbagli, toccalo di nuovo due volte per annullarlo.</p><ol class="adm-mom" id="ad-mom"></ol></section>
-      <section class="adm-box"><h3>Classifica</h3><p class="adm-hint">Vince chi fa più punti con i pronostici confermati. Comune 1 punto, Raro 2, Epico 5, Leggendario 10. Ognuno sceglie 8 momenti: 3 Comuni, 3 Rari, 1 Epico e 1 Leggendario. A pari punti passa avanti chi ha indovinato la card più rara, poi chi ha chiuso i pronostici per primo. Tocca ⋯ accanto a un nome per rinominarlo o toglierlo.</p><ol class="adm-rank" id="ad-rank"></ol><div id="ad-escw" hidden><h3 style="margin-top:18px">Tolti dalla serata</h3><ol class="adm-esc" id="ad-esc"></ol></div></section>
+      <section class="adm-box"><h3>Classifica</h3><p class="adm-hint">Vince chi fa più punti con i pronostici confermati. Comune 1 punto, Raro 2, Epico 5, Leggendario 10. Ognuno ha 24 coin e sceglie fino a 8 momenti: ogni momento costa quanto vale. A pari punti passa avanti chi ha indovinato la card più rara, poi chi ha chiuso i pronostici per primo. Tocca ⋯ accanto a un nome per rinominarlo o toglierlo.</p><ol class="adm-rank" id="ad-rank"></ol><div id="ad-escw" hidden><h3 style="margin-top:18px">Tolti dalla serata</h3><ol class="adm-esc" id="ad-esc"></ol></div></section>
     </div>
     <section class="adm-box" id="ad-adm" hidden><h3>Admin</h3>
       <p class="adm-hint" id="ad-adm-h">Chi è in questa lista entra nel pannello admin con il suo account Google.</p>
@@ -1400,22 +1499,22 @@ const MOMENTI=[
  "Resident Evil Requiem vince il Game of the Year"
 ];
 const PUNTI=[1,2,10,1,5,2,5,2,1,2,1,10,5,1,2,5,1,1,1,2,2,1,2,2,5,10,10];
-// v77 cartella fissa: ognuno sceglie 3 Comuni, 3 Rari, 1 Epico e 1 Leggendario (stessi limiti nel server)
-const LIM={1:3,2:3,5:1,10:1};
+// v80 budget: ognuno ha 24 coin, ogni momento costa quanto vale (stesso limite nel server), max 8 momenti
+const BUDGET=24;
 const RARITA={1:"Comune",2:"Raro",5:"Epico",10:"Leggendario"};
 const RARITA_PL={1:"Comuni",2:"Rari",5:"Epici",10:"Leggendari"};
 // v79 I GOTY della sala: 8 premi dei TGA 2026 (fonte: candidature annunciate il 17/11/2026), stesso ordine del server
 const GOTY=[["Game of the Year", ["007 First Light", "CONTROL Resonant", "Grand Theft Auto VI", "The Legend of Zelda: Ocarina of Time", "Phantom Blade Zero", "Resident Evil Requiem"]]]; // solo il Game of the Year
 const GIMG={"007 First Light": "007", "CONTROL Resonant": "control", "Grand Theft Auto VI": "gta", "The Legend of Zelda: Ocarina of Time": "zelda", "Phantom Blade Zero": "phantom", "Resident Evil Requiem": "re"}; // foto in public/goty/
 const TIER={1:1,2:2,5:3,10:5}; // codice per lo stile delle card (stelline)
-const nTipo=(sg,pt)=>(sg||[]).reduce((a,v,i)=>a+(v&&PUNTI[i]===pt?1:0),0);
-const pieno=(sg,i)=>nTipo(sg,PUNTI[i])>=LIM[PUNTI[i]];
+const spesi=sg=>(sg||[]).reduce((a,v,i)=>a+(v?PUNTI[i]:0),0);
+const pieno=(sg,i)=>spesi(sg)+PUNTI[i]>BUDGET;
 const DEBUG=!!window.SQ_DEBUG;
 // ---------- personaggio: mostriciattoli (forma + colore + extra) ----------
 // Mostriciattoli semplici: forme piene, occhietti a stanghetta, niente contorni né ombre.
 // Colori delle aree Santa Officina. Il giocatore sceglie forma, colore e un extra.
 const MOS={
-  colori:[["Magenta","#E5007E"],["Arancio","#FF4400"],["Oltremare","#1F3FD1"],["Verde","#1BA40C"],["Giallo","#FFD200"],["Inchiostro","#141414"]],
+  colori:[["Magenta","#E5007E"],["Arancio","#FF4400"],["Oltremare","#1F3FD1"],["Verde","#1BA40C"],["Giallo","#FFD200"]],
   extra:["Niente","Cuffie","Guance","Occhiali"],
   forme:[
    ["Ranocchio",[".###....###.","##E##..##E##","##E######E##","############","############","############","############",".##########.",".##########.","..########..",".###....###.","............"]],
@@ -1436,7 +1535,7 @@ function mosFix(a){a=a||{};const f=(v,n)=>((Number.isInteger(v)?v:0)%n+n)%n;
 function mosRandom(){return {f:Math.random()*MOS.forme.length|0,c:Math.random()*MOS.colori.length|0,x:0}}
 function mosGrid(a){
   a=mosFix(a);const N=16,G=[...Array(N)].map(()=>Array(N).fill(null));
-  const col=MOS.colori[a.c][1],dark=a.c===5,eye=dark?"#FFFFFF":"#141414",ink=dark?"#FFFFFF":"#141414";
+  const col=MOS.colori[a.c][1],dark=false,eye=dark?"#FFFFFF":"#141414",ink=dark?"#FFFFFF":"#141414";
   const set=(x,y,c)=>{if(x>=0&&y>=0&&x<N&&y<N)G[y][x]=c};
   const rows=MOS.forme[a.f][1],ox=2,oy=3,eyes=[];
   rows.forEach((r,y)=>r.split("").forEach((ch,x)=>{if(ch==="#")set(x+ox,y+oy,col);if(ch==="E"){set(x+ox,y+oy,eye);eyes.push([x+ox,y+oy])}}));
@@ -1523,7 +1622,7 @@ const isRegia=()=>location.hash==="#classifica"||location.hash==="#regia";
 const isAdmin=()=>location.hash==="#admin";
 const CARTELLA=[0,1,6,3,24,5,2,10,7,21,4,13,25,9,16,22,14,12,17,19,26,11,18,23,20,15,8]; // ordine delle card, uguale per tutti (rarità mischiate)
 const MAXP=8; // pronostici massimi a testa
-const APP_V=79; // versione dell'app: se version.json ne ha una più nuova, l'app si aggiorna da sola
+const APP_V=80; // versione dell'app: se version.json ne ha una più nuova, l'app si aggiorna da sola
 let sb=null,user=null,me=null,live=new Set(),regia=false,players=[];
 
 function toast(t){const e=$("toast");e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,3200)}
@@ -1561,7 +1660,7 @@ $("google").addEventListener("click",async()=>{
 });
 
 // ---------- v38: privacy, termini, dove vanno i dati, cancella account ----------
-const LEGALE=Object.assign({menu:["Privacy.",'<p class="lg-lead">Tutto su dati, privacy e regole della serata.</p><div class="acc-list lg-menu"><button type="button" data-lg="dati">Dove vanno i tuoi dati</button><button type="button" data-lg="privacy">Informativa privacy</button><button type="button" data-lg="termini">Termini della serata</button></div>']},{"privacy": ["Informativa privacy.", "\n<p class=\"lg-lead\">Come usiamo i tuoi dati nell'app \"Il Bingo dei Game Awards\" di Santa Officina, per la serata del 10 dicembre 2026.<\/p>\n<h3>Chi li tratta<\/h3>\n<p>Santa Officina, che organizza la serata, è titolare del trattamento. Per qualsiasi domanda sui tuoi dati scrivi a <a href=\"mailto:ruinastudio@gmail.com\">ruinastudio@gmail.com<\/a>.<\/p>\n<h3>Quali dati<\/h3>\n<ul>\n<li><b>Dall'accesso con Google:<\/b> nome, email e il codice che identifica il tuo account Google. Non vediamo mai la tua password.<\/li>\n<li><b>Nel gioco:<\/b> il nome che scegli, il tuo mostriciattolo, i pronostici e i punti.<\/li>\n<li><b>Tecnici:<\/b> un cookie per restare collegato e l'indirizzo IP, che il server registra per pochi giorni per sicurezza.<\/li>\n<\/ul>\n<h3>A cosa servono<\/h3>\n<p>Solo a farti giocare: farti entrare, salvare la tua cartella, calcolare la classifica e riconoscere chi organizza. La base è il servizio che chiedi usando l'app (art. 6.1.b GDPR) e, per i log di sicurezza, il nostro interesse a tenere l'app protetta (art. 6.1.f).<\/p>\n<h3>Chi li vede<\/h3>\n<p>Gli altri partecipanti, e lo schermo della serata, vedono solo il nome che scegli, il mostriciattolo, i punti e i momenti indovinati. La tua email non è mostrata a nessuno: serve solo per l'accesso e per riconoscere gli admin.<\/p>\n<h3>Dove sono<\/h3>\n<p>App e dati sono su Cloudflare, con i dati salvati nell'Unione Europea. Google gestisce solo l'accesso, secondo la sua informativa privacy. Non usiamo pubblicità né statistiche, non tracciamo nessuno e non vendiamo o cediamo i dati. Caratteri e librerie arrivano dal nostro server, non da siti esterni.<\/p>\n<h3>Per quanto<\/h3>\n<p>Fino a 30 giorni dopo la serata, cioè entro il 9 gennaio 2027. Poi cancelliamo tutto. L'accesso resta valido al massimo 60 giorni. Puoi cancellare il tuo account prima, quando vuoi, da Account.<\/p>\n<h3>I tuoi diritti<\/h3>\n<p>Puoi chiedere di vedere, correggere, cancellare o portare via i tuoi dati, o di limitarne l'uso o opporti. Il nome e il mostriciattolo li cambi da \"Modifica personaggio\". Per cancellare tutto c'è \"Cancella account\". Per il resto scrivi a <a href=\"mailto:ruinastudio@gmail.com\">ruinastudio@gmail.com<\/a>. Puoi anche fare reclamo al Garante per la protezione dei dati personali (garanteprivacy.it).<\/p>\n<h3>Età<\/h3>\n<p>Per giocare devi avere almeno 14 anni.<\/p>\n<h3>Cookie<\/h3>\n<p>Usiamo solo un cookie tecnico per tenerti collegato, e la memoria del telefono per piccole preferenze, per esempio se hai già visto \"Come si gioca\". Niente cookie di profilazione o di terze parti.<\/p>\n<p class=\"lg-agg\">Ultimo aggiornamento: 25 novembre 2026.<\/p>\n"], "termini": ["Termini della serata.", "\n<p class=\"lg-lead\">Le regole per usare l'app \"Il Bingo dei Game Awards\" di Santa Officina.<\/p>\n<h3>Che cos'è<\/h3>\n<p>Un gioco gratuito tra amici per seguire insieme The Game Awards 2026, giovedì 10 dicembre. Non si paga niente e non si vince denaro: non è una scommessa né un concorso a premi.<\/p>\n<h3>Non è ufficiale<\/h3>\n<p>L'app non è collegata né approvata da The Game Awards o dalle aziende e dai giochi nominati. I loro nomi e marchi appartengono ai rispettivi proprietari e sono usati solo per indicare i momenti dello show.<\/p>\n<h3>Come si gioca<\/h3>\n<ul>\n<li>Scegli 8 momenti tra i 27 della cartella: 3 Comuni, 3 Rari, 1 Epico e 1 Leggendario.<\/li>\n<li>Le scelte si chiudono prima dell'inizio dello show.<\/li>\n<li>I momenti successi li conferma chi organizza. La sua decisione vale per la classifica.<\/li>\n<li>A pari punti passa avanti chi ha indovinato il momento più raro, poi chi ha chiuso i pronostici per primo.<\/li>\n<\/ul>\n<h3>Account<\/h3>\n<p>Un account a persona, con Google. Usa un nome rispettoso: chi organizza può cambiarlo o toglierti dalla serata se serve.<\/p>\n<h3>Funzionamento<\/h3>\n<p>L'app è offerta così com'è, per una serata tra amici. Facciamo del nostro meglio, ma può avere errori o fermarsi. Non rispondiamo di eventuali danni causati dall'uso dell'app, salvo quanto la legge non permette di escludere.<\/p>\n<h3>Cambi<\/h3>\n<p>Possiamo aggiornare queste regole. La versione nuova sarà sempre qui.<\/p>\n<h3>Contatti<\/h3>\n<p>Per domande scrivi a <a href=\"mailto:ruinastudio@gmail.com\">ruinastudio@gmail.com<\/a>.<\/p>\n<p class=\"lg-agg\">Ultimo aggiornamento: 2 dicembre 2026.<\/p>\n"], "dati": ["Dove vanno i tuoi dati.", "\n<p class=\"lg-lead\">In breve: tre posti, e nient'altro.<\/p>\n<div class=\"lg-cards\">\n<div class=\"lg-card\"><b>01<\/b><strong>Il tuo telefono<\/strong><span>Piccole preferenze, per esempio se hai già visto \"Come si gioca\". Restano solo sul telefono.<\/span><\/div>\n<div class=\"lg-card\"><b>02<\/b><strong>Cloudflare · Unione Europea<\/strong><span>Il tuo account e il gioco: nome, mostriciattolo, pronostici e punti, più l'email per l'accesso. Lì gira l'app.<\/span><\/div>\n<div class=\"lg-card\"><b>03<\/b><strong>Google<\/strong><span>Solo l'accesso. Google sa che sei entrato in questa app, noi non vediamo la tua password.<\/span><\/div>\n<\/div>\n<h3>Dove non vanno<\/h3>\n<p>Niente pubblicità, niente statistiche, nessun tracciamento. Nessuno vende o riceve i tuoi dati.<\/p>\n<h3>Fino a quando<\/h3>\n<p>Fino al 9 gennaio 2027, poi cancelliamo tutto. Puoi cancellare il tuo account prima, quando vuoi.<\/p>\n"], "cancella": ["Cancella account.", "\n<p class=\"lg-lead\">Cancelliamo subito, e per sempre, tutto quello che riguarda il tuo account.<\/p>\n<ul>\n<li>Il tuo nome e il tuo mostriciattolo.<\/li>\n<li>I tuoi pronostici e i tuoi punti: sparisci dalla classifica.<\/li>\n<li>Il tuo accesso, su tutti i telefoni.<\/li>\n<\/ul>\n<p>Non si può annullare. Se rientri con Google ricominci da zero, con una cartella nuova.<\/p>\n"]});
+const LEGALE=Object.assign({menu:["Privacy.",'<p class="lg-lead">Tutto su dati, privacy e regole della serata.</p><div class="acc-list lg-menu"><button type="button" data-lg="dati">Dove vanno i tuoi dati</button><button type="button" data-lg="privacy">Informativa privacy</button><button type="button" data-lg="termini">Termini della serata</button></div>']},{"privacy": ["Informativa privacy.", "\n<p class=\"lg-lead\">Come usiamo i tuoi dati nell'app \"Il Bingo dei Game Awards\" di Santa Officina, per la serata del 10 dicembre 2026.<\/p>\n<h3>Chi li tratta<\/h3>\n<p>Santa Officina, che organizza la serata, è titolare del trattamento. Per qualsiasi domanda sui tuoi dati scrivi a <a href=\"mailto:ruinastudio@gmail.com\">ruinastudio@gmail.com<\/a>.<\/p>\n<h3>Quali dati<\/h3>\n<ul>\n<li><b>Dall'accesso con Google:<\/b> nome, email e il codice che identifica il tuo account Google. Non vediamo mai la tua password.<\/li>\n<li><b>Nel gioco:<\/b> il nome che scegli, il tuo mostriciattolo, i pronostici e i punti.<\/li>\n<li><b>Tecnici:<\/b> un cookie per restare collegato e l'indirizzo IP, che il server registra per pochi giorni per sicurezza.<\/li>\n<\/ul>\n<h3>A cosa servono<\/h3>\n<p>Solo a farti giocare: farti entrare, salvare la tua cartella, calcolare la classifica e riconoscere chi organizza. La base è il servizio che chiedi usando l'app (art. 6.1.b GDPR) e, per i log di sicurezza, il nostro interesse a tenere l'app protetta (art. 6.1.f).<\/p>\n<h3>Chi li vede<\/h3>\n<p>Gli altri partecipanti, e lo schermo della serata, vedono solo il nome che scegli, il mostriciattolo, i punti e i momenti indovinati. La tua email non è mostrata a nessuno: serve solo per l'accesso e per riconoscere gli admin.<\/p>\n<h3>Dove sono<\/h3>\n<p>App e dati sono su Cloudflare, con i dati salvati nell'Unione Europea. Google gestisce solo l'accesso, secondo la sua informativa privacy. Non usiamo pubblicità né statistiche, non tracciamo nessuno e non vendiamo o cediamo i dati. Caratteri e librerie arrivano dal nostro server, non da siti esterni.<\/p>\n<h3>Per quanto<\/h3>\n<p>Fino a 30 giorni dopo la serata, cioè entro il 9 gennaio 2027. Poi cancelliamo tutto. L'accesso resta valido al massimo 60 giorni. Puoi cancellare il tuo account prima, quando vuoi, da Account.<\/p>\n<h3>I tuoi diritti<\/h3>\n<p>Puoi chiedere di vedere, correggere, cancellare o portare via i tuoi dati, o di limitarne l'uso o opporti. Il nome e il mostriciattolo li cambi da \"Modifica personaggio\". Per cancellare tutto c'è \"Cancella account\". Per il resto scrivi a <a href=\"mailto:ruinastudio@gmail.com\">ruinastudio@gmail.com<\/a>. Puoi anche fare reclamo al Garante per la protezione dei dati personali (garanteprivacy.it).<\/p>\n<h3>Età<\/h3>\n<p>Per giocare devi avere almeno 14 anni.<\/p>\n<h3>Cookie<\/h3>\n<p>Usiamo solo un cookie tecnico per tenerti collegato, e la memoria del telefono per piccole preferenze, per esempio se hai già visto \"Come si gioca\". Niente cookie di profilazione o di terze parti.<\/p>\n<p class=\"lg-agg\">Ultimo aggiornamento: 25 novembre 2026.<\/p>\n"], "termini": ["Termini della serata.", "\n<p class=\"lg-lead\">Le regole per usare l'app \"Il Bingo dei Game Awards\" di Santa Officina.<\/p>\n<h3>Che cos'è<\/h3>\n<p>Un gioco gratuito tra amici per seguire insieme The Game Awards 2026, giovedì 10 dicembre. Non si paga niente e non si vince denaro: non è una scommessa né un concorso a premi.<\/p>\n<h3>Non è ufficiale<\/h3>\n<p>L'app non è collegata né approvata da The Game Awards o dalle aziende e dai giochi nominati. I loro nomi e marchi appartengono ai rispettivi proprietari e sono usati solo per indicare i momenti dello show.<\/p>\n<h3>Come si gioca<\/h3>\n<ul>\n<li>Hai 24 coin: scegli fino a 8 momenti tra i 27 della cartella, ognuno costa quanto vale (+1, +2, +5 o +10).<\/li>\n<li>Le scelte si chiudono prima dell'inizio dello show.<\/li>\n<li>I momenti successi li conferma chi organizza. La sua decisione vale per la classifica.<\/li>\n<li>A pari punti passa avanti chi ha indovinato il momento più raro, poi chi ha chiuso i pronostici per primo.<\/li>\n<\/ul>\n<h3>Account<\/h3>\n<p>Un account a persona, con Google. Usa un nome rispettoso: chi organizza può cambiarlo o toglierti dalla serata se serve.<\/p>\n<h3>Funzionamento<\/h3>\n<p>L'app è offerta così com'è, per una serata tra amici. Facciamo del nostro meglio, ma può avere errori o fermarsi. Non rispondiamo di eventuali danni causati dall'uso dell'app, salvo quanto la legge non permette di escludere.<\/p>\n<h3>Cambi<\/h3>\n<p>Possiamo aggiornare queste regole. La versione nuova sarà sempre qui.<\/p>\n<h3>Contatti<\/h3>\n<p>Per domande scrivi a <a href=\"mailto:ruinastudio@gmail.com\">ruinastudio@gmail.com<\/a>.<\/p>\n<p class=\"lg-agg\">Ultimo aggiornamento: 2 dicembre 2026.<\/p>\n"], "dati": ["Dove vanno i tuoi dati.", "\n<p class=\"lg-lead\">In breve: tre posti, e nient'altro.<\/p>\n<div class=\"lg-cards\">\n<div class=\"lg-card\"><b>01<\/b><strong>Il tuo telefono<\/strong><span>Piccole preferenze, per esempio se hai già visto \"Come si gioca\". Restano solo sul telefono.<\/span><\/div>\n<div class=\"lg-card\"><b>02<\/b><strong>Cloudflare · Unione Europea<\/strong><span>Il tuo account e il gioco: nome, mostriciattolo, pronostici e punti, più l'email per l'accesso. Lì gira l'app.<\/span><\/div>\n<div class=\"lg-card\"><b>03<\/b><strong>Google<\/strong><span>Solo l'accesso. Google sa che sei entrato in questa app, noi non vediamo la tua password.<\/span><\/div>\n<\/div>\n<h3>Dove non vanno<\/h3>\n<p>Niente pubblicità, niente statistiche, nessun tracciamento. Nessuno vende o riceve i tuoi dati.<\/p>\n<h3>Fino a quando<\/h3>\n<p>Fino al 9 gennaio 2027, poi cancelliamo tutto. Puoi cancellare il tuo account prima, quando vuoi.<\/p>\n"], "cancella": ["Cancella account.", "\n<p class=\"lg-lead\">Cancelliamo subito, e per sempre, tutto quello che riguarda il tuo account.<\/p>\n<ul>\n<li>Il tuo nome e il tuo mostriciattolo.<\/li>\n<li>I tuoi pronostici e i tuoi punti: sparisci dalla classifica.<\/li>\n<li>Il tuo accesso, su tutti i telefoni.<\/li>\n<\/ul>\n<p>Non si può annullare. Se rientri con Google ricominci da zero, con una cartella nuova.<\/p>\n"]});
 let lgCur="";
 function apriLegale(k){const p=LEGALE[k];lgCur=k;$("lg-back").innerHTML=(["dati","privacy","termini"].includes(k)?"&larr; Privacy":"&larr; Account");if(!p)return;$("lg-ttl").textContent=p[0];$("lg-body").innerHTML=p[1];
   $("lg-del").hidden=k!=="cancella";$("lg-del-conf").hidden=true;$("lg-del-err").hidden=true;$("lg-del-go").hidden=false;$("legal").hidden=false;$("legal").scrollTop=0}
@@ -1675,13 +1774,13 @@ function render(){
     b.setAttribute("aria-label",MOMENTI[m]+", "+PUNTI[m]+(PUNTI[m]===1?" punto":" punti")+(seg&&cf?", indovinato":seg?", tuo pronostico":cf?", già successo":""));
     const n=document.createElement("span");n.className="n p"+TIER[PUNTI[m]];n.textContent=(seg&&cf?"PRESO +":"+")+PUNTI[m];
     const t=document.createElement("span");t.className="t";if(seg&&cf){const h=document.createElement("span");h.className="hls";h.textContent=MOMENTI[m];t.append(h)}else t.textContent=MOMENTI[m];
-    b.append(n,t);if(cmf)b.classList.add("cm-full");b.dataset.r=TIER[PUNTI[m]];{const k=document.createElement("i");k.className="rk";k.textContent=RARITA[PUNTI[m]];b.insertBefore(k,t)}b.addEventListener("click",()=>tap(m));card.insertBefore(b,card.children[i]||null);
+    b.append(n,t);{const nw=document.createElement("span");nw.className="nw";nw.setAttribute("aria-hidden","true");nw.append(document.createElement("i"));b.append(nw)}if(cmf)b.classList.add("cm-full");b.dataset.r=TIER[PUNTI[m]];{const k=document.createElement("i");k.className="rk";k.textContent=RARITA[PUNTI[m]];b.insertBefore(k,t)}b.addEventListener("click",()=>tap(m));card.insertBefore(b,card.children[i]||null);
   });
   const all=players.filter(p=>p.id!==me.id).concat([me]);const cl=classifica(all);const pos=cl.findIndex(x=>x.p===me);const mine=cl[pos];
   $("pt").textContent=mine.pt;$("ptt").textContent=mine.pt===1?"punto":"punti";
-  const sg=$("segs");sg.textContent="";for(let k=0;k<MAXP;k++){const q=document.createElement("i");if(k<st.conf)q.className="ok";else if(k<mine.scelti)q.className="on";if(lastScelti>=0&&mine.scelti>lastScelti&&k===mine.scelti-1)q.classList.add("nw");sg.append(q)}lastScelti=mine.scelti;{$("xpt").innerHTML="";const a=document.createElement("span");a.textContent=mine.scelti+"/"+MAXP+" scelti";$("xpt").append(a)}
+  const sp=spesi(me.segni),spOk=(me.segni||[]).reduce((a,v,i)=>a+(v&&live.has(i)?PUNTI[i]:0),0);const sg=$("segs");sg.style.setProperty("--fill",(sp/BUDGET*100)+"%");sg.style.setProperty("--ok",(spOk/BUDGET*100)+"%");lastScelti=mine.scelti;{$("xpt").innerHTML="";const a=document.createElement("span");a.textContent=sp+"/"+BUDGET+" coin · ne restano "+(BUDGET-sp);const b=document.createElement("span");b.textContent=mine.scelti+"/"+MAXP+" momenti";$("xpt").append(a,b)}
   const h=$("howto");h.classList.toggle("closed",!aperte||finita);
-  h.hidden=aperte&&!finita;h.innerHTML=finita?"<b>Serata finita!</b> Sei <b>"+(pos+1)+"°</b> con "+mine.pt+(mine.pt===1?" punto.":" punti."):aperte?"Scegli <b>"+MAXP+" momenti</b> che secondo te succederanno stasera: 3 Comuni, 3 Rari, 1 Epico e 1 Leggendario. Quando un momento succede non si può più cambiare.":"<b>Scelte chiuse.</b> Ora guarda lo show.";
+  h.hidden=aperte&&!finita;h.innerHTML=finita?"<b>Serata finita!</b> Sei <b>"+(pos+1)+"°</b> con "+mine.pt+(mine.pt===1?" punto.":" punti."):aperte?"Hai <b>"+BUDGET+" coin</b>: ogni momento costa quanto vale. Scegline fino a "+MAXP+". Quando un momento succede non si può più cambiare.":"<b>Scelte chiuse.</b> Ora guarda lo show.";
   $("rank").innerHTML=finita?"<b>"+(pos+1)+"°</b> su "+all.length+" · "+st.conf+(st.conf===1?" indovinato":" indovinati"):"<b>"+st.conf+"</b> "+(st.conf===1?"indovinato":"indovinati"); // v79 classifica a sorpresa: la posizione si scopre a fine serata
   if(finita)renderRank(cl,pos);renderAcc(mine,pos);renderAcc2();renderGoty();
 }
@@ -1736,7 +1835,7 @@ function renderAcc(mine,pos){
 // Se manca la rete il pronostico resta in attesa e si riprova da solo; se il database lo rifiuta
 // (scelte chiuse, momento già successo...) il telefono torna a mostrare quello che c'è davvero sul database.
 let saving=Promise.resolve(),pending=0,dirty=false;
-const MOTIVI={"scelte chiuse":"Le scelte sono state chiuse proprio ora: quel pronostico non è stato salvato.","serata finita":"La serata è finita: i pronostici non si cambiano più.","massimo 8 pronostici":"Puoi scegliere al massimo "+MAXP+" momenti.","momento già successo":"Quel momento è già successo: non si può più cambiare.","massimo 3 Comuni":"Hai già 3 Comuni: togline una per cambiarla.","massimo 3 Rari":"Hai già 3 Rari: togline uno per cambiarlo.","massimo 1 Epico":"Hai già il tuo Epico: toglilo per cambiarlo.","massimo 1 Leggendario":"Hai già il tuo Leggendario: toglilo per cambiarlo."};
+const MOTIVI={"scelte chiuse":"Le scelte sono state chiuse proprio ora: quel pronostico non è stato salvato.","serata finita":"La serata è finita: i pronostici non si cambiano più.","massimo 8 pronostici":"Puoi scegliere al massimo "+MAXP+" momenti.","momento già successo":"Quel momento è già successo: non si può più cambiare.","coin finiti":"Non hai abbastanza coin: togli una card per fare spazio."};
 function spiega(e){const m=(e&&e.message)||"";for(const k in MOTIVI)if(m.includes(k))return MOTIVI[k];return "Non salvato: riprova tra poco."}
 const erroreDiRete=e=>!e.code;
 async function ricaricaMe(){const {data}=await sb.from("giocatori").select("segni").eq("id",user.id).maybeSingle();if(data&&me&&!pending){me.segni=data.segni;render()}}
@@ -1750,11 +1849,11 @@ async function tap(i){
   if(finita){toast("La serata è finita: la classifica è definitiva.");return}
   if(!aperte&&!live.has(i)){toast("Le scelte sono chiuse: ora goditi lo show e guarda se indovini.");return}
   if(live.has(i)){toast(me.segni[i]?"Indovinato! Questo resta tuo.":"Questo momento è già successo: troppo tardi per sceglierlo.");return}
-  if(!me.segni[i]&&pieno(me.segni,i)){const pt=PUNTI[i];toast(LIM[pt]>1?"Hai già "+LIM[pt]+" "+RARITA_PL[pt]+": togline uno per cambiarlo.":"Hai già il tuo "+RARITA[pt]+": toglilo per cambiarlo.");const cd=$("card");cd.classList.remove("cmshk");void cd.offsetWidth;cd.classList.add("cmshk");setTimeout(()=>cd.classList.remove("cmshk"),400);return}
+  if(!me.segni[i]&&me.segni.filter(Boolean).length>=MAXP){toast("Hai già scelto "+MAXP+" momenti: togline uno per cambiare.");return}
+  if(!me.segni[i]&&pieno(me.segni,i)){const c=PUNTI[i],r=BUDGET-spesi(me.segni);toast("Questo costa "+c+" coin, "+(r===1?"te ne resta 1":"te ne restano "+r)+". Togli una card per fare spazio.");const cd=$("card");cd.classList.remove("cmshk");void cd.offsetWidth;cd.classList.add("cmshk");setTimeout(()=>cd.classList.remove("cmshk"),400);return}
   if(!me.segni[i]&&me.segni.filter(Boolean).length>=MAXP){toast("Hai già scelto "+MAXP+" momenti: togline uno per cambiare.");return}
   me.segni=me.segni.slice();me.segni[i]=!me.segni[i];
-  render();const cl_=$("card").children[me.cartella.indexOf(i)];cl_.classList.add("thump");cl_.addEventListener("animationend",()=>cl_.classList.remove("thump"),{once:true});
-  if(me.segni[i]){burst(cl_,"+"+PUNTI[i]);salta(false);if(me.segni.filter(Boolean).length===MAXP)setTimeout(()=>slam("PARTY COMPLETO",$("card")),260)}
+  render();
   save();
 }
 function hit(i){const a=$("ach");$("ach-a").innerHTML=avatarSVG(me.avatar);$("ach-m").textContent=MOMENTI[i];$("ach-p").textContent="+"+PUNTI[i];
@@ -1772,7 +1871,7 @@ $("close").addEventListener("click",()=>{$("win").hidden=true});
 const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
 function salta(big){const w=$("who-av");if(!w||RM)return;w.classList.remove("jmp","jmp2");void w.offsetWidth;w.classList.add(big?"jmp2":"jmp");w.addEventListener("animationend",()=>w.classList.remove("jmp","jmp2"),{once:true})}
 setInterval(()=>{if(document.hidden||RM)return;document.querySelectorAll("#who-av svg,#acc-av svg,.podio-m svg").forEach(v=>{v.classList.add("blink");setTimeout(()=>v.classList.remove("blink"),150)})},3400);
-const PXC=["#E5007E","#FF4400","#1F3FD1","#1BA40C","#FFD200","#000000"];
+const PXC=["#E5007E","#FF4400","#1F3FD1","#1BA40C","#FFD200"];
 function burst(cell,txt){if(RM)return;const c=$("card"),r=cell.getBoundingClientRect(),h=c.getBoundingClientRect(),x=r.left-h.left+r.width/2,y=r.top-h.top+r.height/2;
   for(let k=0;k<12;k++){const p=document.createElement("i");p.className="pxb";const a=Math.random()*Math.PI*2,d=36+Math.random()*46;p.style.left=x+"px";p.style.top=y+"px";p.style.background=PXC[k%6];p.style.setProperty("--x",Math.cos(a)*d+"px");p.style.setProperty("--y",Math.sin(a)*d+"px");c.append(p);setTimeout(()=>p.remove(),700)}
   if(txt){const t=document.createElement("span");t.className="xpf";t.textContent=txt;t.style.left=x+"px";t.style.top=(y-24)+"px";c.append(t);setTimeout(()=>t.remove(),950)}}
@@ -1870,7 +1969,7 @@ function tvRender(){
   const cl=classifica(players);
   $("st-p").textContent=players.length;$("st-m").textContent=live.size;$("st-f").textContent=finita?"Finita":aperte?"Scelte aperte":"Show in corso";
   $("tv-join").hidden=finita;
-  $("tv-msg").innerHTML=finita?"<b>Serata finita!</b> Ecco il podio dei pronostici.":aperte?"<b>Inquadra il QR</b>, scegli i tuoi "+MAXP+" momenti e vota il tuo GOTY.":"<b>Pronostici chiusi.</b> La classifica è una sorpresa: il podio arriva a fine serata.";
+  $("tv-msg").innerHTML=finita?"<b>Serata finita!</b> Ecco il podio dei pronostici.":aperte?"<b>Inquadra il QR</b>, spendi i tuoi "+BUDGET+" coin e vota il tuo GOTY.":"<b>Pronostici chiusi.</b> La classifica è una sorpresa: il podio arriva a fine serata.";
   const bd=$("tv-board");bd.textContent="";$("tv-goty").hidden=true;
   if(finita&&cl.length){
     const po=document.createElement("div");po.className="podio";
