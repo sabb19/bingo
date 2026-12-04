@@ -1226,6 +1226,14 @@ html,body{background:#0B0B0D!important}
 @keyframes giro{to{--a:360deg}}
 @keyframes neonOn{0%{opacity:0}10%{opacity:1}18%{opacity:.15}26%{opacity:1}34%{opacity:.3}46%{opacity:1}100%{opacity:1}}
 @media (prefers-reduced-motion:reduce){#tab-bingo #card .cell .nw,#tab-bingo #card .cell .nw i{animation:none!important}}
+/* v80c (4/12): effetto vetro sulle card, con un leggero bagliore verde sullo sfondo */
+body{background:radial-gradient(60% 40% at 85% 18%,#1BA40C2e,transparent 70%),radial-gradient(55% 35% at 10% 65%,#1BA40C1f,transparent 70%),radial-gradient(50% 30% at 90% 95%,#1F3FD11a,transparent 70%),#0B0B0D!important;background-attachment:fixed!important}
+.who,#tab-acc .acc-hero,.acc-stats div,.acc-list button,.passi li,.gv-c,.gv-r,.gv-tag,.adm-box,.cta,.fig,.strip button,#tab-bingo #card .cell{background:linear-gradient(180deg,#ffffff12,#ffffff06)!important;-webkit-backdrop-filter:blur(16px) saturate(140%);backdrop-filter:blur(16px) saturate(140%);box-shadow:inset 0 1px 0 #ffffff1f,inset 0 0 0 1px #ffffff12!important}
+#tab-bingo #card .cell.wait,#tab-bingo #card .cell.on{background:linear-gradient(180deg,#1BA40C24,#1BA40C0a)!important;box-shadow:inset 0 1px 0 #ffffff1f,inset 0 0 0 1px #1BA40C40!important}
+#tab-bingo #card .cell .n{background:#ffffff14!important}
+#tab-bingo #card .cell.wait .n,#tab-bingo #card .cell.on .n{background:#1BA40C!important}
+.tabbar{background:#16161ae6!important;-webkit-backdrop-filter:blur(20px) saturate(150%)!important;backdrop-filter:blur(20px) saturate(150%)!important;box-shadow:inset 0 1px 0 #ffffff1f,inset 0 0 0 1px #ffffff12,0 10px 30px #000c!important}
+.strip button[aria-pressed="true"]{box-shadow:inset 0 0 0 2px #1BA40C!important}
 </style>
 </head>
 <body>
