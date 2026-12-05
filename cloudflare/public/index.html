@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Ikb4D82T6rH4WH91+zbKyti07926n3mFhCddckwy6tM=' 'sha256-T+QG+Wc2bt59nhOqn3Q76Jo6AkPg61VlDlqZyNU/vNg='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' wss://*.workers.dev; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Ikb4D82T6rH4WH91+zbKyti07926n3mFhCddckwy6tM=' 'sha256-aSRotZIB225XTV+lBDn3WPbqeGRot4edVm8ZyqBGirc='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' wss://*.workers.dev; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Santa Officina × Game Awards</title>
@@ -1267,6 +1267,11 @@ body{background:#0B0B0D!important}
 /* v84 neon: gira piano e sempre (8 s a giro), solo transform */
 #tab-bingo #card .cell.wait .nw,#tab-bingo #card .cell.on .nw{animation:none!important;opacity:1!important}
 #tab-bingo #card .cell .nw i{animation:giro1 8s linear infinite!important;will-change:transform}
+/* v85 GOTY: key art 16:9 che riempie tutta la parte alta della card */
+.gv-c img,.gv-c .gv-nofoto{aspect-ratio:16/9!important;width:100%!important;object-fit:cover!important;object-position:center!important;margin:0!important;border-radius:0!important}
+.gv-hero img{object-fit:cover!important}
+.gv-c{display:flex!important;flex-direction:column!important;justify-content:flex-start!important;align-items:stretch!important}
+.gv-c img{flex:none}
 </style>
 </head>
 <body>
@@ -1641,7 +1646,7 @@ const isRegia=()=>location.hash==="#classifica"||location.hash==="#regia";
 const isAdmin=()=>location.hash==="#admin";
 const CARTELLA=[0,1,6,3,24,5,2,10,7,21,4,13,25,9,16,22,14,12,17,19,26,11,18,23,20,15,8]; // ordine delle card, uguale per tutti (rarità mischiate)
 const MAXP=8; // pronostici massimi a testa
-const APP_V=84; // versione dell'app: se version.json ne ha una più nuova, l'app si aggiorna da sola
+const APP_V=85; // versione dell'app: se version.json ne ha una più nuova, l'app si aggiorna da sola
 let sb=null,user=null,me=null,live=new Set(),regia=false,players=[];
 
 function toast(t){const e=$("toast");e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,3200)}
@@ -2020,9 +2025,9 @@ $("sc-out").addEventListener("click",()=>{location.hash=""});
 // Durante lo show l'admin mostra in TV il risultato della sala di un premio alla volta; i giocatori lo vedono nella scheda Risultati.
 let gotyS={mostrati:[],attuale:-1,ufficiali:{},voti:GOTY.map(()=>null),totali:GOTY.map(()=>null),votanti:null},gotyV="lista",gotyLetto=false,gotyBusy=false;
 const mieiVoti=()=>(me&&Array.isArray(me.goty)&&me.goty.length===GOTY.length)?me.goty:GOTY.map(()=>-1);
-const imgGioco=n=>GIMG[n]?"goty/"+GIMG[n]+".jpg":"";
-function fotoGioco(n,cls){ // foto del gioco, oppure il nome scritto grande se la foto non c'è
-  const f=imgGioco(n);if(f){const i=document.createElement("img");i.src=f;i.alt="";i.loading="lazy";if(cls)i.className=cls;return i}
+const imgGioco=(n,tv)=>GIMG[n]?"goty/"+(tv?"":"key/")+GIMG[n]+".jpg":""; // v85: key art sul telefono, foto grandi in TV
+function fotoGioco(n,cls,tv){ // foto del gioco, oppure il nome scritto grande se la foto non c'è
+  const f=imgGioco(n,tv);if(f){const i=document.createElement("img");i.src=f;i.alt="";i.loading="lazy";if(cls)i.className=cls;return i}
   const d=document.createElement("span");d.className="gv-nofoto"+(cls?" "+cls:"");d.textContent=n.replace(/[^A-Za-z0-9 ]/g,"").split(" ").filter(Boolean).slice(0,3).map(w=>w[0]).join("").toUpperCase();return d}
 async function loadGoty(){if(!sb||!user)return;const {data,error}=await sb.rpc("goty_stato");if(error||!data)return;
   const prima=new Set(gotyS.mostrati);gotyS=data;
@@ -2135,7 +2140,7 @@ async function gotyUfficiale(p,c){const {data,error}=await sb.rpc("goty_ufficial
 // ---------- schermo TV: risultato della sala ----------
 function tvGotyFull(p){const ov=$("tv-goty");ov.textContent="";
   const pc=perc(p)||[],tot=gotyS.totali[p]||0,uf=gotyS.ufficiali[p];
-  const top=pc[0];if(top)ov.append(fotoGioco(top.n));
+  const top=pc[0];if(top)ov.append(fotoGioco(top.n,"",true));
   const inn=document.createElement("div");inn.className="in";
   const hd=document.createElement("div");hd.className="hd";const l=document.createElement("div");
   const k=document.createElement("span");k.className="k";k.textContent="Il GOTY della sala · "+tot+(tot===1?" voto":" voti");
