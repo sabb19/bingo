@@ -6,10 +6,10 @@ import { DurableObject } from "cloudflare:workers";
 
 const PRINCIPALE = "sabrinamontella02@gmail.com";
 const N = 27, MAXP = 8, MAX_ADMIN = 20;
-// punti di ogni momento (stesso ordine dell'app): Comune 1, Raro 2, Epico 5, Leggendario 10.
+// punti di ogni momento (stesso ordine dell'app): Comune 1, Raro 2, Epico 6, Leggendario 15.
 // v77 cartella fissa: al massimo 3 Comuni, 3 Rari, 1 Epico e 1 Leggendario (8 in tutto)
-const PUNTI = [1,2,10,1,5,2,5,2,1,2,1,10,5,1,2,5,1,1,1,2,2,1,2,2,5,10,10];
-const BUDGET = 24; // v80: ognuno ha 24 coin, ogni momento costa quanto vale
+const PUNTI = [1,2,15,1,6,2,6,2,1,2,1,15,6,1,2,6,1,1,1,2,2,1,2,2,6,15,15];
+// v83: niente coin, 8 momenti liberi a testa (punti 1/2/6/15)
 const SESS_GIORNI = 60;
 const TAVOLE = ["giocatori", "momenti", "serata", "esclusi", "goty", "gotyv"];
 // v79 "Il GOTY della sala": il Game of the Year dei TGA 2026, il pubblico vota un candidato per premio (stesso ordine dell'app).
@@ -236,7 +236,6 @@ export class Serata extends DurableObject {
     if (this.serata.finita) throw new Error("serata finita");
     if (!this.serata.scelte_aperte) throw new Error("scelte chiuse");
     if (nuovi.filter(Boolean).length > MAXP) throw new Error("massimo 8 pronostici");
-    if (nuovi.reduce((a, v, i) => a + (v ? PUNTI[i] : 0), 0) > BUDGET) throw new Error("coin finiti");
     for (let i = 0; i < N; i++) if (this.momenti[i] && nuovi[i] !== !!vecchi[i]) throw new Error("momento già successo");
     return true;
   }
