@@ -1264,6 +1264,9 @@ body{background:#0B0B0D!important}
 @keyframes nwfade{0%,70%{opacity:1}100%{opacity:0}}
 #tab-bingo #card .cell.on,#tab-bingo #card .cell.wait{box-shadow:inset 0 0 0 1.5px #1BA40C!important}
 @media (prefers-reduced-motion:reduce){#tab-bingo #card .cell .nw{display:none!important}}
+/* v84 neon: gira piano e sempre (8 s a giro), solo transform */
+#tab-bingo #card .cell.wait .nw,#tab-bingo #card .cell.on .nw{animation:none!important;opacity:1!important}
+#tab-bingo #card .cell .nw i{animation:giro1 8s linear infinite!important;will-change:transform}
 </style>
 </head>
 <body>
