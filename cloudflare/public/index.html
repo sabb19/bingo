@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Ikb4D82T6rH4WH91+zbKyti07926n3mFhCddckwy6tM=' 'sha256-aSRotZIB225XTV+lBDn3WPbqeGRot4edVm8ZyqBGirc='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' wss://*.workers.dev; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Ikb4D82T6rH4WH91+zbKyti07926n3mFhCddckwy6tM=' 'sha256-QtATNmPVk3YqJTTB5bbwj1O5mPHQ8dgX1zx+vOKIc44='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' wss://*.workers.dev; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Santa Officina × Game Awards</title>
@@ -1539,7 +1539,7 @@ const DEBUG=!!window.SQ_DEBUG;
 // Colori delle aree Santa Officina. Il giocatore sceglie forma, colore e un extra.
 const MOS={
   colori:[["Magenta","#E5007E"],["Arancio","#FF4400"],["Oltremare","#1F3FD1"],["Verde","#1BA40C"],["Giallo","#FFD200"]],
-  extra:["Niente","Cuffie","Guance","Occhiali"],
+  extra:["Niente","Bandana","Guance","Occhiali"],
   forme:[
    ["Ranocchio",[".###....###.","##E##..##E##","##E######E##","############","############","############","############",".##########.",".##########.","..########..",".###....###.","............"]],
    ["Antenne",["..#......#..","...#....#...","...######...","..########..",".##########.",".##E####E##.",".##E####E##.",".##########.",".##########.",".##########.","..##....##..","..##....##.."]],
@@ -1565,11 +1565,10 @@ function mosGrid(a){
   rows.forEach((r,y)=>r.split("").forEach((ch,x)=>{if(ch==="#")set(x+ox,y+oy,col);if(ch==="E"){set(x+ox,y+oy,eye);eyes.push([x+ox,y+oy])}}));
   const top=x=>{for(let y=0;y<N;y++)if(G[y][x])return y;return N};
   const t=Math.min(...[5,6,7,8,9,10].map(top));
-  if(a.x===1){ // cuffie
-    const ey=eyes.length?Math.min(...eyes.map(e=>e[1])):8;
-    for(let x=4;x<=11;x++)set(x,t-1,ink);set(3,t,ink);set(12,t,ink);
-    for(let y=t+1;y<ey;y++){set(2,y,ink);set(13,y,ink)}
-    for(let y=ey;y<=ey+2;y++){set(1,y,ink);set(2,y,ink);set(13,y,ink);set(14,y,ink)}}
+  if(a.x===1&&eyes.length){ // v86 bandana chiara sulla fronte col nodo (al posto delle cuffie nere invisibili sul fondo scuro)
+    const y=Math.min(...eyes.map(e=>e[1]))-1,cr="#F4F1EA";let R=-1;
+    for(let x=0;x<N;x++)if(G[y][x]===col){set(x,y,cr);R=Math.max(R,x)}
+    set(R+1,y,cr);set(R+2,y-1,cr);set(R+2,y+1,cr);set(R+3,y-1,cr)}
   if(a.x===2&&eyes.length){ // guance rosa sotto gli occhi
     const ey=Math.max(...eyes.map(e=>e[1]))+1,xs=eyes.map(e=>e[0]),xl=Math.min(...xs),xr=Math.max(...xs),pk=dark?"#E5007E":"#FF8FC4";
     [[xl-1,ey],[xl,ey],[xr,ey],[xr+1,ey]].forEach(([x,y])=>{if(G[y]&&G[y][x]===col)set(x,y,pk)})}
@@ -1646,7 +1645,7 @@ const isRegia=()=>location.hash==="#classifica"||location.hash==="#regia";
 const isAdmin=()=>location.hash==="#admin";
 const CARTELLA=[0,1,6,3,24,5,2,10,7,21,4,13,25,9,16,22,14,12,17,19,26,11,18,23,20,15,8]; // ordine delle card, uguale per tutti (rarità mischiate)
 const MAXP=8; // pronostici massimi a testa
-const APP_V=85; // versione dell'app: se version.json ne ha una più nuova, l'app si aggiorna da sola
+const APP_V=86; // versione dell'app: se version.json ne ha una più nuova, l'app si aggiorna da sola
 let sb=null,user=null,me=null,live=new Set(),regia=false,players=[];
 
 function toast(t){const e=$("toast");e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,3200)}
