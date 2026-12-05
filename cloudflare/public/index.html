@@ -1166,7 +1166,7 @@ html,body{background:#0B0B0D!important}
 /* card */
 #tab-bingo #card{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;margin-left:0!important;margin-right:0!important;grid-auto-rows:auto!important}
 #tab-bingo #card .cell{position:relative!important;aspect-ratio:auto!important;min-height:132px!important;padding:11px 10px 12px!important;border-radius:14px!important;display:flex!important;flex-direction:column!important;justify-content:flex-start!important;align-items:flex-start!important;gap:0!important;background:#1A1A1F!important;color:#F4F1EA!important;box-shadow:none!important;opacity:1;animation:none!important;transform:none!important;transition:background-color .15s,color .15s,opacity .15s!important;text-align:left!important;isolation:isolate}
-#tab-bingo #card .cell *{animation:none!important;transform:none!important}
+#tab-bingo #card .cell :not(.nw):not(.nw i){animation:none!important;transform:none!important}
 #tab-bingo #card .cell::before,#tab-bingo #card .cell::after,#tab-bingo #card .cell .n::before,#tab-bingo #card .cell .t::before,#tab-bingo #card .cell .t::after{display:none!important;content:none!important}
 #tab-bingo #card .cell .t{all:unset;display:block;margin-top:auto!important;padding-top:12px;font:700 13px/1.2 Geist,sans-serif;letter-spacing:-.015em;color:inherit;hyphens:manual;-webkit-hyphens:manual;overflow-wrap:break-word;text-decoration:none!important}
 #tab-bingo #card .cell .rk{display:block!important;margin:7px 0 0!important;font:700 8.5px/1 Geist,sans-serif!important;font-style:normal!important;letter-spacing:.08em!important;text-transform:uppercase;color:#9A978F!important;white-space:nowrap}
