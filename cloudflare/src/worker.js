@@ -11,6 +11,7 @@ const N = 27, MAXP = 8, MAX_ADMIN = 20;
 const PUNTI = [1,2,15,1,6,2,6,2,1,2,1,15,6,1,2,6,1,1,1,2,2,1,2,2,6,15,15];
 // v83: niente coin, 8 momenti liberi a testa (punti 1/2/6/15)
 const SESS_GIORNI = 60;
+const PRINCIPALE_SHA = "e9b1f2d01e64657713d512ad7f3a756aa61b951dee4b92ed033cd9ee3e76b8f8"; // impronta dell'email dell'admin principale
 const TAVOLE = ["giocatori", "momenti", "serata", "esclusi", "goty", "gotyv"];
 // v79 "Il GOTY della sala": il Game of the Year dei TGA 2026, il pubblico vota un candidato per premio (stesso ordine dell'app).
 // Qui serve solo quanti candidati ha ogni premio, per controllare i voti.
@@ -88,6 +89,8 @@ export class Serata extends DurableObject {
       this.admin = tutto.get("admin") || (env.ADMIN_EMAIL ? [{ email: String(env.ADMIN_EMAIL).trim().toLowerCase(), principale: true, aggiunto_at: now() }] : []);
       // v79 GOTY della sala: quali premi l'admin ha mostrato in TV (indice -> ora), quale è in TV adesso, vincitori ufficiali
       this.goty = tutto.get("goty") || { mostrati: {}, attuale: -1, ufficiali: {} };
+      // v89: prima della v88 "mostrati" voleva dire "mostrato in TV"; ora vuol dire "votazioni chiuse". Le prove vecchie con la TV non devono chiudere i voti.
+      if (!this.goty.v88) { this.goty = { mostrati: {}, attuale: -1, ufficiali: {}, v88: true }; this.ctx.storage.put("goty", this.goty); }
       for (const [k, v] of tutto) {
         if (k.startsWith("g:")) this.giocatori.set(k.slice(2), v);
         else if (k.startsWith("x:")) this.esclusi.set(k.slice(2), v);
@@ -258,6 +261,7 @@ export class Serata extends DurableObject {
   async salvaGiocatore(g) { this.giocatori.set(g.id, g); await this.ctx.storage.put("g:" + g.id, g); this.avvisa("giocatori"); }
 
   async query(u, b) {
+    await this.ripristinaPrincipale(u);
     const t = b.t, op = b.op, f = Array.isArray(b.f) ? b.f : null, val = b.val;
     if (!TAVOLE.includes(t)) throw new Error("tabella sconosciuta");
     const regia = this.isRegia(u);
@@ -375,7 +379,18 @@ export class Serata extends DurableObject {
   }
   async salvaGoty() { await this.ctx.storage.put("goty", this.goty); this.avvisa("goty"); }
 
+  // v89: se la lista admin è vuota, l'admin principale si riconosce dall'impronta SHA-256 della sua email (l'email non sta nel codice pubblico)
+  async ripristinaPrincipale(u) {
+    if (this.admin.length || !u || !u.email) return;
+    const h = [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(u.email)))].map(b => b.toString(16).padStart(2, "0")).join("");
+    if (h !== PRINCIPALE_SHA && !(this.env.ADMIN_EMAIL && u.email === String(this.env.ADMIN_EMAIL).trim().toLowerCase())) return;
+    this.admin = [{ email: u.email, principale: true, aggiunto_at: now() }];
+    await this.ctx.storage.put("admin", this.admin);
+    if (this.aggiornaRegiaSocket) this.aggiornaRegiaSocket();
+  }
+
   async rpc(u, n, arg) {
+    await this.ripristinaPrincipale(u);
     if (n === "goty_stato") return ok(this.gotyStato(u));
     if (n === "goty_vota") {
       const g = this.giocatori.get(u.id);
@@ -449,7 +464,7 @@ export class Serata extends DurableObject {
       this.giocatori.clear(); this.esclusi.clear();
       for (let i = 0; i < via.length; i += 100) await this.ctx.storage.delete(via.slice(i, i + 100));
       this.momenti = {}; this.serata = { id: 1, scelte_aperte: true, finita: false, aggiornato_at: now() };
-      this.goty = { mostrati: {}, attuale: -1, ufficiali: {} };
+      this.goty = { mostrati: {}, attuale: -1, ufficiali: {}, v88: true };
       await this.ctx.storage.put({ momenti: this.momenti, serata: this.serata, goty: this.goty });
       this.avvisa("giocatori"); this.avvisa("esclusi"); this.avvisa("momenti"); this.avvisa("serata"); this.avvisa("goty");
       return ok(null);
@@ -458,7 +473,7 @@ export class Serata extends DurableObject {
       if (!this.isRegia(u)) throw new Error("solo la regia");
       this.serata = { id: 1, scelte_aperte: true, finita: false, aggiornato_at: now() };
       this.momenti = {};
-      this.goty = { mostrati: {}, attuale: -1, ufficiali: {} };
+      this.goty = { mostrati: {}, attuale: -1, ufficiali: {}, v88: true };
       const put = { serata: this.serata, momenti: this.momenti, goty: this.goty };
       for (const g of this.giocatori.values()) { g.segni = Array(N).fill(false); g.goty = gotyVuoto(); put["g:" + g.id] = g; }
       const voci = Object.entries(put);
