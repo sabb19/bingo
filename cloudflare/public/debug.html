@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Ikb4D82T6rH4WH91+zbKyti07926n3mFhCddckwy6tM=' 'sha256-2wdCtTQ2KWbwoBZpZCAbz1embJyZvB9kZb58jLIyYIw=' 'sha256-Bo/LzYIec2BYzmq2yyF6BnNvDWBp0w56grdtMLjUJ1c='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' wss://*.workers.dev; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Ikb4D82T6rH4WH91+zbKyti07926n3mFhCddckwy6tM=' 'sha256-2wdCtTQ2KWbwoBZpZCAbz1embJyZvB9kZb58jLIyYIw=' 'sha256-pTHRW6qO0MZQtIbY94B1dgNPGnJNdbGngZw+/GsNSKc='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' wss://*.workers.dev; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Santa Officina × Game Awards (debug)</title>
@@ -824,6 +824,7 @@ svg.blink .e{opacity:0}
 .op-ttl{position:absolute;left:28px;top:calc(var(--cw) * .544);z-index:2;margin:0;font-family:"Geist",sans-serif;font-weight:900;letter-spacing:-.05em;line-height:.9;font-size:calc(var(--cw) * .176);color:var(--opw);text-transform:none}
 .op-bot{position:absolute;left:24px;right:24px;bottom:calc(50px + env(safe-area-inset-bottom,0px));z-index:3;display:flex;flex-direction:column;gap:10px;max-width:520px}
 .op-bot2{bottom:calc(68px + env(safe-area-inset-bottom,0px))}
+.inapp{position:fixed;z-index:99;left:12px;right:12px;top:calc(12px + env(safe-area-inset-top,0px));background:#16161A;color:#F4F1EA;border-radius:18px;padding:16px;box-shadow:inset 0 0 0 1.5px #1BA40C,0 10px 30px #0009;font-size:14px;line-height:1.4}.inapp b{font-size:16px;font-weight:800}.inapp p{margin:4px 0 12px;color:#C9C6BE}.inapp-row{display:flex;gap:8px;flex-wrap:wrap}.inapp-row .btn{flex:1;min-width:130px;text-align:center;text-decoration:none}
 .op-row{display:flex;align-items:center;gap:12px;border-top:1.5px solid var(--opw);padding:13px 0 7px;font-size:16px}
 .op-row b{font:500 12px "Geist Mono",ui-monospace,monospace;letter-spacing:.06em}.op-row span:nth-child(2){flex:1}
 .op-row .ic{width:34px;height:34px;border-radius:9px;background:var(--opw);color:var(--opk);display:grid;place-items:center;flex:none}.op-row .ic svg{width:20px;height:20px}
@@ -1354,6 +1355,7 @@ body{background:#0B0B0D!important}
   </div>
 </section>
 
+<div class="inapp" id="inapp" hidden role="alert"><b>Apri il bingo nel browser.</b><p id="inapp-t">Da qui Google non ti fa entrare.</p><div class="inapp-row"><a class="btn" id="inapp-chrome" hidden>Apri in Chrome</a><button class="btn alt" id="inapp-copy" type="button">Copia il link</button></div></div>
 <section class="full auth op" id="login" hidden aria-label="Accedi"><i class="rgm tl"></i><i class="rgm tr"></i><i class="rgm bl"></i><i class="rgm br"></i><div class="op-top"><span>SANTA OFFICINA PRESENTA</span></div><div class="op-art"><canvas class="op-st" data-anim="ricompone" data-mask="2" aria-hidden="true"></canvas><h2 class="op-ttl">Il Bingo<br>dei Game<br>Awards.</h2></div><div class="op-bot op-bot2"><button class="op-cta" id="google" type="button"><span class="gg"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Accedi con Google</span><svg class="ar-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></svg></button><p class="err" id="login-err" hidden></p></div></section>
 <script>
 // v35: statua TGA a retino disegnata su canvas (fluida a 60 fps). Accedi: si ricompone. Scarica: riflesso di luce ogni tanto.
@@ -1725,7 +1727,18 @@ async function boot(){
   const {data}=await sb.auth.getSession();user=data.session?.user||null;await afterAuth();
   if(window.__erroreAccesso&&!user){$("login-err").hidden=false;$("login-err").textContent="Accesso non riuscito: "+window.__erroreAccesso}
 }
+// v91: dentro Instagram, Facebook, TikTok, Telegram... Google blocca l'accesso. Lo diciamo prima e mandiamo al browser vero.
+const IN_APP=(()=>{const u=navigator.userAgent||"";const m=u.match(/Instagram|FBAN|FBAV|FB_IAB|Messenger|TikTok|musical_ly|BytedanceWebview|Telegram|Snapchat|LinkedInApp|Pinterest|Line\/|Twitter|GSA\//i);
+  if(m)return({instagram:"Instagram",fban:"Facebook",fbav:"Facebook",fb_iab:"Facebook",messenger:"Messenger",tiktok:"TikTok",musical_ly:"TikTok",bytedancewebview:"TikTok",telegram:"Telegram",snapchat:"Snapchat",linkedinapp:"LinkedIn",pinterest:"Pinterest","line/":"LINE",twitter:"X","gsa/":"app Google"})[m[0].toLowerCase()]||"un'app";
+  if(/Android/i.test(u)&&/; wv\)/.test(u))return "un'app";return ""})();
+function mostraInApp(){if(!IN_APP)return;const and=/Android/i.test(navigator.userAgent);
+  $("inapp-t").textContent="Sei dentro "+IN_APP+" e da qui Google non ti fa entrare. "+(and?"Tocca Apri in Chrome, oppure il menu ⋮ e scegli Apri nel browser.":"Tocca ··· o il tasto Condividi e scegli Apri in Safari, oppure copia il link e incollalo in Safari.");
+  if(and){const c=$("inapp-chrome");c.hidden=false;c.href="intent://"+location.host+location.pathname+"#Intent;scheme=https;package=com.android.chrome;end"}
+  $("inapp").hidden=false}
+$("inapp-copy").addEventListener("click",async()=>{const l=location.origin+location.pathname;try{await navigator.clipboard.writeText(l);toast("Link copiato. Incollalo in "+(/Android/i.test(navigator.userAgent)?"Chrome":"Safari")+".")}catch(e){prompt("Copia questo link:",l)}});
+mostraInApp();
 $("google").addEventListener("click",async()=>{
+  if(IN_APP){mostraInApp();$("inapp").animate([{transform:"translateX(-6px)"},{transform:"translateX(6px)"},{transform:"none"}],{duration:260});return}
   $("login-err").hidden=true;
   const {error}=await sb.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.origin+location.pathname}});
   if(error){$("login-err").hidden=false;$("login-err").textContent="Accesso non riuscito: "+error.message}
