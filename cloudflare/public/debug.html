@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Ikb4D82T6rH4WH91+zbKyti07926n3mFhCddckwy6tM=' 'sha256-2wdCtTQ2KWbwoBZpZCAbz1embJyZvB9kZb58jLIyYIw=' 'sha256-bYmcZ20u4Pv4LakjZhuf0ouemAfSU8nQVksdkKlFUW4='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' wss://*.workers.dev; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Ikb4D82T6rH4WH91+zbKyti07926n3mFhCddckwy6tM=' 'sha256-2wdCtTQ2KWbwoBZpZCAbz1embJyZvB9kZb58jLIyYIw=' 'sha256-M5/NOpsGux99DpjIv0ZAU+4gEEbZedN+bemNtZkK5T4='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' wss://*.workers.dev; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Santa Officina × Game Awards (debug)</title>
@@ -824,6 +824,7 @@ svg.blink .e{opacity:0}
 .op-ttl{position:absolute;left:28px;top:calc(var(--cw) * .544);z-index:2;margin:0;font-family:"Geist",sans-serif;font-weight:900;letter-spacing:-.05em;line-height:.9;font-size:calc(var(--cw) * .176);color:var(--opw);text-transform:none}
 .op-bot{position:absolute;left:24px;right:24px;bottom:calc(50px + env(safe-area-inset-bottom,0px));z-index:3;display:flex;flex-direction:column;gap:10px;max-width:520px}
 .op-bot2{bottom:calc(68px + env(safe-area-inset-bottom,0px))}
+.inapp{position:fixed;z-index:99;left:12px;right:12px;top:calc(12px + env(safe-area-inset-top,0px));background:#16161A;color:#F4F1EA;border-radius:18px;padding:16px;box-shadow:inset 0 0 0 1.5px #1BA40C,0 10px 30px #0009;font-size:14px;line-height:1.4}.inapp b{font-size:16px;font-weight:800}.inapp p{margin:4px 0 12px;color:#C9C6BE}.inapp-row{display:flex;gap:8px;flex-wrap:wrap}.inapp-row .btn{flex:1;min-width:130px;text-align:center;text-decoration:none}
 .op-row{display:flex;align-items:center;gap:12px;border-top:1.5px solid var(--opw);padding:13px 0 7px;font-size:16px}
 .op-row b{font:500 12px "Geist Mono",ui-monospace,monospace;letter-spacing:.06em}.op-row span:nth-child(2){flex:1}
 .op-row .ic{width:34px;height:34px;border-radius:9px;background:var(--opw);color:var(--opk);display:grid;place-items:center;flex:none}.op-row .ic svg{width:20px;height:20px}
@@ -1323,6 +1324,14 @@ body{background:#0B0B0D!important}
 .gv-hero img{object-fit:cover!important}
 .gv-c{display:flex!important;flex-direction:column!important;justify-content:flex-start!important;align-items:stretch!important}
 .gv-c img{flex:none}
+
+/* v91: Come si gioca = percorso numerato (niente riquadri che sembrano tasti) */
+.passi{gap:0!important;position:relative;counter-reset:p}
+.passi li{counter-increment:p;background:none!important;box-shadow:none!important;border-radius:0!important;min-height:0!important;padding:14px 0!important;position:relative;grid-template-columns:44px minmax(0,1fr)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.passi li:not(:last-child)::after{content:"";position:absolute;left:21px;top:58px;bottom:-14px;width:2px;background:#2A2A30}
+.passi li>b.pi{position:relative;z-index:1;border-radius:50%!important;width:44px!important;height:44px!important;transform:none!important;background:#0B0B0D!important;box-shadow:inset 0 0 0 2px #1BA40C!important}
+.passi li>b.pi svg{display:none!important}
+.passi li>b.pi::before{content:counter(p);font:800 18px/1 "Geist Mono",ui-monospace,monospace;color:#1BA40C}
 </style>
 </head>
 <body>
@@ -1333,7 +1342,6 @@ body{background:#0B0B0D!important}
 
 <section class="full auth intro" id="intro" hidden aria-label="Come si gioca">
   <div class="col">
-    <p class="ey"><span class="hd-st" data-st="aperte"><i aria-hidden="true"></i><span class="hd-stt">SCELTE APERTE</span></span></p>
     <div class="in-av" id="in-av" hidden></div>
     <h2 class="r-ttl">Come si <span class="hl">gioca</span>.</h2>
     <ol class="passi">
@@ -1354,6 +1362,7 @@ body{background:#0B0B0D!important}
   </div>
 </section>
 
+<div class="inapp" id="inapp" hidden role="alert"><b>Apri il bingo nel browser.</b><p id="inapp-t">Da qui Google non ti fa entrare.</p><div class="inapp-row"><a class="btn" id="inapp-chrome" hidden>Apri in Chrome</a><button class="btn alt" id="inapp-copy" type="button">Copia il link</button></div></div>
 <section class="full auth op" id="login" hidden aria-label="Accedi"><i class="rgm tl"></i><i class="rgm tr"></i><i class="rgm bl"></i><i class="rgm br"></i><div class="op-top"><span>SANTA OFFICINA PRESENTA</span></div><div class="op-art"><canvas class="op-st" data-anim="ricompone" data-mask="2" aria-hidden="true"></canvas><h2 class="op-ttl">Il Bingo<br>dei Game<br>Awards.</h2></div><div class="op-bot op-bot2"><button class="op-cta" id="google" type="button"><span class="gg"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Accedi con Google</span><svg class="ar-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></svg></button><p class="err" id="login-err" hidden></p></div></section>
 <script>
 // v35: statua TGA a retino disegnata su canvas (fluida a 60 fps). Accedi: si ricompone. Scarica: riflesso di luce ogni tanto.
@@ -1412,7 +1421,6 @@ document.querySelectorAll(".op-st").forEach(setup);theme();
     <p class="rank" id="rank">&nbsp;</p>
     <p class="howto" id="howto"></p>
     <div class="card" id="card" role="group" aria-label="Cartella del bingo"></div>
-    <div class="legend"><span><i class="lg-wait"></i>tuo pronostico</span><span><i class="lg-on"></i>indovinato</span><span><i class="lg-miss"></i>successo, non scelto</span></div>
   </section>
   <section class="tab" id="tab-rank" role="tabpanel" aria-labelledby="tb-rank" hidden>
     <div id="cl-wrap" hidden>
@@ -1444,7 +1452,7 @@ document.querySelectorAll(".op-st").forEach(setup);theme();
 </div>
 <nav class="tabbar" id="tabbar" hidden><div class="in" role="tablist" aria-label="Sezioni">
   <button type="button" role="tab" id="tb-bingo" data-tab="bingo" aria-selected="true" aria-controls="tab-bingo"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7.5h10a5 5 0 0 1 4.8 6.4l-1 3.4a2.5 2.5 0 0 1-4.2 1L14.5 16.5h-5l-2.1 1.8a2.5 2.5 0 0 1-4.2-1l-1-3.4A5 5 0 0 1 7 7.5z"/><path d="M7.5 10.5v3.5M5.75 12.25h3.5"/><path d="M16 11h.01M18 13.2h.01" stroke-width="2.6"/></svg></span>Bingo</button>
-  <button type="button" role="tab" id="tb-rank" data-tab="rank" aria-selected="false" aria-controls="tab-rank"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 3.5h9v5.5a4.5 4.5 0 0 1-9 0z"/><path d="M7.5 5.5h-3a3.5 3.5 0 0 0 3.5 4.5M16.5 5.5h3a3.5 3.5 0 0 1-3.5 4.5"/><path d="M12 13.5v3.5M8 20.5h8"/></svg></span><span id="tb-rank-t">Vota</span><span class="badge" id="tb-badge" hidden></span></button>
+  <button type="button" role="tab" id="tb-rank" data-tab="rank" aria-selected="false" aria-controls="tab-rank"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 3.5h9v5.5a4.5 4.5 0 0 1-9 0z"/><path d="M7.5 5.5h-3a3.5 3.5 0 0 0 3.5 4.5M16.5 5.5h3a3.5 3.5 0 0 1-3.5 4.5"/><path d="M12 13.5v3.5M8 20.5h8"/></svg></span><span id="tb-rank-t">Votazioni</span><span class="badge" id="tb-badge" hidden></span></button>
   <button type="button" role="tab" id="tb-acc" data-tab="acc" aria-selected="false" aria-controls="tab-acc"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20.5c1-3.8 4-5.8 7.5-5.8s6.5 2 7.5 5.8"/></svg></span>Account</button>
 </div></nav>
 
@@ -1505,9 +1513,9 @@ document.querySelectorAll(".op-st").forEach(setup);theme();
       <ul class="adm-mail" id="ad-adm-l"></ul>
       <form class="adm-add" id="ad-adm-f" hidden><input id="ad-adm-e" type="email" inputmode="email" autocomplete="off" placeholder="email Google del nuovo admin" maxlength="120"><button class="btn" type="submit">Aggiungi</button></form>
     </section>
+    <section class="adm-box" id="ad-azz" hidden><h3>Azzera la serata</h3><p class="adm-hint">Da fare la mattina del 10 dicembre, dopo le prove. Toglie le conferme dei momenti, i pronostici e i voti del GOTY, e riapre scelte e votazioni. Giocatori e personaggi restano. Solo tu lo vedi.</p><button class="btn" id="ad-reset" type="button">Azzera la serata</button><div class="confirm" id="ad-conf" hidden><p>Azzerare la serata? Tolgo le conferme dei momenti, i pronostici e i voti del GOTY. Giocatori e personaggi restano.</p><div class="row"><button class="btn" id="ad-yes" type="button">Sì, azzera</button><button class="btn alt" id="ad-no2" type="button">No</button></div></div></section>
     <section class="adm-box" id="ad-svuota" hidden><h3>Cancella tutti i dati</h3><p class="adm-hint">Da fare entro il 9 gennaio 2027, come promesso nella privacy. Cancella tutti i giocatori, le cartelle, i momenti e gli accessi (tranne il tuo). La lista admin resta.</p><button class="btn lg-red" id="ad-sv" type="button">Cancella tutti i dati</button><div class="confirm" id="ad-sv-conf" hidden><p><b>Cancellare tutto?</b> Non si può annullare.</p><div class="row"><button class="btn lg-red" id="ad-sv-yes" type="button">Sì, cancella tutto</button><button class="btn alt" id="ad-sv-no" type="button">No</button></div></div></section>
-    <div class="scr-foot"><button id="ad-out" type="button">Vai alla mia cartella</button><button id="ad-reset" type="button">Azzera la serata</button></div>
-    <div class="confirm" id="ad-conf" hidden><p>Azzerare la serata? Tolgo le conferme dei momenti e tutti i segni dei giocatori. I giocatori e i loro personaggi restano.</p><div class="row"><button class="btn" id="ad-yes" type="button">Sì, azzera</button><button class="btn alt" id="ad-no2" type="button">No</button></div></div>
+    <div class="scr-foot"><button id="ad-out" type="button">Vai alla mia cartella</button></div>
   </div>
 </section>
 <div class="bigwin" id="bigwin" hidden>
@@ -1606,7 +1614,7 @@ function mosFix(a){a=a||{};const f=(v,n)=>((Number.isInteger(v)?v:0)%n+n)%n;
     let h=7;JSON.stringify(a).split("").forEach(ch=>h=(h*31+ch.charCodeAt(0))>>>0);
     return {f:h%MOS.forme.length,c:(h>>>5)%MOS.colori.length,x:0}}
   return {f:f(a.f,MOS.forme.length),c:f(a.c,MOS.colori.length),x:f(a.x,MOS.extra.length)}}
-function mosRandom(){return {f:Math.random()*MOS.forme.length|0,c:Math.random()*MOS.colori.length|0,x:0}}
+function mosRandom(){return {f:Math.random()*MOS.forme.length|0,c:Math.random()*MOS.colori.length|0,x:Math.random()*MOS.extra.length|0}}
 function mosGrid(a){
   a=mosFix(a);const N=16,G=[...Array(N)].map(()=>Array(N).fill(null));
   const col=MOS.colori[a.c][1],dark=false,eye=dark?"#FFFFFF":"#141414",ink=dark?"#FFFFFF":"#141414";
@@ -1695,7 +1703,7 @@ const isRegia=()=>false; // v89: lo schermo TV non si usa più (#classifica apre
 const isAdmin=()=>location.hash==="#admin";
 const CARTELLA=[0,1,6,3,24,5,2,10,7,21,4,13,25,9,16,22,14,12,17,19,26,11,18,23,20,15,8]; // ordine delle card, uguale per tutti (rarità mischiate)
 const MAXP=8; // pronostici massimi a testa
-const APP_V=89; // versione dell'app: se version.json ne ha una più nuova, l'app si aggiorna da sola
+const APP_V=91; // versione dell'app: se version.json ne ha una più nuova, l'app si aggiorna da sola
 let sb=null,user=null,me=null,live=new Set(),regia=false,players=[];
 
 function toast(t){const e=$("toast");e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,3200)}
@@ -1726,7 +1734,18 @@ async function boot(){
   const {data}=await sb.auth.getSession();user=data.session?.user||null;await afterAuth();
   if(window.__erroreAccesso&&!user){$("login-err").hidden=false;$("login-err").textContent="Accesso non riuscito: "+window.__erroreAccesso}
 }
+// v91: dentro Instagram, Facebook, TikTok, Telegram... Google blocca l'accesso. Lo diciamo prima e mandiamo al browser vero.
+const IN_APP=(()=>{const u=navigator.userAgent||"";const m=u.match(/Instagram|FBAN|FBAV|FB_IAB|Messenger|TikTok|musical_ly|BytedanceWebview|Telegram|Snapchat|LinkedInApp|Pinterest|Line\/|Twitter|GSA\//i);
+  if(m)return({instagram:"Instagram",fban:"Facebook",fbav:"Facebook",fb_iab:"Facebook",messenger:"Messenger",tiktok:"TikTok",musical_ly:"TikTok",bytedancewebview:"TikTok",telegram:"Telegram",snapchat:"Snapchat",linkedinapp:"LinkedIn",pinterest:"Pinterest","line/":"LINE",twitter:"X","gsa/":"app Google"})[m[0].toLowerCase()]||"un'app";
+  if(/Android/i.test(u)&&/; wv\)/.test(u))return "un'app";return ""})();
+function mostraInApp(){if(!IN_APP)return;const and=/Android/i.test(navigator.userAgent);
+  $("inapp-t").textContent="Sei dentro "+IN_APP+" e da qui Google non ti fa entrare. "+(and?"Tocca Apri in Chrome, oppure il menu ⋮ e scegli Apri nel browser.":"Tocca ··· o il tasto Condividi e scegli Apri in Safari, oppure copia il link e incollalo in Safari.");
+  if(and){const c=$("inapp-chrome");c.hidden=false;c.href="intent://"+location.host+location.pathname+"#Intent;scheme=https;package=com.android.chrome;end"}
+  $("inapp").hidden=false}
+$("inapp-copy").addEventListener("click",async()=>{const l=location.origin+location.pathname;try{await navigator.clipboard.writeText(l);toast("Link copiato. Incollalo in "+(/Android/i.test(navigator.userAgent)?"Chrome":"Safari")+".")}catch(e){prompt("Copia questo link:",l)}});
+mostraInApp();
 $("google").addEventListener("click",async()=>{
+  if(IN_APP){mostraInApp();$("inapp").animate([{transform:"translateX(-6px)"},{transform:"translateX(6px)"},{transform:"none"}],{duration:260});return}
   $("login-err").hidden=true;
   const {error}=await sb.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.origin+location.pathname}});
   if(error){$("login-err").hidden=false;$("login-err").textContent="Accesso non riuscito: "+error.message}
@@ -1919,7 +1938,7 @@ function save(){pending++;
     if(erroreDiRete(error)){dirty=true;setSync(false,"non salvato: riprovo appena torna la rete");return}
     dirty=false;setSync(true,"in diretta");toast(spiega(error));await ricaricaMe()})}
 async function tap(i){
-  if(finita){toast("La serata è finita: la classifica è definitiva.");return}
+  if(finita){toast("La serata è finita: le scelte sono chiuse.");return}
   if(!aperte&&!live.has(i)){toast("Le scelte sono chiuse: ora goditi lo show e guarda se indovini.");return}
   if(live.has(i)){toast(me.segni[i]?"Indovinato! Questo resta tuo.":"Questo momento è già successo: troppo tardi per sceglierlo.");return}
   if(!me.segni[i]&&me.segni.filter(Boolean).length>=MAXP){toast("Hai già scelto "+MAXP+" momenti: togline uno per cambiare.");return}
@@ -2284,7 +2303,7 @@ $("ad-out").addEventListener("click",()=>{location.hash=""});
 // ---------- v32: lista admin per email ----------
 let adminLetti=false,principale=false,adminList=[],togliArmata=null;
 async function loadAdmin(){try{const p=await sb.rpc("sono_principale");principale=!!p.data;const {data,error}=await sb.rpc("admin_lista");if(!error)adminList=data||[]}catch(e){}renderAdmin()}
-function renderAdmin(){$("ad-svuota").hidden=!principale;const l=$("ad-adm-l");l.textContent="";$("ad-adm-f").hidden=!principale;
+function renderAdmin(){$("ad-svuota").hidden=!principale;$("ad-azz").hidden=!principale;if(!principale)$("ad-conf").hidden=true;const l=$("ad-adm-l");l.textContent="";$("ad-adm-f").hidden=!principale;
   $("ad-adm-h").textContent=principale?"Chi è in questa lista entra nel pannello admin con il suo account Google. Solo tu, come admin principale, puoi aggiungere e togliere.":"Chi è in questa lista entra nel pannello admin con il suo account Google. Solo l'admin principale può cambiarla.";
   adminList.forEach(a=>{const li=document.createElement("li");const e=document.createElement("span");e.textContent=a.email;li.append(e);
     if(a.principale){const b=document.createElement("em");b.textContent="PRINCIPALE";li.append(b)}

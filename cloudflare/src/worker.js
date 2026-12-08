@@ -4,14 +4,15 @@
 // Un solo oggetto per tutta la serata = ogni richiesta passa in fila, niente corse tra pronostici e conferme.
 import { DurableObject } from "cloudflare:workers";
 
-// email della admin principale: impostazione segreta ADMIN_EMAIL su Cloudflare (non sta nel codice, il repository è pubblico)
+// admin principale: impronta SHA-256 della sua email (PRINCIPALE_SHA) o impostazione segreta ADMIN_EMAIL. L'email in chiaro non sta nel codice: il repository è pubblico.
 const N = 27, MAXP = 8, MAX_ADMIN = 20;
 // punti di ogni momento (stesso ordine dell'app): Comune 1, Raro 2, Epico 6, Leggendario 15.
-// v77 cartella fissa: al massimo 3 Comuni, 3 Rari, 1 Epico e 1 Leggendario (8 in tutto)
 const PUNTI = [1,2,15,1,6,2,6,2,1,2,1,15,6,1,2,6,1,1,1,2,2,1,2,2,6,15,15];
 // v83: niente coin, 8 momenti liberi a testa (punti 1/2/6/15)
 const SESS_GIORNI = 60;
 const PRINCIPALE_SHA = "e9b1f2d01e64657713d512ad7f3a756aa61b951dee4b92ed033cd9ee3e76b8f8"; // impronta dell'email dell'admin principale
+// v90: admin in più decisi dall'admin principale (solo impronte). Entrano nella lista al primo accesso, una volta sola: se lei li toglie restano fuori.
+const ADMIN_EXTRA_SHA = ["ffcb17c5224317fed354e4fa393b7e795b366beabfe5cef2c7180aa44e9b6616"];
 const TAVOLE = ["giocatori", "momenti", "serata", "esclusi", "goty", "gotyv"];
 // v79 "Il GOTY della sala": il Game of the Year dei TGA 2026, il pubblico vota un candidato per premio (stesso ordine dell'app).
 // Qui serve solo quanti candidati ha ogni premio, per controllare i voti.
@@ -86,6 +87,7 @@ export class Serata extends DurableObject {
       this.giocatori = new Map(); this.esclusi = new Map(); this.sess = new Map();
       this.momenti = tutto.get("momenti") || {};           // id -> acceso_at
       this.serata = tutto.get("serata") || { id: 1, scelte_aperte: true, finita: false, aggiornato_at: now() };
+      this.extraFatti = tutto.get("extra_fatti") || [];
       this.admin = tutto.get("admin") || (env.ADMIN_EMAIL ? [{ email: String(env.ADMIN_EMAIL).trim().toLowerCase(), principale: true, aggiunto_at: now() }] : []);
       // v79 GOTY della sala: quali premi l'admin ha mostrato in TV (indice -> ora), quale è in TV adesso, vincitori ufficiali
       this.goty = tutto.get("goty") || { mostrati: {}, attuale: -1, ufficiali: {} };
@@ -270,10 +272,9 @@ export class Serata extends DurableObject {
 
     if (op === "sel") {
       if (t === "giocatori") {
-        // v79 classifica a sorpresa: durante la serata ogni giocatore vede solo sé stesso.
-        // Admin e schermo TV vedono tutti; a serata chiusa tutti vedono tutti (podio). I voti GOTY degli altri non escono mai.
+        // v89: la classifica del bingo la vede solo l'admin, sempre: ogni giocatore riceve solo sé stesso, anche a serata chiusa.
         let rows = [...this.giocatori.values()];
-        if (!regia && !this.serata.finita) rows = rows.filter(r => r.id === u.id);
+        if (!regia) rows = rows.filter(r => r.id === u.id);
         return risposta(filtra(rows).map(r => { const c = copia(r); if (!regia && r.id !== u.id) delete c.goty; return c; }));
       }
       if (t === "momenti") return risposta(filtra(Object.entries(this.momenti).map(([id, at]) => ({ id: +id, acceso_at: at }))));
@@ -381,8 +382,18 @@ export class Serata extends DurableObject {
 
   // v89: se la lista admin è vuota, l'admin principale si riconosce dall'impronta SHA-256 della sua email (l'email non sta nel codice pubblico)
   async ripristinaPrincipale(u) {
-    if (this.admin.length || !u || !u.email) return;
+    if (!u || !u.email) return;
+    if (this.admin.length && (this.extraFatti.length >= ADMIN_EXTRA_SHA.length || this.isRegia(u))) return;
     const h = [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(u.email)))].map(b => b.toString(16).padStart(2, "0")).join("");
+    if (this.admin.length) {
+      if (ADMIN_EXTRA_SHA.includes(h) && !this.extraFatti.includes(h) && this.admin.length < MAX_ADMIN) {
+        this.extraFatti.push(h);
+        this.admin.push({ email: u.email, principale: false, aggiunto_at: now() });
+        await this.ctx.storage.put({ admin: this.admin, extra_fatti: this.extraFatti });
+        if (this.aggiornaRegiaSocket) this.aggiornaRegiaSocket();
+      }
+      return;
+    }
     if (h !== PRINCIPALE_SHA && !(this.env.ADMIN_EMAIL && u.email === String(this.env.ADMIN_EMAIL).trim().toLowerCase())) return;
     this.admin = [{ email: u.email, principale: true, aggiunto_at: now() }];
     await this.ctx.storage.put("admin", this.admin);
@@ -470,7 +481,7 @@ export class Serata extends DurableObject {
       return ok(null);
     }
     if (n === "azzera_serata") {
-      if (!this.isRegia(u)) throw new Error("solo la regia");
+      if (!this.isPrincipale(u)) throw new Error("solo l'admin principale");
       this.serata = { id: 1, scelte_aperte: true, finita: false, aggiornato_at: now() };
       this.momenti = {};
       this.goty = { mostrati: {}, attuale: -1, ufficiali: {}, v88: true };
