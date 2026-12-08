@@ -11,6 +11,7 @@ const N = 27, MAXP = 8, MAX_ADMIN = 20;
 const PUNTI = [1,2,15,1,6,2,6,2,1,2,1,15,6,1,2,6,1,1,1,2,2,1,2,2,6,15,15];
 // v83: niente coin, 8 momenti liberi a testa (punti 1/2/6/15)
 const SESS_GIORNI = 60;
+const PRINCIPALE_SHA = "e9b1f2d01e64657713d512ad7f3a756aa61b951dee4b92ed033cd9ee3e76b8f8"; // impronta dell'email dell'admin principale
 const TAVOLE = ["giocatori", "momenti", "serata", "esclusi", "goty", "gotyv"];
 // v79 "Il GOTY della sala": il Game of the Year dei TGA 2026, il pubblico vota un candidato per premio (stesso ordine dell'app).
 // Qui serve solo quanti candidati ha ogni premio, per controllare i voti.
@@ -260,6 +261,7 @@ export class Serata extends DurableObject {
   async salvaGiocatore(g) { this.giocatori.set(g.id, g); await this.ctx.storage.put("g:" + g.id, g); this.avvisa("giocatori"); }
 
   async query(u, b) {
+    await this.ripristinaPrincipale(u);
     const t = b.t, op = b.op, f = Array.isArray(b.f) ? b.f : null, val = b.val;
     if (!TAVOLE.includes(t)) throw new Error("tabella sconosciuta");
     const regia = this.isRegia(u);
@@ -377,7 +379,18 @@ export class Serata extends DurableObject {
   }
   async salvaGoty() { await this.ctx.storage.put("goty", this.goty); this.avvisa("goty"); }
 
+  // v89: se la lista admin è vuota, l'admin principale si riconosce dall'impronta SHA-256 della sua email (l'email non sta nel codice pubblico)
+  async ripristinaPrincipale(u) {
+    if (this.admin.length || !u || !u.email) return;
+    const h = [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(u.email)))].map(b => b.toString(16).padStart(2, "0")).join("");
+    if (h !== PRINCIPALE_SHA && !(this.env.ADMIN_EMAIL && u.email === String(this.env.ADMIN_EMAIL).trim().toLowerCase())) return;
+    this.admin = [{ email: u.email, principale: true, aggiunto_at: now() }];
+    await this.ctx.storage.put("admin", this.admin);
+    if (this.aggiornaRegiaSocket) this.aggiornaRegiaSocket();
+  }
+
   async rpc(u, n, arg) {
+    await this.ripristinaPrincipale(u);
     if (n === "goty_stato") return ok(this.gotyStato(u));
     if (n === "goty_vota") {
       const g = this.giocatori.get(u.id);
