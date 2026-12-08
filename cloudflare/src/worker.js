@@ -365,12 +365,13 @@ export class Serata extends DurableObject {
   gotyStato(u) {
     const regia = this.isRegia(u), g = this.goty;
     const conta = GOTY_N.map(n => Array(n).fill(0)), tot = GOTY_N.map(() => 0);
-    for (const p of this.giocatori.values()) (p.goty || []).forEach((c, i) => { if (i < GOTY_N.length && c >= 0 && c < GOTY_N[i]) { conta[i][c]++; tot[i]++; } });
+    for (const p of this.giocatori.values()) if (!this.esclusi.has(p.id)) (p.goty || []).forEach((c, i) => { /* v88: chi è stato tolto dalla serata non conta */ if (i < GOTY_N.length && c >= 0 && c < GOTY_N[i]) { conta[i][c]++; tot[i]++; } });
     // i voti della sala di un premio si vedono solo dopo che l'admin ha chiuso le votazioni (l'admin li vede sempre)
     const vedi = i => regia || !!g.mostrati[i];
     return { mostrati: Object.keys(g.mostrati).map(Number).sort((a, b) => g.mostrati[a].localeCompare(g.mostrati[b])), attuale: g.attuale,
       ufficiali: { ...g.ufficiali }, voti: conta.map((c, i) => vedi(i) ? c : null), totali: tot.map((t, i) => vedi(i) ? t : null),
-      votanti: regia ? [...this.giocatori.values()].filter(p => (p.goty || []).some(c => c >= 0)).length : null };
+      votanti: regia ? [...this.giocatori.values()].filter(p => !this.esclusi.has(p.id) && (p.goty || []).some(c => c >= 0)).length : null,
+      giocatori: regia ? [...this.giocatori.values()].filter(p => !this.esclusi.has(p.id)).length : null, chiuso: !!g.mostrati[0] };
   }
   async salvaGoty() { await this.ctx.storage.put("goty", this.goty); this.avvisa("goty"); }
 
@@ -379,6 +380,7 @@ export class Serata extends DurableObject {
     if (n === "goty_vota") {
       const g = this.giocatori.get(u.id);
       if (!g) throw new Error("prima crea il tuo player");
+      if (this.esclusi.has(u.id)) throw new Error("sei stata tolta dalla partita");
       if (this.serata.finita) throw new Error("serata finita");
       const p = arg.p, c = arg.c;
       if (!Number.isInteger(p) || p < 0 || p >= GOTY_N.length) throw new Error("premio non valido");
