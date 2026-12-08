@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Ikb4D82T6rH4WH91+zbKyti07926n3mFhCddckwy6tM=' 'sha256-R76YyKxBf7WWqHR8DmCd2tvwPhDOYXZ8UK2lrPKQs34='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' wss://*.workers.dev; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Ikb4D82T6rH4WH91+zbKyti07926n3mFhCddckwy6tM=' 'sha256-zWqT/NCdv3SXS71OTAC3SF3hdQC34FyAh5fSc9WluGo='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' wss://*.workers.dev; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Santa Officina × Game Awards</title>
@@ -1341,21 +1341,33 @@ body{background:#0B0B0D!important}
 #tab-acc .acc-hero .av{width:72px!important;height:72px!important;padding:0!important;background:none!important}
 #tab-acc .acc-hero h2{margin:16px 0 0!important}
 #tab-acc .acc-hero small{display:block;margin-top:4px}
-/* v96: risultato GOTY R1 */
-.r1{color:#F4F1EA;padding-top:4px}
-.r1-ey{margin:0;font:600 11px/1 "Geist Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:#8A877F}
-.r1-ka{display:block;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:#16161A}.r1-ka img{width:100%;height:100%;object-fit:cover;display:block}
-.r1-ka.big{margin-top:14px;border-radius:16px}
-.r1-pari{margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:10px}.r1-pari .r1-ka{border-radius:12px}
-.r1-nm{margin:18px 0 0;font:900 34px/1.02 Geist,sans-serif;letter-spacing:-.04em;color:#F4F1EA}
-.r1-pari+.r1-nm{font-size:26px;line-height:1.08}
-.r1-pc{margin:8px 0 0;font:500 15px Geist,sans-serif;color:#9A978F}.r1-pc b{color:#1BA40C;font-size:22px;font-weight:800;margin-right:4px}
-.r1-tv{display:inline-block;margin-top:6px;font:700 12px Geist,sans-serif;color:#1BA40C}
-.r1-ls{list-style:none;margin:26px 0 0;padding:0}
-.r1-ls li{display:grid;grid-template-columns:96px 1fr auto;gap:14px;align-items:center;padding:12px 0;border-top:1px solid #1E1E23}
-.r1-tx{min-width:0}.r1-tx>b{display:block;font:700 15px/1.2 Geist,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.r1-bar{display:block;height:4px;border-radius:2px;background:#26262B;overflow:hidden;margin-top:8px}.r1-bar i{display:block;height:100%;background:#5A5A62}.r1-ls li.me .r1-bar i{background:#1BA40C}
-.r1-p{min-width:46px;text-align:right;font:700 16px Geist,sans-serif;font-variant-numeric:tabular-nums}
+/* v97: risultato GOTY "Riflettore" */
+.rf{position:fixed;top:0;bottom:0;left:50%;width:min(100%,520px);transform:translateX(-50%);z-index:5;overflow-x:hidden;overflow-y:auto;background:#060607;color:#F4F1EA}
+.rf-bg{position:absolute;left:0;right:0;top:0;aspect-ratio:780/1200;max-height:88%;overflow:hidden}
+.rf-bg img{width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity 1.4s ease}
+.rf-bg.ok img{opacity:1}
+.rf-bg::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 70% at 50% 22%,transparent 0%,#06060788 58%,#060607 92%),linear-gradient(180deg,#060607b0 0%,transparent 20%,transparent 42%,#060607 96%)}
+.rf-in{position:relative;min-height:100%;display:flex;flex-direction:column;padding:calc(56px + env(safe-area-inset-top,0px)) 20px calc(118px + env(safe-area-inset-bottom,0px))}
+.rf-ey{margin:0 0 auto;font:600 11px/1.3 "Geist Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:#D6D3CB;text-shadow:0 1px 10px #000}
+.rf-tx{margin-top:40px}
+.rf-pc{font:900 92px/.85 Geist,sans-serif;letter-spacing:-.06em;color:#1BA40C}
+.rf-nm{margin:12px 0 0;font:900 38px/.98 Geist,sans-serif;letter-spacing:-.045em;color:#F4F1EA}
+.rf-v{margin-top:8px;font:500 14px Geist,sans-serif;color:#B9B6AE}
+.rf-me{margin-top:6px;font:700 13px Geist,sans-serif;color:#1BA40C}
+.rf-row{display:flex;gap:10px;margin:26px -20px 0;padding:0 20px;overflow-x:auto;scrollbar-width:none}.rf-row::-webkit-scrollbar{display:none}
+.rf-c{flex:none;width:116px;min-width:0}
+.rf-th{display:block;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:#16161A}.rf-th img{width:100%;height:100%;object-fit:cover;display:block}
+.rf-c.me .rf-th{box-shadow:0 0 0 2px #1BA40C}
+.rf-c b{display:block;margin-top:6px;font:700 11.5px/1.2 Geist,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rf-p{display:block;font:800 12px Geist,sans-serif;color:#9A978F}.rf-c.me .rf-p{color:#1BA40C}
+@keyframes rfup{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.rf.anim .rf-ey{animation:rfup .7s .2s cubic-bezier(.2,.8,.2,1) both}
+.rf.anim .rf-pc{animation:rfup .7s 1.3s cubic-bezier(.2,.8,.2,1) both}
+.rf.anim .rf-nm{animation:rfup .7s 1.5s cubic-bezier(.2,.8,.2,1) both}
+.rf.anim .rf-v,.rf.anim .rf-me{animation:rfup .7s 1.7s cubic-bezier(.2,.8,.2,1) both}
+.rf.anim .rf-c{animation:rfup .7s var(--d) cubic-bezier(.2,.8,.2,1) both}
+.rf.anim .rf-bg img{transition-delay:.5s}
+@media (prefers-reduced-motion:reduce){.rf.anim *{animation:none!important}.rf-bg img{transition:none}}
 </style>
 </head>
 <body>
@@ -1726,7 +1738,7 @@ const isRegia=()=>false; // v89: lo schermo TV non si usa più (#classifica apre
 const isAdmin=()=>location.hash==="#admin";
 const CARTELLA=[0,1,6,3,24,5,2,10,7,21,4,13,25,9,16,22,14,12,17,19,26,11,18,23,20,15,8]; // ordine delle card, uguale per tutti (rarità mischiate)
 const MAXP=8; // pronostici massimi a testa
-const APP_V=96; // versione dell'app: se version.json ne ha una più nuova, l'app si aggiorna da sola
+const APP_V=97; // versione dell'app: se version.json ne ha una più nuova, l'app si aggiorna da sola
 let sb=null,user=null,me=null,live=new Set(),regia=false,players=[];
 
 function toast(t){const e=$("toast");e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,3200)}
@@ -2114,7 +2126,7 @@ $("sc-out").addEventListener("click",()=>{location.hash=""});
 // ---------- v79: I GOTY della sala ----------
 // Il pubblico vota 8 premi dei TGA 2026 (un candidato per premio) da quando entra fino a "Chiudi le scelte".
 // Durante lo show l'admin mostra in TV il risultato della sala di un premio alla volta; i giocatori lo vedono nella scheda Risultati.
-let gotyS={mostrati:[],attuale:-1,ufficiali:{},voti:GOTY.map(()=>null),totali:GOTY.map(()=>null),votanti:null},gotyV="lista",gotyLetto=false,gotyBusy=false;
+let rfVisto=false;let gotyS={mostrati:[],attuale:-1,ufficiali:{},voti:GOTY.map(()=>null),totali:GOTY.map(()=>null),votanti:null},gotyV="lista",gotyLetto=false,gotyBusy=false;
 const mieiVoti=()=>(me&&Array.isArray(me.goty)&&me.goty.length===GOTY.length)?me.goty:GOTY.map(()=>-1);
 const imgGioco=(n,tv)=>GIMG[n]?"goty/"+(tv?"":"key/")+GIMG[n]+".jpg":""; // v85: key art sul telefono, foto grandi in TV
 function fotoGioco(n,cls,tv){ // foto del gioco, oppure il nome scritto grande se la foto non c'è
@@ -2193,24 +2205,26 @@ function renderGoty(){
       const nm=document.createElement("span");nm.className="nm";nm.textContent=n;b.append(nm);b.addEventListener("click",()=>vota(p,c));g.append(b)});
     box.append(g);const s=document.createElement("p");s.className="gv-foot";s.textContent=mv[p]>=0?"Tocca di nuovo il tuo voto per toglierlo.":"Un solo voto per premio.";box.append(s);return}
   const pc=perc(p),tot=gotyS.totali[p]||0,uf=gotyS.ufficiali[p];
-  // v96: risultato R1 (key art intera del vincitore, nome, %, poi la lista con le miniature)
+  // v97: risultato "Riflettore" (foto verticale del vincitore a tutto schermo, preparata per ogni gioco in goty/luce/)
   const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
-  const ka=(n,c)=>{const s=el("span","r1-ka"+(c?" "+c:""));const im=imgGioco(n);if(im){const i=document.createElement("img");i.src=im;i.alt="";s.append(i)}return s};
-  const r1=el("div","r1");const top=pc&&pc[0];
-  const k=el("p","r1-ey","Il GOTY della sala · "+tot+(tot===1?" voto":" voti"));r1.append(k);
-  if(!top){r1.append(el("p","r1-vuoto","Nessuno in sala ha votato."));box.append(r1);return}
-  const pari=pc.filter(x=>x.v===top.v);
-  if(pari.length>1){k.textContent+=" · pareggio";const g=el("div","r1-pari");pari.forEach(x=>g.append(ka(x.n)));r1.append(g)}
-  else r1.append(ka(top.n,"big"));
-  r1.append(el("h2","r1-nm",pari.map(x=>x.n).join(" e ")));
-  const ps=el("p","r1-pc");ps.append(el("b","",top.pc+"%"),document.createTextNode((pari.length>1?" ciascuno · ":" · ")+top.v+(top.v===1?" voto":" voti")+" su "+tot));r1.append(ps);
-  if(pari.some(x=>x.c===mv[p]))r1.append(el("span","r1-tv","Il tuo voto"));
-  const ol=el("ol","r1-ls");const mx=top.v||1;
-  pc.slice(pari.length).forEach(x=>{const li=el("li",mv[p]===x.c?"me":"");
-    const d=el("span","r1-tx");d.append(el("b","",x.n));const u=el("span","r1-bar");const ui=el("i");ui.style.width=Math.round(x.v/mx*100)+"%";u.append(ui);d.append(u);
-    if(mv[p]===x.c)d.append(el("span","r1-tv","Il tuo voto"));
-    li.append(ka(x.n),d,el("b","r1-p",x.pc+"%"));ol.append(li)});
-  r1.append(ol);box.append(r1);
+  const top=pc&&pc[0],pari=top?pc.filter(x=>x.v===top.v):[];
+  const rf=el("div","rf"+(rfVisto?"":" anim"));rfVisto=true;
+  const bg=el("div","rf-bg");
+  if(top&&GIMG[top.n]){const i=document.createElement("img");i.alt="";i.decoding="async";i.addEventListener("load",()=>bg.classList.add("ok"));i.src="goty/luce/"+GIMG[top.n]+".jpg";bg.append(i);if(i.complete)bg.classList.add("ok")}
+  rf.append(bg);const inn=el("div","rf-in");rf.append(inn);
+  inn.append(el("p","rf-ey",(pari.length>1?"Pareggio · il GOTY della sala":"E il GOTY della sala è")));
+  if(!top){inn.append(el("p","rf-nm","Nessuno in sala ha votato."));box.append(rf);return}
+  const t=el("div","rf-tx");
+  t.append(el("div","rf-pc",top.pc+"%"),el("div","rf-nm",pari.map(x=>x.n).join(" e ")),
+    el("div","rf-v",(pari.length>1?"ciascuno · ":"")+top.v+(top.v===1?" voto":" voti")+" su "+tot));
+  if(pari.some(x=>x.c===mv[p]))t.append(el("div","rf-me","Il tuo voto"));
+  inn.append(t);
+  const row=el("div","rf-row");
+  pc.slice(pari.length).forEach((x,k)=>{const c=el("div","rf-c"+(mv[p]===x.c?" me":""));c.style.setProperty("--d",(2.1+k*.12)+"s");
+    const th=el("span","rf-th");const im=imgGioco(x.n);if(im){const i=document.createElement("img");i.src=im;i.alt="";i.loading="lazy";th.append(i)}
+    c.append(th,el("b","",x.n),el("span","rf-p",x.pc+"%"+(mv[p]===x.c?" · tuo voto":"")));row.append(c)});
+  if(row.childNodes.length)inn.append(row);
+  box.append(rf);
 }
 function renderAcc2(){if(!me)return;const n=mieiVoti().filter(c=>c>=0).length;
   {$("acc-pos").textContent=GOTY.length===1?(n?"✓":"–"):n+"/"+GOTY.length;$("acc-pos-l").textContent=GOTY.length===1?"voto GOTY":"voti GOTY"}}
