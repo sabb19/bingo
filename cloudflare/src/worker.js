@@ -88,6 +88,8 @@ export class Serata extends DurableObject {
       this.admin = tutto.get("admin") || (env.ADMIN_EMAIL ? [{ email: String(env.ADMIN_EMAIL).trim().toLowerCase(), principale: true, aggiunto_at: now() }] : []);
       // v79 GOTY della sala: quali premi l'admin ha mostrato in TV (indice -> ora), quale è in TV adesso, vincitori ufficiali
       this.goty = tutto.get("goty") || { mostrati: {}, attuale: -1, ufficiali: {} };
+      // v89: prima della v88 "mostrati" voleva dire "mostrato in TV"; ora vuol dire "votazioni chiuse". Le prove vecchie con la TV non devono chiudere i voti.
+      if (!this.goty.v88) { this.goty = { mostrati: {}, attuale: -1, ufficiali: {}, v88: true }; this.ctx.storage.put("goty", this.goty); }
       for (const [k, v] of tutto) {
         if (k.startsWith("g:")) this.giocatori.set(k.slice(2), v);
         else if (k.startsWith("x:")) this.esclusi.set(k.slice(2), v);
@@ -449,7 +451,7 @@ export class Serata extends DurableObject {
       this.giocatori.clear(); this.esclusi.clear();
       for (let i = 0; i < via.length; i += 100) await this.ctx.storage.delete(via.slice(i, i + 100));
       this.momenti = {}; this.serata = { id: 1, scelte_aperte: true, finita: false, aggiornato_at: now() };
-      this.goty = { mostrati: {}, attuale: -1, ufficiali: {} };
+      this.goty = { mostrati: {}, attuale: -1, ufficiali: {}, v88: true };
       await this.ctx.storage.put({ momenti: this.momenti, serata: this.serata, goty: this.goty });
       this.avvisa("giocatori"); this.avvisa("esclusi"); this.avvisa("momenti"); this.avvisa("serata"); this.avvisa("goty");
       return ok(null);
@@ -458,7 +460,7 @@ export class Serata extends DurableObject {
       if (!this.isRegia(u)) throw new Error("solo la regia");
       this.serata = { id: 1, scelte_aperte: true, finita: false, aggiornato_at: now() };
       this.momenti = {};
-      this.goty = { mostrati: {}, attuale: -1, ufficiali: {} };
+      this.goty = { mostrati: {}, attuale: -1, ufficiali: {}, v88: true };
       const put = { serata: this.serata, momenti: this.momenti, goty: this.goty };
       for (const g of this.giocatori.values()) { g.segni = Array(N).fill(false); g.goty = gotyVuoto(); put["g:" + g.id] = g; }
       const voci = Object.entries(put);
