@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Ikb4D82T6rH4WH91+zbKyti07926n3mFhCddckwy6tM=' 'sha256-biaj81e0wmaNjLcvjuWwIu6MiPFcHVpc79ZeEdfcVHk='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' wss://*.workers.dev; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Ikb4D82T6rH4WH91+zbKyti07926n3mFhCddckwy6tM=' 'sha256-R76YyKxBf7WWqHR8DmCd2tvwPhDOYXZ8UK2lrPKQs34='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' wss://*.workers.dev; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Santa Officina × Game Awards</title>
@@ -1337,7 +1337,25 @@ body{background:#0B0B0D!important}
 .who{background:none!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;padding-left:0!important;padding-right:0!important}
 #tab-acc .acc-hero{background:none!important;box-shadow:none!important;border-radius:0!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 #tab-acc .acc-hero{padding:0!important;flex-direction:column!important;align-items:center!important;text-align:center!important}
-#tab-acc .acc-hero .av{width:96px!important;height:96px!important;background:none!important}
+#tab-acc .acc-hero{margin-top:7px!important;margin-bottom:14px!important;gap:0!important}
+#tab-acc .acc-hero .av{width:72px!important;height:72px!important;padding:0!important;background:none!important}
+#tab-acc .acc-hero h2{margin:16px 0 0!important}
+#tab-acc .acc-hero small{display:block;margin-top:4px}
+/* v96: risultato GOTY R1 */
+.r1{color:#F4F1EA;padding-top:4px}
+.r1-ey{margin:0;font:600 11px/1 "Geist Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:#8A877F}
+.r1-ka{display:block;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:#16161A}.r1-ka img{width:100%;height:100%;object-fit:cover;display:block}
+.r1-ka.big{margin-top:14px;border-radius:16px}
+.r1-pari{margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:10px}.r1-pari .r1-ka{border-radius:12px}
+.r1-nm{margin:18px 0 0;font:900 34px/1.02 Geist,sans-serif;letter-spacing:-.04em;color:#F4F1EA}
+.r1-pari+.r1-nm{font-size:26px;line-height:1.08}
+.r1-pc{margin:8px 0 0;font:500 15px Geist,sans-serif;color:#9A978F}.r1-pc b{color:#1BA40C;font-size:22px;font-weight:800;margin-right:4px}
+.r1-tv{display:inline-block;margin-top:6px;font:700 12px Geist,sans-serif;color:#1BA40C}
+.r1-ls{list-style:none;margin:26px 0 0;padding:0}
+.r1-ls li{display:grid;grid-template-columns:96px 1fr auto;gap:14px;align-items:center;padding:12px 0;border-top:1px solid #1E1E23}
+.r1-tx{min-width:0}.r1-tx>b{display:block;font:700 15px/1.2 Geist,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.r1-bar{display:block;height:4px;border-radius:2px;background:#26262B;overflow:hidden;margin-top:8px}.r1-bar i{display:block;height:100%;background:#5A5A62}.r1-ls li.me .r1-bar i{background:#1BA40C}
+.r1-p{min-width:46px;text-align:right;font:700 16px Geist,sans-serif;font-variant-numeric:tabular-nums}
 </style>
 </head>
 <body>
@@ -1708,7 +1726,7 @@ const isRegia=()=>false; // v89: lo schermo TV non si usa più (#classifica apre
 const isAdmin=()=>location.hash==="#admin";
 const CARTELLA=[0,1,6,3,24,5,2,10,7,21,4,13,25,9,16,22,14,12,17,19,26,11,18,23,20,15,8]; // ordine delle card, uguale per tutti (rarità mischiate)
 const MAXP=8; // pronostici massimi a testa
-const APP_V=95; // versione dell'app: se version.json ne ha una più nuova, l'app si aggiorna da sola
+const APP_V=96; // versione dell'app: se version.json ne ha una più nuova, l'app si aggiorna da sola
 let sb=null,user=null,me=null,live=new Set(),regia=false,players=[];
 
 function toast(t){const e=$("toast");e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,3200)}
@@ -2175,28 +2193,24 @@ function renderGoty(){
       const nm=document.createElement("span");nm.className="nm";nm.textContent=n;b.append(nm);b.addEventListener("click",()=>vota(p,c));g.append(b)});
     box.append(g);const s=document.createElement("p");s.className="gv-foot";s.textContent=mv[p]>=0?"Tocca di nuovo il tuo voto per toglierlo.":"Un solo voto per premio.";box.append(s);return}
   const pc=perc(p),tot=gotyS.totali[p]||0,uf=gotyS.ufficiali[p];
-  // v88: risultato a tutto schermo sul telefono, come il manifesto della TV
-  const gm=document.createElement("div");gm.className="gm";const top=pc&&pc[0];if(top)gm.append(fotoGioco(top.n,"",true));
-  const inn=document.createElement("div");inn.className="in";
-  const hd=document.createElement("div");hd.className="hd";const l=document.createElement("div");
-  const k=document.createElement("span");k.className="k";k.textContent="Il GOTY della sala · "+tot+(tot===1?" voto":" voti");
-  const h=document.createElement("h1");h.textContent=GOTY[p][0];l.append(k,h);
-  hd.append(l);inn.append(hd);
-  if(!top){const v=document.createElement("p");v.className="vuoto";v.textContent="Nessuno in sala ha votato.";inn.append(v);gm.append(inn);box.append(gm);return}
-  const pari=pc.filter(x=>x.v===top.v);if(pari.length>1){k.textContent+=" · pareggio";gm.classList.add("pari")}
-  const big=document.createElement("div");big.className="big";big.textContent=top.pc+"%";
-  const nm=document.createElement("div");nm.className="nm";const ns=document.createElement("span");ns.textContent=pari.map(x=>x.n).join(" e ");nm.append(ns);
-  inn.append(big,nm);gm.append(inn);box.append(gm);
-  // v88 (scelta 4): sotto il manifesto la classifica completa con le barre, senza il vincitore del palco
-  const ol=document.createElement("ol");ol.className="gm4";const mx=top.v||1;
-  pc.slice(pari.length).forEach((x,k)=>{const li=document.createElement("li");if(mv[p]===x.c)li.classList.add("me");
-    const n=document.createElement("i");n.textContent=pc.findIndex(y=>y.v===x.v)+1;
-    const im=imgGioco(x.n);const fig=document.createElement("span");fig.className="th";if(im){const i=document.createElement("img");i.src=im;i.alt="";i.loading="lazy";fig.append(i)}
-    const d=document.createElement("div");const pr=document.createElement("p");const a=document.createElement("span");a.textContent=x.n;const b2=document.createElement("b");b2.textContent=x.pc+"%";pr.append(a,b2);
-    const u=document.createElement("u");const ui=document.createElement("i");ui.style.width=Math.round(x.v/mx*100)+"%";u.append(ui);d.append(pr,u);
-    if(mv[p]===x.c){const sm=document.createElement("small");sm.textContent="Tuo voto";d.append(sm)}
-    li.append(n,fig,d);ol.append(li)});
-  if(ol.childNodes.length)box.append(ol);
+  // v96: risultato R1 (key art intera del vincitore, nome, %, poi la lista con le miniature)
+  const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+  const ka=(n,c)=>{const s=el("span","r1-ka"+(c?" "+c:""));const im=imgGioco(n);if(im){const i=document.createElement("img");i.src=im;i.alt="";s.append(i)}return s};
+  const r1=el("div","r1");const top=pc&&pc[0];
+  const k=el("p","r1-ey","Il GOTY della sala · "+tot+(tot===1?" voto":" voti"));r1.append(k);
+  if(!top){r1.append(el("p","r1-vuoto","Nessuno in sala ha votato."));box.append(r1);return}
+  const pari=pc.filter(x=>x.v===top.v);
+  if(pari.length>1){k.textContent+=" · pareggio";const g=el("div","r1-pari");pari.forEach(x=>g.append(ka(x.n)));r1.append(g)}
+  else r1.append(ka(top.n,"big"));
+  r1.append(el("h2","r1-nm",pari.map(x=>x.n).join(" e ")));
+  const ps=el("p","r1-pc");ps.append(el("b","",top.pc+"%"),document.createTextNode((pari.length>1?" ciascuno · ":" · ")+top.v+(top.v===1?" voto":" voti")+" su "+tot));r1.append(ps);
+  if(pari.some(x=>x.c===mv[p]))r1.append(el("span","r1-tv","Il tuo voto"));
+  const ol=el("ol","r1-ls");const mx=top.v||1;
+  pc.slice(pari.length).forEach(x=>{const li=el("li",mv[p]===x.c?"me":"");
+    const d=el("span","r1-tx");d.append(el("b","",x.n));const u=el("span","r1-bar");const ui=el("i");ui.style.width=Math.round(x.v/mx*100)+"%";u.append(ui);d.append(u);
+    if(mv[p]===x.c)d.append(el("span","r1-tv","Il tuo voto"));
+    li.append(ka(x.n),d,el("b","r1-p",x.pc+"%"));ol.append(li)});
+  r1.append(ol);box.append(r1);
 }
 function renderAcc2(){if(!me)return;const n=mieiVoti().filter(c=>c>=0).length;
   {$("acc-pos").textContent=GOTY.length===1?(n?"✓":"–"):n+"/"+GOTY.length;$("acc-pos-l").textContent=GOTY.length===1?"voto GOTY":"voti GOTY"}}
