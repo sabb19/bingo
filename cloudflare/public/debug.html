@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Ikb4D82T6rH4WH91+zbKyti07926n3mFhCddckwy6tM=' 'sha256-2wdCtTQ2KWbwoBZpZCAbz1embJyZvB9kZb58jLIyYIw=' 'sha256-vbR9ohl/jkWqjocmnWY3/aXm4tM5IykxQBXZTnWXAes='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' wss://*.workers.dev; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Ikb4D82T6rH4WH91+zbKyti07926n3mFhCddckwy6tM=' 'sha256-2wdCtTQ2KWbwoBZpZCAbz1embJyZvB9kZb58jLIyYIw=' 'sha256-PJxSVbfWo96tsjvFzntSWQsMTBMgaf5Hn5PsgLh7COs='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' wss://*.workers.dev; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Santa Officina × Game Awards (debug)</title>
@@ -1179,6 +1179,28 @@ html,body{background:#0B0B0D!important}
 #tab-bingo #card .cell.wait::before,#tab-bingo #card .cell.on::before{all:unset;content:""!important;display:block!important;position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;background:radial-gradient(circle,#0B0B0D38 38%,transparent 42%) 0 0/6px 6px;-webkit-mask:linear-gradient(to top,#000 0%,transparent 75%);mask:linear-gradient(to top,#000 0%,transparent 75%)}
 #tab-bingo #card .cell.on{box-shadow:inset 0 0 0 2px #1BA40C!important}
 #tab-bingo #card .cell.miss{opacity:.45!important}
+/* v88 risultato GOTY sul telefono: manifesto come la TV */
+.gm{position:relative;margin:4px 0 0;border-radius:22px;overflow:hidden;background:#000;color:#fff;min-height:max(560px,calc(100svh - 190px));display:flex;isolation:isolate}
+.gm>img,.gm>.gv-nofoto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;z-index:-2}
+.gm::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#000c 0%,#0005 22%,#0003 32%,#000d 50%,#000 76%)}
+.gm .in{flex:1;display:flex;flex-direction:column;padding:20px 18px 20px}
+.gm .hd{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:36px}
+.gm .k{font:600 10.5px/1.2 "Geist Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:#ffffffc4}
+.gm h1{margin:8px 0 0;font:900 30px/.95 Geist,sans-serif;letter-spacing:-.04em;color:#fff}
+.gm .tag{flex:none;display:inline-block;background:#fff;padding:5px 7px}.gm .tag img{height:20px;display:block}
+.gm .big{margin-top:auto;font:900 min(31vw,132px)/.8 Geist,sans-serif;letter-spacing:-.07em;color:#fff}
+.gm .nm{margin-top:10px;font:900 34px/1 Geist,sans-serif;letter-spacing:-.04em;color:#fff}
+.gm .nm span{background:linear-gradient(transparent 82%,#1BA40C 82%,#1BA40C 92%,transparent 92%)}
+.gm .stamp{align-self:flex-start;margin-top:16px;display:inline-block;background:#1BA40C;color:#fff;font:900 11px/1 Geist,sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:7px 9px;transform:rotate(-3deg);transform-origin:left center}
+.gm .stamp.no{background:#fff;color:#000}
+.gm .stamp.att{background:transparent;box-shadow:inset 0 0 0 1.5px #fff;transform:none}
+.gm .ls{list-style:none;margin:18px 0 0;padding:14px 0 0;border-top:1px solid #ffffff2e;display:grid;grid-template-columns:1fr 1fr;gap:12px 14px}
+.gm .ls li{display:flex;flex-direction:column;gap:3px;font:700 13px/1.2 Geist,sans-serif;color:#ffffffd9;min-width:0}
+.gm .ls i{font:900 22px/1 Geist,sans-serif;font-style:normal;letter-spacing:-.04em;color:#fff}
+.gm .ls .uf i::after{content:" ★";color:#1BA40C}
+.gm .ls .me span::after{content:" · tuo voto";color:#1BA40C;font-weight:800}
+.gm .vuoto{margin-top:auto;font:900 34px/1 Geist,sans-serif;letter-spacing:-.04em}
+.gm+.gv-tag{margin-top:14px}
 /* GOTY e TV: testo chiaro */
 .gv,.gv-c,.gv-r small b,.gv-tag b,.adm-goty .chip,.tvg{color:#F4F1EA!important}
 .gv-hero .pc{background:#0B0B0D!important;color:#F4F1EA!important}
@@ -2101,17 +2123,26 @@ function renderGoty(){
       b.append(fotoGioco(n));if(mv[p]===c){const bd=document.createElement("span");bd.className="bd";bd.textContent="Il tuo voto";b.append(bd)}
       const nm=document.createElement("span");nm.className="nm";nm.textContent=n;b.append(nm);b.addEventListener("click",()=>vota(p,c));g.append(b)});
     box.append(g);const s=document.createElement("p");s.className="gv-foot";s.textContent=mv[p]>=0?"Tocca di nuovo il tuo voto per toglierlo.":"Un solo voto per premio.";box.append(s);return}
-  const pc=perc(p),tot=gotyS.totali[p]||0;
-  box.append(testa("",GOTY[p][0]+" · "+tot+(tot===1?" voto":" voti"),p===0?'Il GOTY della <span class="hl">sala</span>.':'Il voto della <span class="hl">sala</span>.'));
-  if(!pc){const e=document.createElement("p");e.className="gv-sub";e.textContent="Nessuno in sala ha votato questo premio.";box.append(e);return}
-  const hero=document.createElement("div");hero.className="gv-hero";hero.append(fotoGioco(pc[0].n));
-  const pcs=document.createElement("span");pcs.className="pc";pcs.textContent=pc[0].pc+"%";const cap=document.createElement("div");cap.className="cap";
-  const pari=pc.filter(x=>x.v===pc[0].v);const cs=document.createElement("span");cs.textContent=pari.length>1?"Pari merito in sala":"Il più votato in sala";const cb=document.createElement("b");cb.textContent=pari.map(x=>x.n).join(" e ");cap.append(cs,cb);hero.append(pcs,cap);box.append(hero);
-  const res=document.createElement("div");res.className="gv-res";
-  pc.slice(pari.length).forEach(x=>{const d=document.createElement("div");d.className="gv-x"+(mv[p]===x.c?" me":"");
-    d.innerHTML='<div class="top"><span></span><i></i></div><div class="b"><u></u></div>';d.querySelector("span").textContent=x.n;d.querySelector("i").textContent=x.pc+"%";d.querySelector("u").style.width=x.pc+"%";res.append(d)});
-  box.append(res);
-  const uf=gotyS.ufficiali[p];const tag=document.createElement("div");tag.className="gv-tag";const tr=document.createElement("span");tr.className="tr";const tx=document.createElement("span");
+  const pc=perc(p),tot=gotyS.totali[p]||0,uf=gotyS.ufficiali[p];
+  // v88: risultato a tutto schermo sul telefono, come il manifesto della TV
+  const gm=document.createElement("div");gm.className="gm";const top=pc&&pc[0];if(top)gm.append(fotoGioco(top.n,"",true));
+  const inn=document.createElement("div");inn.className="in";
+  const hd=document.createElement("div");hd.className="hd";const l=document.createElement("div");
+  const k=document.createElement("span");k.className="k";k.textContent="Il GOTY della sala · "+tot+(tot===1?" voto":" voti");
+  const h=document.createElement("h1");h.textContent=GOTY[p][0];l.append(k,h);
+  const tg=document.createElement("span");tg.className="tag";tg.innerHTML='<img src="icons/santa-officina-scritta.png" alt="Santa Officina">';hd.append(l,tg);inn.append(hd);
+  if(!top){const v=document.createElement("p");v.className="vuoto";v.textContent="Nessuno in sala ha votato.";inn.append(v);gm.append(inn);box.append(gm);return}
+  const pari=pc.filter(x=>x.v===top.v);if(pari.length>1)k.textContent+=" · pareggio";
+  const big=document.createElement("div");big.className="big";big.textContent=top.pc+"%";
+  const nm=document.createElement("div");nm.className="nm";const ns=document.createElement("span");ns.textContent=pari.map(x=>x.n).join(" e ");nm.append(ns);
+  const st=document.createElement("span");st.className="stamp";
+  if(uf==null){st.classList.add("att");st.textContent="Tra poco il vincitore ufficiale"}
+  else if(pari.some(x=>x.c===uf))st.textContent="Vincitore ufficiale · la sala aveva ragione";
+  else{st.classList.add("no");st.textContent="La sala si è sbagliata · vince "+GOTY[p][1][uf]}
+  const ul=document.createElement("ul");ul.className="ls";
+  pc.slice(pari.length).forEach(x=>{const li=document.createElement("li");if(uf===x.c)li.classList.add("uf");if(mv[p]===x.c)li.classList.add("me");const i=document.createElement("i");i.textContent=x.pc+"%";const sp=document.createElement("span");sp.textContent=x.n;li.append(i,sp);ul.append(li)});
+  inn.append(big,nm,st,ul);gm.append(inn);box.append(gm);
+  const tag=document.createElement("div");tag.className="gv-tag";const tr=document.createElement("span");tr.className="tr";const tx=document.createElement("span");
   const b=t=>{const e=document.createElement("b");e.textContent=t;return e};
   if(uf!=null){tr.textContent="★";tx.append("Vincitore ufficiale: ",b(GOTY[p][1][uf]),". ",pari.some(x=>x.c===uf)?"La sala aveva ragione!":"La sala si è sbagliata.")}
   else if(mv[p]<0){tr.textContent="?";tx.append("Non avevi votato questo premio. Il vincitore ufficiale arriva dal palco.")}
