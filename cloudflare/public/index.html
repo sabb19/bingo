@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Ikb4D82T6rH4WH91+zbKyti07926n3mFhCddckwy6tM=' 'sha256-gNakB9EPAVfgvQGO40Tup/BiSU2zlwryt9UXFOIUeR8='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' wss://*.workers.dev; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Ikb4D82T6rH4WH91+zbKyti07926n3mFhCddckwy6tM=' 'sha256-gkHdB2oGTL8zlt3/3GY0at4VWjx7caq9SXui0+h3CdA='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' wss://*.workers.dev; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Santa Officina × Game Awards</title>
@@ -1505,9 +1505,9 @@ document.querySelectorAll(".op-st").forEach(setup);theme();
       <ul class="adm-mail" id="ad-adm-l"></ul>
       <form class="adm-add" id="ad-adm-f" hidden><input id="ad-adm-e" type="email" inputmode="email" autocomplete="off" placeholder="email Google del nuovo admin" maxlength="120"><button class="btn" type="submit">Aggiungi</button></form>
     </section>
+    <section class="adm-box" id="ad-azz" hidden><h3>Azzera la serata</h3><p class="adm-hint">Da fare la mattina del 10 dicembre, dopo le prove. Toglie le conferme dei momenti, i pronostici e i voti del GOTY, e riapre scelte e votazioni. Giocatori e personaggi restano. Solo tu lo vedi.</p><button class="btn" id="ad-reset" type="button">Azzera la serata</button><div class="confirm" id="ad-conf" hidden><p>Azzerare la serata? Tolgo le conferme dei momenti, i pronostici e i voti del GOTY. Giocatori e personaggi restano.</p><div class="row"><button class="btn" id="ad-yes" type="button">Sì, azzera</button><button class="btn alt" id="ad-no2" type="button">No</button></div></div></section>
     <section class="adm-box" id="ad-svuota" hidden><h3>Cancella tutti i dati</h3><p class="adm-hint">Da fare entro il 9 gennaio 2027, come promesso nella privacy. Cancella tutti i giocatori, le cartelle, i momenti e gli accessi (tranne il tuo). La lista admin resta.</p><button class="btn lg-red" id="ad-sv" type="button">Cancella tutti i dati</button><div class="confirm" id="ad-sv-conf" hidden><p><b>Cancellare tutto?</b> Non si può annullare.</p><div class="row"><button class="btn lg-red" id="ad-sv-yes" type="button">Sì, cancella tutto</button><button class="btn alt" id="ad-sv-no" type="button">No</button></div></div></section>
-    <div class="scr-foot"><button id="ad-out" type="button">Vai alla mia cartella</button><button id="ad-reset" type="button">Azzera la serata</button></div>
-    <div class="confirm" id="ad-conf" hidden><p>Azzerare la serata? Tolgo le conferme dei momenti e tutti i segni dei giocatori. I giocatori e i loro personaggi restano.</p><div class="row"><button class="btn" id="ad-yes" type="button">Sì, azzera</button><button class="btn alt" id="ad-no2" type="button">No</button></div></div>
+    <div class="scr-foot"><button id="ad-out" type="button">Vai alla mia cartella</button></div>
   </div>
 </section>
 <div class="bigwin" id="bigwin" hidden>
@@ -2283,7 +2283,7 @@ $("ad-out").addEventListener("click",()=>{location.hash=""});
 // ---------- v32: lista admin per email ----------
 let adminLetti=false,principale=false,adminList=[],togliArmata=null;
 async function loadAdmin(){try{const p=await sb.rpc("sono_principale");principale=!!p.data;const {data,error}=await sb.rpc("admin_lista");if(!error)adminList=data||[]}catch(e){}renderAdmin()}
-function renderAdmin(){$("ad-svuota").hidden=!principale;const l=$("ad-adm-l");l.textContent="";$("ad-adm-f").hidden=!principale;
+function renderAdmin(){$("ad-svuota").hidden=!principale;$("ad-azz").hidden=!principale;if(!principale)$("ad-conf").hidden=true;const l=$("ad-adm-l");l.textContent="";$("ad-adm-f").hidden=!principale;
   $("ad-adm-h").textContent=principale?"Chi è in questa lista entra nel pannello admin con il suo account Google. Solo tu, come admin principale, puoi aggiungere e togliere.":"Chi è in questa lista entra nel pannello admin con il suo account Google. Solo l'admin principale può cambiarla.";
   adminList.forEach(a=>{const li=document.createElement("li");const e=document.createElement("span");e.textContent=a.email;li.append(e);
     if(a.principale){const b=document.createElement("em");b.textContent="PRINCIPALE";li.append(b)}
