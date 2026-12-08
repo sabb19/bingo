@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Ikb4D82T6rH4WH91+zbKyti07926n3mFhCddckwy6tM=' 'sha256-2wdCtTQ2KWbwoBZpZCAbz1embJyZvB9kZb58jLIyYIw=' 'sha256-uLBAXTzF4GprN5gAxHKlzOKOllh/xGQpAjFlpaEsZ3c='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' wss://*.workers.dev; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Ikb4D82T6rH4WH91+zbKyti07926n3mFhCddckwy6tM=' 'sha256-2wdCtTQ2KWbwoBZpZCAbz1embJyZvB9kZb58jLIyYIw=' 'sha256-c8sAeOXYj/vgWpWEEBxpfHHUt2jPsjT2NjvVcZh7xGE='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' wss://*.workers.dev; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Santa Officina × Game Awards (debug)</title>
@@ -1347,7 +1347,7 @@ body{background:#0B0B0D!important}
     <ol class="passi">
       <li><b class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3.5" width="12" height="15" rx="2"/><path d="M8 21h10a2 2 0 0 0 2-2V7"/><path d="M7.5 11l2 2 3.5-4"/></svg></b><div><strong>Scegli 8 momenti</strong><span>Quelli che secondo te succederanno stasera.</span></div></li>
       <li><b class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".8" fill="currentColor"/></svg></b><div><strong>Rischia o vai sul sicuro</strong><span>Più è difficile, più vale: +1, +2, +6 o +15.</span></div></li>
-      <li><b class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="11.5" rx="2"/><path d="M9 20h6"/></svg></b><div><strong>Guarda lo show</strong><span>Quando succede sul palco, vinci i punti del momento.</span></div></li>
+      <li><b class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="11.5" rx="2"/><path d="M9 20h6"/></svg></b><div><strong>Guarda lo show</strong><span>Quando succede sul palco, vinci i punti<br>del momento.</span></div></li>
     </ol>
     <p class="nota">* Prima dell'inizio le scelte si chiudono.</p>
     <button class="cta" type="button" id="intro-go"><span>Alla cartella</span><span class="arr" aria-hidden="true"><svg class="ar-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></svg></span></button>
@@ -1703,7 +1703,7 @@ const isRegia=()=>false; // v89: lo schermo TV non si usa più (#classifica apre
 const isAdmin=()=>location.hash==="#admin";
 const CARTELLA=[0,1,6,3,24,5,2,10,7,21,4,13,25,9,16,22,14,12,17,19,26,11,18,23,20,15,8]; // ordine delle card, uguale per tutti (rarità mischiate)
 const MAXP=8; // pronostici massimi a testa
-const APP_V=92; // versione dell'app: se version.json ne ha una più nuova, l'app si aggiorna da sola
+const APP_V=93; // versione dell'app: se version.json ne ha una più nuova, l'app si aggiorna da sola
 let sb=null,user=null,me=null,live=new Set(),regia=false,players=[];
 
 function toast(t){const e=$("toast");e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,3200)}
