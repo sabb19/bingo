@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Ikb4D82T6rH4WH91+zbKyti07926n3mFhCddckwy6tM=' 'sha256-2wdCtTQ2KWbwoBZpZCAbz1embJyZvB9kZb58jLIyYIw=' 'sha256-suZKb2m91TEMqeTzLiEalCCgPqZfGzNcM/oLzdEdua8='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' wss://*.workers.dev; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Ikb4D82T6rH4WH91+zbKyti07926n3mFhCddckwy6tM=' 'sha256-2wdCtTQ2KWbwoBZpZCAbz1embJyZvB9kZb58jLIyYIw=' 'sha256-Fqw8SRBItzzuFdzrVMaxkuXD8R+kVZF6S/YSMxSzHVE='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' wss://*.workers.dev; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Santa Officina × Game Awards (debug)</title>
@@ -1502,12 +1502,12 @@ const MOMENTI=[
  "Il flautista sul palco",
  "Miss Piggy sul palco",
  "Sandfall mostra il suo nuovo gioco",
- "Si vede un trailer di The Witcher 4",
+ "Annunciano Star Wars Jedi 3",
  "Annunciano un nuovo gioco live service",
  "FromSoftware annuncia un gioco nuovo",
  "Annunciano un remake o un remaster",
  "Annunciano Bloodborne Remastered",
- "Si vede un nuovo trailer di The Elder Scrolls 6: Sentinel",
+ "Annunciano Final Fantasy XVII",
  "GTA 6 vince il Game of the Year",
  "Torna una saga ferma da più di 10 anni",
  "Ocarina of Time vince il Game of the Year",
@@ -1516,7 +1516,7 @@ const MOMENTI=[
  "Annunciano un DLC o un'espansione",
  "GTA 6 vince almeno 3 premi",
  "Il trailer di un film o una serie tratta da un videogioco",
- "Si vede il trailer di un gioco Capcom",
+ "Annunciano un nuovo gioco horror",
  "Ocarina of Time vince Miglior colonna sonora",
  "007 First Light vince almeno un premio",
  "Phantom Blade Zero vince almeno 2 premi",
@@ -1600,7 +1600,7 @@ if(DEBUG){(function(){
   const U={id:"debug-sabrina",email:"debug",user_metadata:{full_name:"Sabrina"}};
   const GN=[6];
   function mockGoty(n,arg){if(!db.goty)db.goty={mostrati:{},attuale:-1,ufficiali:{}};const g=db.goty,uid=(window.__giocatore&&window.__giocatore.id)||U.id,reg=!window.__giocatore;
-    if(n==="goty_vota"){const s=db.serata[0];if(s.finita)return {data:null,error:{message:"serata finita"}};if(!s.scelte_aperte)return {data:null,error:{message:"voti chiusi"}};
+    if(n==="goty_vota"){const s=db.serata[0];if(s.finita)return {data:null,error:{message:"serata finita"}};if(g.mostrati[arg.p])return {data:null,error:{message:"voti chiusi"}};
       const pl=db.giocatori.find(x=>x.id===uid);if(!pl)return {data:null,error:{message:"prima crea il tuo player"}};if(!Array.isArray(pl.goty))pl.goty=GN.map(()=>-1);pl.goty[arg.p]=arg.c;save();emit("gotyv");return {data:pl.goty.slice(),error:null}}
     if(n==="goty_mostra"){if(arg.p===-1)g.attuale=-1;else if(arg.on===false){delete g.mostrati[arg.p];if(g.attuale===arg.p)g.attuale=-1}else{if(!g.mostrati[arg.p])g.mostrati[arg.p]=new Date().toISOString();g.attuale=arg.p}save();emit("goty")}
     if(n==="goty_ufficiale"){if(arg.c===-1)delete g.ufficiali[arg.p];else g.ufficiali[arg.p]=arg.c;save();emit("goty")}
@@ -2050,6 +2050,7 @@ async function vota(p,c){if(gotyBusy)return;
   if(nuovi[p]>=0&&GOTY.length>1){setTimeout(()=>{if(gotyV===p){gotyV="lista";renderGoty();window.scrollTo(0,0)}},450)}}
 function renderGoty(){
   const box=$("goty");if(!box||!me)return;
+  const aperte=!finita&&!gotyS.mostrati.includes(0); // v88: si vota finché l'admin non chiude le votazioni del GOTY
   const tb=$("tb-rank-t");if(tb)tb.textContent=finita?"Classifica":aperte?"Vota":"Risultati";
   $("cl-wrap").hidden=!finita;
   box.textContent="";const mv=mieiVoti();
@@ -2061,15 +2062,15 @@ function renderGoty(){
     if(aperte||gotyS.mostrati.includes(0))gotyV=0;
     else{const mio=mv[0]>=0?GOTY[0][1][mv[0]]:null;
       box.append(testa("","Game of the Year",'Il GOTY della <span class="hl">sala</span>.'));
-      const s=document.createElement("p");s.className="gv-sub";s.textContent="I voti sono chiusi. Il risultato della sala arriva in TV durante lo show, prima del vincitore ufficiale.";box.append(s);
+      const s=document.createElement("p");s.className="gv-sub";s.textContent="I voti sono chiusi. Il risultato della sala arriva qui tra poco.";box.append(s);
       const c=document.createElement("div");c.className="gv-hero gv-mio";c.append(mio?fotoGioco(mio):Object.assign(document.createElement("span"),{className:"gv-nofoto",textContent:"?"}));
       const cap=document.createElement("div");cap.className="cap";const cs=document.createElement("span");cs.textContent=mio?"Il tuo voto":"Non hai votato";const cb=document.createElement("b");cb.textContent=mio||"Peccato!";cap.append(cs,cb);c.append(cap);box.append(c);return}}
   if(gotyV==="lista"){
     if(finita){const h=document.createElement("h3");h.textContent=GOTY.length===1?"Il GOTY della sala":"I GOTY della sala";box.append(h)}
     else if(aperte){box.append(testa("","I GOTY della sala",'Vota i tuoi <span class="hl">GOTY</span>.'));
-      const s=document.createElement("p");s.className="gv-sub";s.textContent="Vota prima dello show. I risultati della sala si scoprono in TV, premio per premio.";box.append(s)}
+      const s=document.createElement("p");s.className="gv-sub";s.textContent="Il risultato della sala arriva qui quando si chiudono le votazioni.";box.append(s)}
     else{box.append(testa("","Durante lo show",'I risultati della <span class="hl">sala</span>.'));
-      const s=document.createElement("p");s.className="gv-sub";s.textContent="Un premio alla volta, quando va in TV.";box.append(s)}
+      const s=document.createElement("p");s.className="gv-sub";s.textContent="Un premio alla volta, quando si chiudono le votazioni.";box.append(s)}
     const l=document.createElement("div");l.className="gv-l";
     const ordine=aperte&&!finita?GOTY.map((_,p)=>p):gotyS.mostrati.slice().reverse().concat(GOTY.map((_,p)=>p).filter(p=>!gotyS.mostrati.includes(p)));
     ordine.forEach(p=>{const r=document.createElement("button");r.type="button";r.className="gv-r";const mio=mv[p]>=0?GOTY[p][1][mv[p]]:null;
@@ -2085,16 +2086,16 @@ function renderGoty(){
         if(pc){sm.append("Il più votato in sala: ");const b=document.createElement("b");b.textContent=pc[0].n+" · "+pc[0].pc+"%";sm.append(b)}else sm.textContent="Nessuno ha votato questo premio";
         go.className="go no";go.textContent="›";r.addEventListener("click",()=>{gotyV=p;renderGoty();window.scrollTo(0,0)})}
       else{r.classList.add("attesa");r.disabled=true;const th=document.createElement("span");th.className="th";th.append(document.createElement("i"));r.append(th);
-        sm.textContent=(finita?"Non mostrato in TV":"Non ancora in TV")+" · tuo voto: "+(mio||"nessuno");go.className="go no"}
+        sm.textContent=(finita?"Voti mai chiusi":"Voti ancora aperti")+" · tuo voto: "+(mio||"nessuno");go.className="go no"}
       r.append(cn,go);l.append(r)});
     box.append(l);
-    if(aperte&&!finita){const fatti=mv.filter(c=>c>=0).length;const f=document.createElement("p");f.className="gv-foot";f.textContent=fatti===GOTY.length?"Hai votato tutti i premi. Puoi cambiare idea fino all'inizio dello show.":"Puoi votare tutti i premi o solo quelli che vuoi.";box.append(f)}
+    if(aperte&&!finita){const fatti=mv.filter(c=>c>=0).length;const f=document.createElement("p");f.className="gv-foot";f.textContent=fatti===GOTY.length?"Hai votato tutti i premi. Puoi cambiare idea finché non si chiudono le votazioni.":"Puoi votare tutti i premi o solo quelli che vuoi.";box.append(f)}
     return}
   const p=gotyV,back=document.createElement("button");back.type="button";back.className="gv-back";back.textContent=aperte?"← Tutti i premi":"← Risultati";
   back.addEventListener("click",()=>{gotyV="lista";renderGoty();window.scrollTo(0,0)});if(!uno)box.append(back);
   if(aperte){
     box.append(testa("",GOTY[p][0],p===0?'Chi è il tuo <span class="hl">GOTY</span>?':'Il tuo <span class="hl">voto</span>.'));
-    if(uno){const s=document.createElement("p");s.className="gv-sub";s.textContent="Vota prima dello show. Il risultato della sala si scopre in TV, prima del vincitore ufficiale.";box.append(s)}
+    if(uno){const s=document.createElement("p");s.className="gv-sub";s.textContent="Puoi cambiare voto finché non si chiudono le votazioni. Poi il risultato della sala arriva qui.";box.append(s)}
     const g=document.createElement("div");g.className="gv-cards";
     GOTY[p][1].forEach((n,c)=>{const b=document.createElement("button");b.type="button";b.className="gv-c"+(mv[p]===c?" sel":"");b.setAttribute("aria-pressed",mv[p]===c);
       b.append(fotoGioco(n));if(mv[p]===c){const bd=document.createElement("span");bd.className="bd";bd.textContent="Il tuo voto";b.append(bd)}
@@ -2119,23 +2120,25 @@ function renderGoty(){
   tag.append(tr,tx);box.append(tag)}
 function renderAcc2(){if(!me)return;const n=mieiVoti().filter(c=>c>=0).length;
   if(!finita){$("acc-pos").textContent=GOTY.length===1?(n?"✓":"–"):n+"/"+GOTY.length;$("acc-pos-l").textContent=GOTY.length===1?"voto GOTY":"voti GOTY"}}
-// ---------- admin: GOTY in TV ----------
+// ---------- admin: GOTY della sala (v88: niente TV, il risultato va nell'app alla chiusura dei voti) ----------
+let gotySicura=-1,gotySicT=null;
 function adminGoty(){const box=$("ad-goty-l");if(!box)return;box.textContent="";
-  $("ad-goty-h").textContent=(gotyS.votanti==null?"":gotyS.votanti+(gotyS.votanti===1?" persona ha votato. ":" persone hanno votato. "))+"Si vota fino a \"Chiudi le scelte\". Quando sta per arrivare il Game of the Year tocca \"Mostra in TV\": il risultato della sala va sullo schermo e sui telefoni. Quando il palco annuncia il vincitore, toccalo.";
-  GOTY.forEach(([nome,cand],p)=>{const li=document.createElement("li");if(gotyS.attuale===p)li.className="ora";
-    const pc=perc(p),tot=gotyS.totali[p]||0;const mostrato=gotyS.mostrati.includes(p);
+  const chiuso=gotyS.mostrati.includes(0);
+  $("ad-goty-h").textContent=(gotyS.votanti==null?"":gotyS.votanti+(gotyS.votanti===1?" persona ha votato. ":" persone hanno votato. "))+(chiuso?"Votazioni chiuse: il risultato della sala è nell'app di tutti. Quando il palco annuncia il vincitore, toccalo.":"Si vota dall'app. Quando vuoi, tocca \"Chiudi le votazioni\": i voti si fermano e il risultato della sala compare nell'app di tutti.");
+  GOTY.forEach(([nome,cand],p)=>{const li=document.createElement("li");const mostrato=gotyS.mostrati.includes(p);if(mostrato)li.className="ora";
+    const pc=perc(p),tot=gotyS.totali[p]||0;
     const t=document.createElement("div");t.className="hd";const b=document.createElement("b");b.textContent=nome;const sm=document.createElement("small");
     sm.textContent=tot+(tot===1?" voto":" voti")+(pc?" · in testa "+pc[0].n+" "+pc[0].pc+"%":"");t.append(b,sm);
-    const bt=document.createElement("button");bt.type="button";bt.className="btn"+(gotyS.attuale===p?"":" alt");
-    bt.textContent=gotyS.attuale===p?"In TV ora · togli":mostrato?"Rimetti in TV":"Mostra in TV";
-    bt.addEventListener("click",()=>gotyMostra(gotyS.attuale===p?-1:p,true));t.append(bt);li.append(t);
+    const bt=document.createElement("button");bt.type="button";bt.className="btn"+(mostrato?" alt":"");
+    bt.textContent=gotySicura===p?"Sicura? Tocca di nuovo":mostrato?"Riapri le votazioni":"Chiudi le votazioni";
+    bt.addEventListener("click",()=>{if(gotySicura!==p){gotySicura=p;clearTimeout(gotySicT);gotySicT=setTimeout(()=>{gotySicura=-1;adminGoty()},3000);adminGoty();return}
+      gotySicura=-1;clearTimeout(gotySicT);gotyMostra(p,!mostrato)});t.append(bt);li.append(t);
     if(mostrato){const ch=document.createElement("div");ch.className="uf";const lb=document.createElement("small");lb.textContent="Vincitore ufficiale:";ch.append(lb);
       cand.forEach((n,c)=>{const x=document.createElement("button");x.type="button";x.className="chip"+(gotyS.ufficiali[p]===c?" on":"");x.textContent=n;
-        x.addEventListener("click",()=>gotyUfficiale(p,gotyS.ufficiali[p]===c?-1:c));ch.append(x)});
-      const nas=document.createElement("button");nas.type="button";nas.className="ghost";nas.textContent="Nascondi di nuovo ai giocatori";nas.addEventListener("click",()=>gotyMostra(p,false));ch.append(nas);li.append(ch)}
+        x.addEventListener("click",()=>gotyUfficiale(p,gotyS.ufficiali[p]===c?-1:c));ch.append(x)});li.append(ch)}
     box.append(li)})}
 async function gotyMostra(p,on){const {data,error}=await sb.rpc("goty_mostra",{p,on});if(error){toast("Non salvato: "+error.message);return}if(data)gotyS=data;adminRender();renderGoty();tvRender();
-  toast(p<0?"Lo schermo torna alla schermata di attesa":on===false?"Premio nascosto di nuovo":"In TV: "+GOTY[p][0])}
+  toast(on===false?"Votazioni riaperte":"Votazioni chiuse: il risultato è nell'app di tutti")}
 async function gotyUfficiale(p,c){const {data,error}=await sb.rpc("goty_ufficiale",{p,c});if(error){toast("Non salvato: "+error.message);return}if(data)gotyS=data;adminRender();renderGoty();tvRender()}
 // ---------- schermo TV: risultato della sala ----------
 function tvGotyFull(p){const ov=$("tv-goty");ov.textContent="";
@@ -2157,14 +2160,10 @@ function tvGotyFull(p){const ov=$("tv-goty");ov.textContent="";
     else{st.classList.add("no");st.textContent="La sala si è sbagliata · vince "+GOTY[p][1][uf]}
     bot.append(ul,st);inn.append(b,nm,bot)}
   ov.append(inn);ov.hidden=false}
-function tvGoty(bd){const p=gotyS.attuale;const w=document.createElement("div");w.className="tvg";
-  if(p<0||!gotyS.mostrati.includes(p)){
-    w.classList.add("attesa");const k=document.createElement("span");k.className="k";k.textContent="Il GOTY della sala";const h=document.createElement("h1");h.innerHTML='Chi è il GOTY della <span>sala</span>?';
-    const s=document.createElement("p");s.className="ft";s.textContent=aperte?"Votate il vostro GOTY nella scheda Vota. Il risultato della sala arriva qui durante lo show.":"I voti sono chiusi. Il risultato della sala arriva prima del vincitore ufficiale.";
-    w.append(k,h,s);
-    if(gotyS.mostrati.length){const ol=document.createElement("ol");ol.className="fatti";gotyS.mostrati.slice().reverse().forEach(q=>{const pc=perc(q);if(!pc)return;const li=document.createElement("li");const a=document.createElement("span");a.textContent=GOTY[q][0];const b=document.createElement("b");b.textContent=pc[0].n;li.append(a,b);ol.append(li)});w.append(ol)}
-    bd.append(w);return}
-  tvGotyFull(p)} // v79: layout C a tutto schermo
+function tvGoty(bd){const w=document.createElement("div");w.className="tvg attesa"; // v88: il risultato del GOTY non va più in TV, solo nell'app
+  const k=document.createElement("span");k.className="k";k.textContent="Il GOTY della sala";const h=document.createElement("h1");h.innerHTML='Chi è il GOTY della <span>sala</span>?';
+  const s=document.createElement("p");s.className="ft";s.textContent=gotyS.mostrati.includes(0)?"I voti sono chiusi: il risultato della sala è nella vostra app.":"Votate il vostro GOTY nell'app. Il risultato arriva sui vostri telefoni quando si chiudono le votazioni.";
+  w.append(k,h,s);bd.append(w)}
 
 // ---------- pannello admin ----------
 function adminRender(){
