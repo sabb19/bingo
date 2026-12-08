@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Ikb4D82T6rH4WH91+zbKyti07926n3mFhCddckwy6tM=' 'sha256-2wdCtTQ2KWbwoBZpZCAbz1embJyZvB9kZb58jLIyYIw=' 'sha256-LqVlIDtZqEAKx3GZ3QQMPDUwuTnLP/8Pz6TgxcKeJSk='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' wss://*.workers.dev; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Ikb4D82T6rH4WH91+zbKyti07926n3mFhCddckwy6tM=' 'sha256-2wdCtTQ2KWbwoBZpZCAbz1embJyZvB9kZb58jLIyYIw=' 'sha256-9Ea+VkBBrpsWCoiaRw74d7e6pcXI36Zi47zySwCi3ck='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' wss://*.workers.dev; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Santa Officina × Game Awards (debug)</title>
@@ -1220,6 +1220,15 @@ html,body{background:#0B0B0D!important}
 .ag-g{border:0;padding:0;text-align:left;border-radius:12px;overflow:hidden;background:#0B0B0D;box-shadow:inset 0 0 0 1px #ffffff14;color:#F4F1EA;cursor:pointer}
 .ag-g img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}.ag-g span{display:block;padding:6px 8px 8px;font:700 11px/1.2 Geist,sans-serif}
 .ag-g.on{box-shadow:0 0 0 2px #1BA40C}.ag-g.on span::before{content:"★ ";color:#1BA40C}
+/* v88 scelta 4: manifesto più basso + classifica */
+.gm{min-height:0!important;height:min(400px,58svh)}
+.gm4{list-style:none;margin:14px 0 0;padding:0 2px;display:flex;flex-direction:column;gap:12px}
+.gm4 li{display:flex;gap:10px;align-items:center}.gm4>li>i{font:800 12px "Geist Mono",monospace;font-style:normal;color:#9A978F;width:14px;flex:none}
+.gm4 .th{flex:none;width:60px;height:34px;border-radius:7px;overflow:hidden;background:#1A1A1F}.gm4 .th img{width:100%;height:100%;object-fit:cover;display:block}
+.gm4 div{flex:1;min-width:0}.gm4 p{margin:0;display:flex;justify-content:space-between;gap:8px;font:700 13px Geist,sans-serif;color:#F4F1EA}.gm4 p span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.gm4 p b{font-weight:900}
+.gm4 u{display:block;height:4px;border-radius:2px;background:#2A2A31;margin-top:6px;overflow:hidden}.gm4 u i{display:block;height:100%;background:#F4F1EA99}
+.gm4 small{display:block;margin-top:4px;font:800 10.5px Geist,sans-serif;color:#1BA40C}.gm4 li.me u i{background:#1BA40C}
+.gm4+.gv-tag{margin-top:18px}
 /* GOTY e TV: testo chiaro */
 .gv,.gv-c,.gv-r small b,.gv-tag b,.adm-goty .chip,.tvg{color:#F4F1EA!important}
 .gv-hero .pc{background:#0B0B0D!important;color:#F4F1EA!important}
@@ -2154,16 +2163,20 @@ function renderGoty(){
   const pari=pc.filter(x=>x.v===top.v);if(pari.length>1)k.textContent+=" · pareggio";
   const big=document.createElement("div");big.className="big";big.textContent=top.pc+"%";
   const nm=document.createElement("div");nm.className="nm";const ns=document.createElement("span");ns.textContent=pari.map(x=>x.n).join(" e ");nm.append(ns);
-  const st=document.createElement("span");st.className="stamp";
-  if(uf==null){st.classList.add("att");st.textContent="Tra poco il vincitore ufficiale"}
-  else st.textContent="★ Dal palco vince "+GOTY[p][1][uf]; // v88: niente giudizi sulla sala
-  const ul=document.createElement("ul");ul.className="ls";
-  pc.slice(pari.length).forEach(x=>{const li=document.createElement("li");if(uf===x.c)li.classList.add("uf");if(mv[p]===x.c)li.classList.add("me");const i=document.createElement("i");i.textContent=x.pc+"%";const sp=document.createElement("span");sp.textContent=x.n;li.append(i,sp);ul.append(li)});
-  inn.append(big,nm,st,ul);gm.append(inn);box.append(gm);
+  inn.append(big,nm);gm.append(inn);box.append(gm);
+  // v88 (scelta 4): sotto il manifesto la classifica completa con le barre, senza il vincitore del palco
+  const ol=document.createElement("ol");ol.className="gm4";const mx=top.v||1;
+  pc.slice(pari.length).forEach((x,k)=>{const li=document.createElement("li");if(mv[p]===x.c)li.classList.add("me");
+    const n=document.createElement("i");n.textContent=pc.findIndex(y=>y.v===x.v)+1;
+    const im=imgGioco(x.n);const fig=document.createElement("span");fig.className="th";if(im){const i=document.createElement("img");i.src=im;i.alt="";i.loading="lazy";fig.append(i)}
+    const d=document.createElement("div");const pr=document.createElement("p");const a=document.createElement("span");a.textContent=x.n;const b2=document.createElement("b");b2.textContent=x.pc+"%";pr.append(a,b2);
+    const u=document.createElement("u");const ui=document.createElement("i");ui.style.width=Math.round(x.v/mx*100)+"%";u.append(ui);d.append(pr,u);
+    if(mv[p]===x.c){const sm=document.createElement("small");sm.textContent="Tuo voto";d.append(sm)}
+    li.append(n,fig,d);ol.append(li)});
+  if(ol.childNodes.length)box.append(ol);
   const tag=document.createElement("div");tag.className="gv-tag";const tr=document.createElement("span");tr.className="tr";const tx=document.createElement("span");
   const b=t=>{const e=document.createElement("b");e.textContent=t;return e};
-  if(uf!=null){tr.textContent="★";tx.append("Vincitore ufficiale: ",b(GOTY[p][1][uf]),".",mv[p]>=0?" Tu avevi votato "+GOTY[p][1][mv[p]]+".":"")}
-  else if(mv[p]<0){tr.textContent="?";tx.append("Non avevi votato questo premio. Il vincitore ufficiale arriva dal palco.")}
+  if(mv[p]<0){tr.textContent="?";tx.append("Non avevi votato.")}
   else if(pari.some(x=>x.c===mv[p])){tr.textContent="✓";tx.append("Eri con la ",b("maggioranza"),": hai votato "+GOTY[p][1][mv[p]]+".")}
   else{tr.textContent="!";tx.append("Eri in ",b("minoranza"),": hai votato "+GOTY[p][1][mv[p]]+".")}
   tag.append(tr,tx);box.append(tag)}
@@ -2187,10 +2200,6 @@ function adminGoty(){const box=$("ad-goty-l");if(!box)return;box.textContent="";
       pc.slice(0,3).forEach(x=>{const r=el("li");const u=el("u");const i=el("i");i.style.width=x.pc+"%";u.append(i);r.append(el("span","",x.n),u,el("b","",x.pc+"%"));ol.append(r)});li.append(ol)}
     const cta=el("button","ag-cta",gotySicura?"Sicura? Tocca di nuovo per chiudere":"Chiudi le votazioni");cta.type="button";cta.addEventListener("click",()=>tocca(true));li.append(cta);
     li.append(el("p","ag-hint","Appena chiudi, i voti si fermano e il risultato della sala compare nell'app di tutti."))}
-  else{li.append(el("p","ag-lab","Chi vince sul palco? Tocca quando lo annunciano"));const g=el("div","ag-grid");
-    cand.forEach((n,c)=>{const t=el("button","ag-g"+(uf===c?" on":""));t.type="button";t.setAttribute("aria-pressed",uf===c);
-      const im=imgGioco(n);if(im){const i=document.createElement("img");i.src=im;i.alt="";i.loading="lazy";t.append(i)}t.append(el("span","",n));
-      t.addEventListener("click",()=>gotyUfficiale(p,uf===c?-1:c));g.append(t)});li.append(g)}
   box.append(li);
   function tocca(chiudi){if(!gotySicura){gotySicura=true;clearTimeout(gotySicT);gotySicT=setTimeout(()=>{gotySicura=false;adminGoty()},3000);adminGoty();return}
     gotySicura=false;clearTimeout(gotySicT);gotyMostra(p,chiudi)}}
