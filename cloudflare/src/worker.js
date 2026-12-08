@@ -4,7 +4,7 @@
 // Un solo oggetto per tutta la serata = ogni richiesta passa in fila, niente corse tra pronostici e conferme.
 import { DurableObject } from "cloudflare:workers";
 
-const PRINCIPALE = "sabrinamontella02@gmail.com";
+// email della admin principale: impostazione segreta ADMIN_EMAIL su Cloudflare (non sta nel codice, il repository è pubblico)
 const N = 27, MAXP = 8, MAX_ADMIN = 20;
 // punti di ogni momento (stesso ordine dell'app): Comune 1, Raro 2, Epico 6, Leggendario 15.
 // v77 cartella fissa: al massimo 3 Comuni, 3 Rari, 1 Epico e 1 Leggendario (8 in tutto)
@@ -85,7 +85,7 @@ export class Serata extends DurableObject {
       this.giocatori = new Map(); this.esclusi = new Map(); this.sess = new Map();
       this.momenti = tutto.get("momenti") || {};           // id -> acceso_at
       this.serata = tutto.get("serata") || { id: 1, scelte_aperte: true, finita: false, aggiornato_at: now() };
-      this.admin = tutto.get("admin") || [{ email: PRINCIPALE, principale: true, aggiunto_at: now() }];
+      this.admin = tutto.get("admin") || (env.ADMIN_EMAIL ? [{ email: String(env.ADMIN_EMAIL).trim().toLowerCase(), principale: true, aggiunto_at: now() }] : []);
       // v79 GOTY della sala: quali premi l'admin ha mostrato in TV (indice -> ora), quale è in TV adesso, vincitori ufficiali
       this.goty = tutto.get("goty") || { mostrati: {}, attuale: -1, ufficiali: {} };
       for (const [k, v] of tutto) {

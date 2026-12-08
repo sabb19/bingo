@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Ikb4D82T6rH4WH91+zbKyti07926n3mFhCddckwy6tM=' 'sha256-2wdCtTQ2KWbwoBZpZCAbz1embJyZvB9kZb58jLIyYIw=' 'sha256-Rf6PQyYTwFFrZYD2frzyeegFbaM9guzw76Ze4zUKPwo='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' wss://*.workers.dev; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Ikb4D82T6rH4WH91+zbKyti07926n3mFhCddckwy6tM=' 'sha256-2wdCtTQ2KWbwoBZpZCAbz1embJyZvB9kZb58jLIyYIw=' 'sha256-suZKb2m91TEMqeTzLiEalCCgPqZfGzNcM/oLzdEdua8='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' wss://*.workers.dev; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Santa Officina × Game Awards (debug)</title>
@@ -1627,7 +1627,7 @@ if(DEBUG){(function(){
       signOut:async()=>{db.session=false;save();auths.forEach(fn=>fn("SIGNED_OUT",null));return {error:null}}},
     rpc:async (n,arg)=>{if(/^goty_/.test(n))return mockGoty(n,arg||{});if(n==="sono_regia")return {data:!window.__giocatore};
       if(n==="sono_principale")return {data:!window.__giocatore&&!window.__secondo};
-      if(!db.admin)db.admin=[{email:"sabrinamontella02@gmail.com",principale:true}];
+      if(!db.admin)db.admin=[{email:"debug",principale:true}];
       if(n==="admin_lista")return {data:db.admin.slice(),error:null};
       if(n==="aggiungi_admin"){const e=String(arg.nuova).trim().toLowerCase();if(!db.admin.some(a=>a.email===e))db.admin.push({email:e,principale:false});save();return {error:null}}
       if(n==="togli_admin"){db.admin=db.admin.filter(a=>a.principale||a.email!==arg.vecchia);save();return {error:null}}if(n==="cancella_account"){const id=(window.__giocatore&&window.__giocatore.id)||U.id;db.giocatori=db.giocatori.filter(g=>g.id!==id);db.esclusi=(db.esclusi||[]).filter(x=>x.user_id!==id);save();emit("giocatori");return {error:null}}if(n==="svuota_tutto"){db.giocatori=[];db.momenti=[];db.esclusi=[];db.serata=[{id:1,scelte_aperte:true,finita:false}];save();emit("giocatori");emit("momenti");emit("serata");return {error:null}}if(n==="azzera_serata"){db.momenti=[];db.giocatori.forEach(g=>{g.segni=Array(27).fill(false)});db.serata=[{id:1,scelte_aperte:true,finita:false}];save();emit("momenti");emit("giocatori");emit("serata");return {error:null}}return {data:null}},
@@ -1646,7 +1646,7 @@ const isRegia=()=>location.hash==="#classifica"||location.hash==="#regia";
 const isAdmin=()=>location.hash==="#admin";
 const CARTELLA=[0,1,6,3,24,5,2,10,7,21,4,13,25,9,16,22,14,12,17,19,26,11,18,23,20,15,8]; // ordine delle card, uguale per tutti (rarità mischiate)
 const MAXP=8; // pronostici massimi a testa
-const APP_V=86; // versione dell'app: se version.json ne ha una più nuova, l'app si aggiorna da sola
+const APP_V=87; // versione dell'app: se version.json ne ha una più nuova, l'app si aggiorna da sola
 let sb=null,user=null,me=null,live=new Set(),regia=false,players=[];
 
 function toast(t){const e=$("toast");e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,3200)}
