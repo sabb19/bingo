@@ -7,7 +7,7 @@ create table if not exists public.admin_email (
   aggiunto_at timestamptz not null default now()
 );
 alter table public.admin_email enable row level security; -- nessuna policy: si legge e si scrive solo con le funzioni qui sotto
-insert into public.admin_email (email, principale) values ('sabrinamontella02@gmail.com', true)
+insert into public.admin_email (email, principale) values ('EMAIL_ADMIN', true)
   on conflict (email) do update set principale = true;
 
 -- email dell'utente collegato (lo dà il login Google)
