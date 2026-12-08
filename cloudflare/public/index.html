@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Ikb4D82T6rH4WH91+zbKyti07926n3mFhCddckwy6tM=' 'sha256-Y1zsYEk027Q18W9qDsmYiC13tKk2Kd8Ww4RO/C6EKi4='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' wss://*.workers.dev; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Ikb4D82T6rH4WH91+zbKyti07926n3mFhCddckwy6tM=' 'sha256-gNakB9EPAVfgvQGO40Tup/BiSU2zlwryt9UXFOIUeR8='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' wss://*.workers.dev; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Santa Officina × Game Awards</title>
@@ -1444,7 +1444,7 @@ document.querySelectorAll(".op-st").forEach(setup);theme();
 </div>
 <nav class="tabbar" id="tabbar" hidden><div class="in" role="tablist" aria-label="Sezioni">
   <button type="button" role="tab" id="tb-bingo" data-tab="bingo" aria-selected="true" aria-controls="tab-bingo"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7.5h10a5 5 0 0 1 4.8 6.4l-1 3.4a2.5 2.5 0 0 1-4.2 1L14.5 16.5h-5l-2.1 1.8a2.5 2.5 0 0 1-4.2-1l-1-3.4A5 5 0 0 1 7 7.5z"/><path d="M7.5 10.5v3.5M5.75 12.25h3.5"/><path d="M16 11h.01M18 13.2h.01" stroke-width="2.6"/></svg></span>Bingo</button>
-  <button type="button" role="tab" id="tb-rank" data-tab="rank" aria-selected="false" aria-controls="tab-rank"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 3.5h9v5.5a4.5 4.5 0 0 1-9 0z"/><path d="M7.5 5.5h-3a3.5 3.5 0 0 0 3.5 4.5M16.5 5.5h3a3.5 3.5 0 0 1-3.5 4.5"/><path d="M12 13.5v3.5M8 20.5h8"/></svg></span><span id="tb-rank-t">Vota</span><span class="badge" id="tb-badge" hidden></span></button>
+  <button type="button" role="tab" id="tb-rank" data-tab="rank" aria-selected="false" aria-controls="tab-rank"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 3.5h9v5.5a4.5 4.5 0 0 1-9 0z"/><path d="M7.5 5.5h-3a3.5 3.5 0 0 0 3.5 4.5M16.5 5.5h3a3.5 3.5 0 0 1-3.5 4.5"/><path d="M12 13.5v3.5M8 20.5h8"/></svg></span><span id="tb-rank-t">Votazioni</span><span class="badge" id="tb-badge" hidden></span></button>
   <button type="button" role="tab" id="tb-acc" data-tab="acc" aria-selected="false" aria-controls="tab-acc"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20.5c1-3.8 4-5.8 7.5-5.8s6.5 2 7.5 5.8"/></svg></span>Account</button>
 </div></nav>
 
@@ -1918,7 +1918,7 @@ function save(){pending++;
     if(erroreDiRete(error)){dirty=true;setSync(false,"non salvato: riprovo appena torna la rete");return}
     dirty=false;setSync(true,"in diretta");toast(spiega(error));await ricaricaMe()})}
 async function tap(i){
-  if(finita){toast("La serata è finita: la classifica è definitiva.");return}
+  if(finita){toast("La serata è finita: le scelte sono chiuse.");return}
   if(!aperte&&!live.has(i)){toast("Le scelte sono chiuse: ora goditi lo show e guarda se indovini.");return}
   if(live.has(i)){toast(me.segni[i]?"Indovinato! Questo resta tuo.":"Questo momento è già successo: troppo tardi per sceglierlo.");return}
   if(!me.segni[i]&&me.segni.filter(Boolean).length>=MAXP){toast("Hai già scelto "+MAXP+" momenti: togline uno per cambiare.");return}

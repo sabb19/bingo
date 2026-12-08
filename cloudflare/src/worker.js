@@ -4,10 +4,9 @@
 // Un solo oggetto per tutta la serata = ogni richiesta passa in fila, niente corse tra pronostici e conferme.
 import { DurableObject } from "cloudflare:workers";
 
-// email della admin principale: impostazione segreta ADMIN_EMAIL su Cloudflare (non sta nel codice, il repository è pubblico)
+// admin principale: impronta SHA-256 della sua email (PRINCIPALE_SHA) o impostazione segreta ADMIN_EMAIL. L'email in chiaro non sta nel codice: il repository è pubblico.
 const N = 27, MAXP = 8, MAX_ADMIN = 20;
 // punti di ogni momento (stesso ordine dell'app): Comune 1, Raro 2, Epico 6, Leggendario 15.
-// v77 cartella fissa: al massimo 3 Comuni, 3 Rari, 1 Epico e 1 Leggendario (8 in tutto)
 const PUNTI = [1,2,15,1,6,2,6,2,1,2,1,15,6,1,2,6,1,1,1,2,2,1,2,2,6,15,15];
 // v83: niente coin, 8 momenti liberi a testa (punti 1/2/6/15)
 const SESS_GIORNI = 60;
@@ -270,10 +269,9 @@ export class Serata extends DurableObject {
 
     if (op === "sel") {
       if (t === "giocatori") {
-        // v79 classifica a sorpresa: durante la serata ogni giocatore vede solo sé stesso.
-        // Admin e schermo TV vedono tutti; a serata chiusa tutti vedono tutti (podio). I voti GOTY degli altri non escono mai.
+        // v89: la classifica del bingo la vede solo l'admin, sempre: ogni giocatore riceve solo sé stesso, anche a serata chiusa.
         let rows = [...this.giocatori.values()];
-        if (!regia && !this.serata.finita) rows = rows.filter(r => r.id === u.id);
+        if (!regia) rows = rows.filter(r => r.id === u.id);
         return risposta(filtra(rows).map(r => { const c = copia(r); if (!regia && r.id !== u.id) delete c.goty; return c; }));
       }
       if (t === "momenti") return risposta(filtra(Object.entries(this.momenti).map(([id, at]) => ({ id: +id, acceso_at: at }))));
