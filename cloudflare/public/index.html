@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Ikb4D82T6rH4WH91+zbKyti07926n3mFhCddckwy6tM=' 'sha256-gkHdB2oGTL8zlt3/3GY0at4VWjx7caq9SXui0+h3CdA='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' wss://*.workers.dev; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Ikb4D82T6rH4WH91+zbKyti07926n3mFhCddckwy6tM=' 'sha256-WYmB6m5Sg0b/rN63p9MmEND1vI8VVFHlURGa56mkTdQ='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' wss://*.workers.dev; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Santa Officina × Game Awards</title>
@@ -1412,7 +1412,6 @@ document.querySelectorAll(".op-st").forEach(setup);theme();
     <p class="rank" id="rank">&nbsp;</p>
     <p class="howto" id="howto"></p>
     <div class="card" id="card" role="group" aria-label="Cartella del bingo"></div>
-    <div class="legend"><span><i class="lg-wait"></i>tuo pronostico</span><span><i class="lg-on"></i>indovinato</span><span><i class="lg-miss"></i>successo, non scelto</span></div>
   </section>
   <section class="tab" id="tab-rank" role="tabpanel" aria-labelledby="tb-rank" hidden>
     <div id="cl-wrap" hidden>
@@ -1605,7 +1604,7 @@ function mosFix(a){a=a||{};const f=(v,n)=>((Number.isInteger(v)?v:0)%n+n)%n;
     let h=7;JSON.stringify(a).split("").forEach(ch=>h=(h*31+ch.charCodeAt(0))>>>0);
     return {f:h%MOS.forme.length,c:(h>>>5)%MOS.colori.length,x:0}}
   return {f:f(a.f,MOS.forme.length),c:f(a.c,MOS.colori.length),x:f(a.x,MOS.extra.length)}}
-function mosRandom(){return {f:Math.random()*MOS.forme.length|0,c:Math.random()*MOS.colori.length|0,x:0}}
+function mosRandom(){return {f:Math.random()*MOS.forme.length|0,c:Math.random()*MOS.colori.length|0,x:Math.random()*MOS.extra.length|0}}
 function mosGrid(a){
   a=mosFix(a);const N=16,G=[...Array(N)].map(()=>Array(N).fill(null));
   const col=MOS.colori[a.c][1],dark=false,eye=dark?"#FFFFFF":"#141414",ink=dark?"#FFFFFF":"#141414";
