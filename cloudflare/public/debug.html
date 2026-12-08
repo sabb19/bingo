@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Ikb4D82T6rH4WH91+zbKyti07926n3mFhCddckwy6tM=' 'sha256-2wdCtTQ2KWbwoBZpZCAbz1embJyZvB9kZb58jLIyYIw=' 'sha256-R08lrrGyhMLRORMZTMzP9Nr5k+3vdNJejHlLV9LENdo='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' wss://*.workers.dev; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Ikb4D82T6rH4WH91+zbKyti07926n3mFhCddckwy6tM=' 'sha256-2wdCtTQ2KWbwoBZpZCAbz1embJyZvB9kZb58jLIyYIw=' 'sha256-LqVlIDtZqEAKx3GZ3QQMPDUwuTnLP/8Pz6TgxcKeJSk='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' wss://*.workers.dev; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Santa Officina × Game Awards (debug)</title>
@@ -1845,9 +1845,9 @@ function render(){
   $("pt").textContent=mine.pt;$("ptt").textContent=mine.pt===1?"punto":"punti";
   const sp=spesi(me.segni),spOk=(me.segni||[]).reduce((a,v,i)=>a+(v&&live.has(i)?PUNTI[i]:0),0);const sg=$("segs");const nOk=(me.segni||[]).filter((v,i)=>v&&live.has(i)).length;sg.style.setProperty("--fill",(mine.scelti/MAXP*100)+"%");sg.style.setProperty("--ok",(nOk/MAXP*100)+"%");lastScelti=mine.scelti;{$("xpt").innerHTML="";const a=document.createElement("span");a.textContent=mine.scelti+"/"+MAXP+" momenti";const b=document.createElement("span");b.textContent=mine.scelti>=MAXP?"cartella completa":"ne mancano "+(MAXP-mine.scelti);$("xpt").append(a,b)}
   const h=$("howto");h.classList.toggle("closed",!aperte||finita);
-  h.hidden=aperte&&!finita;h.innerHTML=finita?"<b>Serata finita!</b> Sei <b>"+(pos+1)+"°</b> con "+mine.pt+(mine.pt===1?" punto.":" punti."):aperte?"Scegli fino a <b>"+MAXP+" momenti</b>: più è difficile, più vale. Quando un momento succede non si può più cambiare.":"<b>Scelte chiuse.</b> Ora guarda lo show.";
-  $("rank").innerHTML=finita?"<b>"+(pos+1)+"°</b> su "+all.length+" · "+st.conf+(st.conf===1?" indovinato":" indovinati"):"<b>"+st.conf+"</b> "+(st.conf===1?"indovinato":"indovinati"); // v79 classifica a sorpresa: la posizione si scopre a fine serata
-  if(finita)renderRank(cl,pos);renderAcc(mine,pos);renderAcc2();renderGoty();
+  h.hidden=aperte&&!finita;h.innerHTML=finita?"<b>Serata finita!</b> Grazie di aver giocato.":aperte?"Scegli fino a <b>"+MAXP+" momenti</b>: più è difficile, più vale. Quando un momento succede non si può più cambiare.":"<b>Scelte chiuse.</b> Ora guarda lo show.";
+  $("rank").innerHTML="<b>"+st.conf+"</b> "+(st.conf===1?"indovinato":"indovinati"); // v79 classifica a sorpresa: la posizione si scopre a fine serata
+  renderAcc(mine,pos);renderAcc2();renderGoty();
 }
 let rankIdx={},leader=null,feedVisti=null;
 function renderPodio(cl){const pd=$("cl-pod");pd.textContent="";const top=cl.slice(0,3);if(!top.length)return;
@@ -1974,7 +1974,7 @@ async function loadSerata(){const {data}=await sb.from("serata").select("*").eq(
   aperte=data?data.scelte_aperte!==false:true;finita=!!(data&&data.finita===true);
   {const st=finita?"chiusa":aperte?"aperte":"diretta";document.querySelectorAll(".hd-st").forEach(e=>{e.dataset.st=st;e.querySelector(".hd-stt").textContent={aperte:"SCELTE APERTE",diretta:"IN DIRETTA",chiusa:"SERATA CHIUSA"}[st]})}
   render();adminRender();tvRender();
-  if(serataLetta&&finita&&!prima&&me&&$("admin").hidden&&$("screen").hidden)loadPlayers().then(()=>finale()); // v79: a fine serata arrivano tutti i giocatori, prima no
+  /* v88: niente più posizione ai giocatori a fine serata, la classifica la vede solo l'admin */ // v79: a fine serata arrivano tutti i giocatori, prima no
   serataLetta=true}
 async function loadMomenti(){const prev=live;const {data}=await sb.from("momenti").select("id");live=new Set((data||[]).map(r=>r.id).filter(i=>i>=0&&i<N));
   if(me){const nuovi=[...live].filter(i=>!prev.has(i)&&me.segni[i]);if(synced&&nuovi.length&&$("admin").hidden&&$("screen").hidden)hit(nuovi[nuovi.length-1])}synced=true;
@@ -2092,14 +2092,14 @@ async function vota(p,c){if(gotyBusy)return;
 function renderGoty(){
   const box=$("goty");if(!box||!me)return;
   const aperte=!finita&&!gotyS.mostrati.includes(0); // v88: si vota finché l'admin non chiude le votazioni del GOTY
-  const tb=$("tb-rank-t");if(tb)tb.textContent=finita?"Classifica":"Votazioni";
-  $("cl-wrap").hidden=!finita;
+  const tb=$("tb-rank-t");if(tb)tb.textContent="Votazioni";
+  $("cl-wrap").hidden=true;
   box.textContent="";const mv=mieiVoti();
-  if(finita){gotyV="lista"} // a serata chiusa i GOTY vanno sotto la classifica, solo l'elenco
+  if(finita&&GOTY.length>1){gotyV="lista"} // a serata chiusa i GOTY vanno sotto la classifica, solo l'elenco
   if(gotyV!=="lista"&&!(gotyV>=0&&gotyV<GOTY.length))gotyV="lista";
   if(gotyV!=="lista"&&!aperte&&!gotyS.mostrati.includes(gotyV))gotyV="lista";
   const uno=GOTY.length===1;
-  if(uno&&!finita){ // un solo premio: niente elenco, si va dritti al voto (o al risultato)
+  if(uno){ // un solo premio: niente elenco, si va dritti al voto (o al risultato)
     if(aperte||gotyS.mostrati.includes(0))gotyV=0;
     else{const mio=mv[0]>=0?GOTY[0][1][mv[0]]:null;
       box.append(testa("","Game of the Year",'Il GOTY della <span class="hl">sala</span>.'));
@@ -2168,7 +2168,7 @@ function renderGoty(){
   else{tr.textContent="!";tx.append("Eri in ",b("minoranza"),": hai votato "+GOTY[p][1][mv[p]]+".")}
   tag.append(tr,tx);box.append(tag)}
 function renderAcc2(){if(!me)return;const n=mieiVoti().filter(c=>c>=0).length;
-  if(!finita){$("acc-pos").textContent=GOTY.length===1?(n?"✓":"–"):n+"/"+GOTY.length;$("acc-pos-l").textContent=GOTY.length===1?"voto GOTY":"voti GOTY"}}
+  {$("acc-pos").textContent=GOTY.length===1?(n?"✓":"–"):n+"/"+GOTY.length;$("acc-pos-l").textContent=GOTY.length===1?"voto GOTY":"voti GOTY"}}
 // ---------- admin: GOTY della sala (v88: niente TV, il risultato va nell'app alla chiusura dei voti) ----------
 let gotySicura=false,gotySicT=null;
 function adminGoty(){const box=$("ad-goty-l");if(!box)return;box.textContent="";$("ad-goty-h").textContent="";
@@ -2298,6 +2298,7 @@ $("ad-scelte").addEventListener("click",async()=>{if(!regia)return;const nv=!ape
   if(error){toast("Non salvato: "+error.message);loadSerata()}else toast(nv?"Scelte riaperte":"Scelte chiuse: nessuno può più cambiare i pronostici")});
 $("ad-reset").addEventListener("click",()=>{$("ad-conf").hidden=false});
 async function setFinita(v){finita=v;adminRender();render();tvRender();
+  if(v&&!gotyS.mostrati.includes(0)){const {data}=await sb.rpc("goty_mostra",{p:0,on:true});if(data)gotyS=data} // v88: a fine serata le votazioni del GOTY si chiudono da sole, così tutti vedono il risultato
   const {error}=await sb.from("serata").update({finita:v,scelte_aperte:v?false:aperte,aggiornato_at:new Date().toISOString()}).eq("id",1);
   if(error){toast("Non salvato: "+error.message);loadSerata()}else{if(v)aperte=false;toast(v?"Serata chiusa: sullo schermo c'è il podio":"Serata riaperta")}}
 $("ad-fine").addEventListener("click",()=>{if(!regia)return;if(finita){setFinita(false)}else $("ad-fconf").hidden=false});
