@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Ikb4D82T6rH4WH91+zbKyti07926n3mFhCddckwy6tM=' 'sha256-5/Ki48M9NmjfxntWSzyf44+e6tjbhPwgVkIcJYXR47s='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' wss://*.workers.dev; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Ikb4D82T6rH4WH91+zbKyti07926n3mFhCddckwy6tM=' 'sha256-jzWsa5W0YDlw4ZfL2AW/wurC0cOt9ZWhUrQoSji5WA0='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' wss://*.workers.dev; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Santa Officina × Game Awards</title>
@@ -2446,10 +2446,10 @@ if(DEBUG){
 // ---------- installazione ----------
 const standalone=()=>matchMedia("(display-mode: standalone)").matches||matchMedia("(display-mode: fullscreen)").matches||navigator.standalone===true;
 const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
-let skipInst=false;try{skipInst=sessionStorage.getItem("sq-skip-inst")==="1"}catch(e){}
+let skipInst=false;try{sessionStorage.removeItem("sq-skip-inst")}catch(e){}
 let promptEv=null;
 function needInstall(){return !standalone()&&!skipInst&&!isRegia()&&!isAdmin()}
-function showInstall(guide){$("install").hidden=false;$("inst-skip").hidden=false;$("inst-skip").textContent=guide?"Torna all'app":"Continua nel browser"}
+function showInstall(guide){$("install").hidden=false;$("inst-skip").hidden=!guide;$("inst-skip").textContent="Torna all'app"} // v101: niente "Continua nel browser", si gioca solo dall'app
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();promptEv=e});
 function layoutInst(ios){$("sh-ios").hidden=!ios;$("sh-and").hidden=true;$("inst-go").hidden=ios}
 layoutInst(isIOS);
