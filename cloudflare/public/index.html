@@ -1395,6 +1395,8 @@ html body #tab-bingo #card .cell.off{opacity:.4!important}
 .rf.anim .rf-v,.rf.anim .rf-me{animation:rfup .7s 1.7s cubic-bezier(.2,.8,.2,1) both}
 .rf.anim .rf-c{animation:rfup .7s var(--d) cubic-bezier(.2,.8,.2,1) both}
 @media (prefers-reduced-motion:reduce){.rf.anim *{animation:none!important}.rf-bg img{transition:none}}
+/* v102: la fila Forma scorre dentro i margini, non esce più ai lati */
+.strip,.full .strip{margin-left:0!important;margin-right:0!important;padding-left:0!important;padding-right:0!important;scroll-padding-inline:0!important}
 </style>
 </head>
 <body>
@@ -1410,7 +1412,7 @@ html body #tab-bingo #card .cell.off{opacity:.4!important}
     <ol class="passi">
       <li><b class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3.5" width="12" height="15" rx="2"/><path d="M8 21h10a2 2 0 0 0 2-2V7"/><path d="M7.5 11l2 2 3.5-4"/></svg></b><div><strong>Scegli 8 momenti</strong><span>Quelli che secondo te succederanno stasera.</span></div></li>
       <li><b class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".8" fill="currentColor"/></svg></b><div><strong>Rischia o vai sul sicuro</strong><span>Più è difficile, più vale: +1, +2, +6 o +15.</span></div></li>
-      <li><b class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="11.5" rx="2"/><path d="M9 20h6"/></svg></b><div><strong>Guarda lo show</strong><span>Quando succede sul palco, vinci i punti<br>del momento.</span></div></li>
+      <li><b class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="11.5" rx="2"/><path d="M9 20h6"/></svg></b><div><strong>Guarda lo show</strong><span>Quando succede sul palco, vinci i&nbsp;punti&nbsp;del&nbsp;momento.</span></div></li>
     </ol>
     <p class="nota">* Prima dell'inizio le scelte si chiudono.</p>
     <button class="cta" type="button" id="intro-go"><span>Alla cartella</span><span class="arr" aria-hidden="true"><svg class="ar-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></svg></span></button>
