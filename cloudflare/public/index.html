@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Ikb4D82T6rH4WH91+zbKyti07926n3mFhCddckwy6tM=' 'sha256-F/YN6b9rH8K7AuswKReJKwpg81aaU6sD7FGbaLGgjdg='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' wss://*.workers.dev; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Ikb4D82T6rH4WH91+zbKyti07926n3mFhCddckwy6tM=' 'sha256-MJEpPlxaNQtlDgsuCr149cXiy9wzIfP/fia4DQDHiNM='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' wss://*.workers.dev; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Santa Officina × Game Awards</title>
@@ -1518,7 +1518,7 @@ document.querySelectorAll(".op-st").forEach(setup);theme();
 </div>
 <nav class="tabbar" id="tabbar" hidden><div class="in" role="tablist" aria-label="Sezioni">
   <button type="button" role="tab" id="tb-bingo" data-tab="bingo" aria-selected="true" aria-controls="tab-bingo"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7.5h10a5 5 0 0 1 4.8 6.4l-1 3.4a2.5 2.5 0 0 1-4.2 1L14.5 16.5h-5l-2.1 1.8a2.5 2.5 0 0 1-4.2-1l-1-3.4A5 5 0 0 1 7 7.5z"/><path d="M7.5 10.5v3.5M5.75 12.25h3.5"/><path d="M16 11h.01M18 13.2h.01" stroke-width="2.6"/></svg></span>Bingo</button>
-  <button type="button" role="tab" id="tb-rank" data-tab="rank" aria-selected="false" aria-controls="tab-rank"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 3.5h9v5.5a4.5 4.5 0 0 1-9 0z"/><path d="M7.5 5.5h-3a3.5 3.5 0 0 0 3.5 4.5M16.5 5.5h3a3.5 3.5 0 0 1-3.5 4.5"/><path d="M12 13.5v3.5M8 20.5h8"/></svg></span><span id="tb-rank-t">Votazioni</span><span class="badge" id="tb-badge" hidden></span></button>
+  <button type="button" role="tab" id="tb-rank" data-tab="rank" aria-selected="false" aria-controls="tab-rank"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 3.5h9v5.5a4.5 4.5 0 0 1-9 0z"/><path d="M7.5 5.5h-3a3.5 3.5 0 0 0 3.5 4.5M16.5 5.5h3a3.5 3.5 0 0 1-3.5 4.5"/><path d="M12 13.5v3.5M8 20.5h8"/></svg></span><span id="tb-rank-t">GOTY</span><span class="badge" id="tb-badge" hidden></span></button>
   <button type="button" role="tab" id="tb-acc" data-tab="acc" aria-selected="false" aria-controls="tab-acc"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20.5c1-3.8 4-5.8 7.5-5.8s6.5 2 7.5 5.8"/></svg></span>Account</button>
 </div></nav>
 
@@ -1771,7 +1771,7 @@ const isRegia=()=>false; // v89: lo schermo TV non si usa più (#classifica apre
 const isAdmin=()=>location.hash==="#admin";
 const CARTELLA=[0,1,6,3,23,5,2,10,7,20,4,13,24,9,16,21,14,12,17,18,25,11,22,19,15,8]; // ordine delle card, uguale per tutti (rarità mischiate)
 const MAXP=8; // pronostici massimi a testa
-const APP_V=102; // versione dell'app: se version.json ne ha una più nuova, l'app si aggiorna da sola
+const APP_V=103; // versione dell'app: se version.json ne ha una più nuova, l'app si aggiorna da sola
 let sb=null,user=null,me=null,live=new Set(),regia=false,players=[];
 
 function toast(t){const e=$("toast");e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,3200)}
@@ -2188,7 +2188,7 @@ async function vota(p,c){if(gotyBusy)return;
 function renderGoty(){
   const box=$("goty");if(!box||!me)return;
   const aperte=!finita&&!gotyS.mostrati.includes(0); // v88: si vota finché l'admin non chiude le votazioni del GOTY
-  const tb=$("tb-rank-t");if(tb)tb.textContent="Votazioni";
+  const tb=$("tb-rank-t");if(tb)tb.textContent="GOTY";
   $("cl-wrap").hidden=true;
   const mv=mieiVoti();
   if(GOTY.length===1&&!aperte&&gotyS.mostrati.includes(0)){rfK=JSON.stringify([gotyS.voti[0],gotyS.totali[0],mv[0]]);const o=box.querySelector(":scope>.rf");if(o&&o.dataset.k===rfK)return}
