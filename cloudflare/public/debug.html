@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Ikb4D82T6rH4WH91+zbKyti07926n3mFhCddckwy6tM=' 'sha256-2wdCtTQ2KWbwoBZpZCAbz1embJyZvB9kZb58jLIyYIw=' 'sha256-Xqd32xY30zuCI9DsnBYdFl5o1mJkOmonVMyQ1b92fIE='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' wss://*.workers.dev; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Ikb4D82T6rH4WH91+zbKyti07926n3mFhCddckwy6tM=' 'sha256-2wdCtTQ2KWbwoBZpZCAbz1embJyZvB9kZb58jLIyYIw=' 'sha256-ODOYxAXkOn2zQPU45xw6pT9BL1Sp/zDmoLI0+eOvk3k='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' wss://*.workers.dev; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Santa Officina × Game Awards (debug)</title>
@@ -1625,7 +1625,7 @@ const MOMENTI=[
  "Un gioco esce stasera, a sorpresa",
  "SOUL è un videogioco",
  "Miss Piggy sul palco",
- "Trailer di Kingdom Hearts 4",
+ "Trailer di Kingdom Hearts\u00a04",
  "Esce una demo giocabile stasera",
  "Annunciano un nuovo gioco live service",
  "Trailer del nuovo gioco FromSoftware",
@@ -1645,7 +1645,7 @@ const MOMENTI=[
  "Phantom Blade Zero vince almeno 2 premi",
  "Ocarina of Time vince più premi di GTA 6",
  "Trailer di The Elder Scrolls VI"
-];
+].map(t=>t.replace(/ (\S{1,4})$/,"\u00a0$1")); // v101: l'ultima parola corta non resta da sola a capo
 const PUNTI=[1,2,15,1,6,2,6,2,1,2,1,15,6,1,2,6,1,1,2,2,1,2,2,6,15,15];
 // v80 budget: ognuno ha 24 coin, ogni momento costa quanto vale (stesso limite nel server), max 8 momenti
 const BUDGET=24;
