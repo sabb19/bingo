@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Ikb4D82T6rH4WH91+zbKyti07926n3mFhCddckwy6tM=' 'sha256-JJ8MRXTCJXznK8x+BHE7DzMneSG3p9UGaj5FlQKCFc8='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' wss://*.workers.dev; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Ikb4D82T6rH4WH91+zbKyti07926n3mFhCddckwy6tM=' 'sha256-tvcMWHbINwqh+7T2IcQWiYS5OTREOD22N9LyiVRz1So='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' wss://*.workers.dev; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Santa Officina × Game Awards</title>
@@ -1341,6 +1341,12 @@ body{background:#0B0B0D!important}
 #tab-acc .acc-hero .av{width:72px!important;height:72px!important;padding:0!important;background:none!important}
 #tab-acc .acc-hero h2{margin:16px 0 0!important}
 #tab-acc .acc-hero small{display:block;margin-top:4px}
+/* v99: barra pronostici rossa (0-3), arancio (4-7), verde (8/8) */
+#segs.segs[data-lv="r"]::after{background:#C62828}#segs.segs[data-lv="o"]::after{background:#FF4400}
+#xpt[data-lv="r"]>span+span{color:#E05252}#xpt[data-lv="o"]>span+span{color:#FF6A33}
+/* v99: admin, chi non ha finito i pronostici */
+.adm-inc{margin-top:12px;padding:12px 14px;border-radius:12px;background:#FF440014;box-shadow:inset 0 0 0 1px #FF440055;font:500 13.5px/1.4 Geist,sans-serif;color:#F4F1EA}
+.adm-inc b{display:block;color:#FF6A33!important;font:800 14px/1.3 Geist,sans-serif!important;letter-spacing:0!important;margin:0!important}.adm-inc small{display:block;margin-top:6px;color:#B9B6AE;font-size:12.5px}
 /* v98: "in diretta" nascosto, si vede solo se la connessione cade */
 #sync.ok{display:none!important}
 /* v97: account, numeri senza riquadro */
@@ -1352,7 +1358,7 @@ body{background:#0B0B0D!important}
 .rf-bg.ok img{opacity:1}
 .rf-bg::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 70% at 50% 22%,transparent 0%,#06060788 58%,#060607 92%),linear-gradient(180deg,#060607b0 0%,transparent 20%,transparent 42%,#060607 96%)}
 .rf-in{position:relative;min-height:100%;display:flex;flex-direction:column;padding:calc(50svh + env(safe-area-inset-top,0px)) 20px calc(118px + env(safe-area-inset-bottom,0px))}
-.rf-ey{margin:0 0 auto;font:600 11px/1.3 "Geist Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:#D6D3CB;text-shadow:0 1px 10px #000}
+.rf-ey{margin:0 0 12px;font:600 11px/1.3 "Geist Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:#D6D3CB;text-shadow:0 1px 10px #000}
 .rf-tx{margin-top:0}
 .rf-pc{font:900 92px/.85 Geist,sans-serif;letter-spacing:-.06em;color:#1BA40C}
 .rf-nm{margin:12px 0 0;font:900 38px/.98 Geist,sans-serif;letter-spacing:-.045em;color:#F4F1EA}
@@ -1368,7 +1374,7 @@ body{background:#0B0B0D!important}
 @keyframes rffade{from{opacity:0}to{opacity:1}}
 .rf.anim .rf-bg.ok img{animation:rffade 1.6s .4s ease both}
 @keyframes rfup{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
-.rf.anim .rf-ey{animation:rfup .7s .2s cubic-bezier(.2,.8,.2,1) both}
+.rf.anim .rf-ey{animation:rfup .7s 1.1s cubic-bezier(.2,.8,.2,1) both}
 .rf.anim .rf-pc{animation:rfup .7s 1.3s cubic-bezier(.2,.8,.2,1) both}
 .rf.anim .rf-nm{animation:rfup .7s 1.5s cubic-bezier(.2,.8,.2,1) both}
 .rf.anim .rf-v,.rf.anim .rf-me{animation:rfup .7s 1.7s cubic-bezier(.2,.8,.2,1) both}
@@ -1538,7 +1544,7 @@ document.querySelectorAll(".op-st").forEach(setup);theme();
     </header>
     <p class="adm-no" id="ad-no" hidden>Questa pagina è solo per chi organizza la serata.</p>
     <section class="adm-box" id="ad-ges"><h3>Gestione serata</h3>
-      <div class="adm-ges"><div class="st"><span class="pill" id="ad-pill">Scelte aperte</span><b id="ad-st">Gli ospiti stanno scegliendo</b><p class="adm-hint" id="ad-sth"></p></div>
+      <div class="adm-ges"><div class="st"><span class="pill" id="ad-pill">Scelte aperte</span><b id="ad-st">Gli ospiti stanno scegliendo</b><p class="adm-hint" id="ad-sth"></p><div class="adm-inc" id="ad-inc" hidden></div></div>
       <button class="cta stop" type="button" id="ad-scelte"><span id="ad-scelte-t">Chiudi le scelte</span><span class="px">&#9632;</span></button></div>
       <div class="adm-ges adm-fine"><div class="st"><b id="ad-fst">Fine serata</b><p class="adm-hint" id="ad-fsh">Quando finisce lo show chiudi la serata: tutto si blocca e si chiudono anche le votazioni del GOTY.</p></div>
       <button class="cta" type="button" id="ad-fine"><span id="ad-fine-t">Chiudi la serata</span><span class="px">&#9733;</span></button></div>
@@ -1744,7 +1750,7 @@ const isRegia=()=>false; // v89: lo schermo TV non si usa più (#classifica apre
 const isAdmin=()=>location.hash==="#admin";
 const CARTELLA=[0,1,6,3,24,5,2,10,7,21,4,13,25,9,16,22,14,12,17,19,26,11,18,23,20,15,8]; // ordine delle card, uguale per tutti (rarità mischiate)
 const MAXP=8; // pronostici massimi a testa
-const APP_V=98; // versione dell'app: se version.json ne ha una più nuova, l'app si aggiorna da sola
+const APP_V=99; // versione dell'app: se version.json ne ha una più nuova, l'app si aggiorna da sola
 let sb=null,user=null,me=null,live=new Set(),regia=false,players=[];
 
 function toast(t){const e=$("toast");e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,3200)}
@@ -1912,7 +1918,7 @@ function render(){
   });
   const all=players.filter(p=>p.id!==me.id).concat([me]);const cl=classifica(all);const pos=cl.findIndex(x=>x.p===me);const mine=cl[pos];
   $("pt").textContent=mine.pt;$("ptt").textContent=mine.pt===1?"punto":"punti";
-  const sp=spesi(me.segni),spOk=(me.segni||[]).reduce((a,v,i)=>a+(v&&live.has(i)?PUNTI[i]:0),0);const sg=$("segs");const nOk=(me.segni||[]).filter((v,i)=>v&&live.has(i)).length;sg.style.setProperty("--fill",(mine.scelti/MAXP*100)+"%");sg.style.setProperty("--ok",(nOk/MAXP*100)+"%");lastScelti=mine.scelti;{$("xpt").innerHTML="";const a=document.createElement("span");a.textContent=mine.scelti+"/"+MAXP+" momenti";const b=document.createElement("span");b.textContent=mine.scelti>=MAXP?"cartella completa":"ne mancano "+(MAXP-mine.scelti);$("xpt").append(a,b)}
+  const sp=spesi(me.segni),spOk=(me.segni||[]).reduce((a,v,i)=>a+(v&&live.has(i)?PUNTI[i]:0),0);const sg=$("segs");const nOk=(me.segni||[]).filter((v,i)=>v&&live.has(i)).length;sg.style.setProperty("--fill",(mine.scelti/MAXP*100)+"%");{const lv=mine.scelti>=MAXP?"g":mine.scelti>=4?"o":"r";sg.dataset.lv=lv;$("xpt").dataset.lv=lv}sg.style.setProperty("--ok",(nOk/MAXP*100)+"%");lastScelti=mine.scelti;{$("xpt").innerHTML="";const a=document.createElement("span");a.textContent=mine.scelti+"/"+MAXP+" momenti";const b=document.createElement("span");b.textContent=mine.scelti>=MAXP?"cartella completa":"ne mancano "+(MAXP-mine.scelti);$("xpt").append(a,b)}
   const h=$("howto");h.classList.toggle("closed",!aperte||finita);
   h.hidden=aperte&&!finita;h.innerHTML=finita?"<b>Serata finita!</b> Grazie di aver giocato.":aperte?"Scegli fino a <b>"+MAXP+" momenti</b>: più è difficile, più vale. Quando un momento succede non si può più cambiare.":"<b>Scelte chiuse.</b> Ora guarda lo show.";
   $("rank").innerHTML="<b>"+st.conf+"</b> "+(st.conf===1?"indovinato":"indovinati"); // v79 classifica a sorpresa: la posizione si scopre a fine serata
@@ -2223,7 +2229,7 @@ function renderGoty(){
   rf.append(bg);const inn=el("div","rf-in");rf.append(inn);
   if(!top){inn.append(el("p","rf-nm","Nessuno in sala ha votato."));box.append(rf);return}
   const t=el("div","rf-tx");
-  t.append(el("div","rf-pc",top.pc+"%"),el("div","rf-nm",pari.map(x=>x.n).join(" e ")),
+  t.append(el("p","rf-ey",pari.length>1?"I GOTY della sala sono":"Il GOTY della sala è"),el("div","rf-pc",top.pc+"%"),el("div","rf-nm",pari.map(x=>x.n).join(" e ")),
     el("div","rf-v",(pari.length>1?"Pareggio · "+top.v+(top.v===1?" voto":" voti")+" ciascuno":top.v+(top.v===1?" voto":" voti"))+" su "+tot));
   if(pari.some(x=>x.c===mv[p]))t.append(el("div","rf-me","Il tuo voto"));
   inn.append(t);
@@ -2294,6 +2300,7 @@ function adminRender(){
   $("ad-pill").textContent=aperte?"Scelte aperte":"Scelte chiuse";$("ad-pill").classList.toggle("off",!aperte);
   $("ad-st").textContent=aperte?"Gli ospiti stanno scegliendo":"Pronostici bloccati";
   $("ad-sth").textContent=chi+" su "+players.length+" hanno già scelto. "+(aperte?"Chiudi le scelte quando parte lo show: da lì nessuno può più cambiare i suoi pronostici.":"Puoi riaprirle se qualcuno è arrivato tardi.");
+  {const inc=players.map(p=>({n:p.nome,k:(p.segni||[]).filter(Boolean).length})).filter(x=>x.k<MAXP).sort((a,b)=>a.k-b.k);const bx=$("ad-inc");bx.hidden=!aperte||!inc.length;bx.textContent="";if(aperte&&inc.length){const t=document.createElement("b");t.textContent=inc.length===1?"1 persona non ha finito i pronostici":inc.length+" persone non hanno finito i pronostici";const l=document.createElement("small");l.textContent=inc.slice(0,12).map(x=>x.n+" "+x.k+"/"+MAXP).join(" · ")+(inc.length>12?" · e altre "+(inc.length-12):"");bx.append(t,l)}}
   $("ad-scelte-t").textContent=aperte?"Chiudi le scelte":"Riapri le scelte";$("ad-scelte").className="cta"+(aperte?" stop":"");
   const cl=classifica(players);
   $("ad-p").textContent=players.length;$("ad-m").textContent=live.size+"/"+N;$("ad-l").textContent=cl.reduce((a,x)=>a+x.scelti,0);
