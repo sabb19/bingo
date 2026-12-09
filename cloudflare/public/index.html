@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Ikb4D82T6rH4WH91+zbKyti07926n3mFhCddckwy6tM=' 'sha256-F/YN6b9rH8K7AuswKReJKwpg81aaU6sD7FGbaLGgjdg='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' wss://*.workers.dev; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Ikb4D82T6rH4WH91+zbKyti07926n3mFhCddckwy6tM=' 'sha256-09x21l2FMRKHwulCxHVKns+gth0FCAYYOrpRRM+ADa0='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' wss://*.workers.dev; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Santa Officina × Game Awards</title>
@@ -1398,6 +1398,13 @@ html body #tab-bingo #card .cell.off{opacity:.4!important}
 /* v102: Forma ed Extra in griglia, tutto visibile senza scorrere */
 .strip,.full .strip{display:grid!important;grid-template-columns:repeat(4,1fr);margin-left:0!important;margin-right:0!important;padding-left:0!important;padding-right:0!important;overflow:visible!important}
 .strip button{width:auto!important;height:auto!important;aspect-ratio:1}
+/* v103: admin, chi deve finire (proposta A): 3 numeri, filtri, lista con personaggio e barra */
+.adm-inc{margin-top:14px;padding:0!important;background:none!important;box-shadow:none!important;min-width:0;width:100%}
+#ad-ges .st{min-width:0;width:100%}
+.pm-k{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.pm-k div{background:#ffffff0d;border-radius:12px;padding:10px 12px}.pm-k b{display:block!important;font:800 26px/1 Geist,sans-serif!important;color:#F4F1EA!important;margin:0!important;letter-spacing:0!important}.pm-k span{display:block;margin-top:4px;font:500 11px/1.25 "Geist Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:#9A978F}.pm-k .ok b{color:#1BA40C!important}.pm-k .no b{color:#FF6A33!important}
+.pm-f{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px}.pm-f button{border:0;border-radius:99px;padding:7px 12px;background:#ffffff10;color:#F4F1EA;font:600 13px Geist,sans-serif;cursor:pointer}.pm-f button[aria-pressed="true"]{background:#F4F1EA;color:#0B0B0D}
+.pm-l{list-style:none;margin:0;padding:0}.pm-l li{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #ffffff10}.pm-l li svg{width:36px!important;height:36px!important;display:block}.pm-l .nm{font:600 15px/1.2 Geist,sans-serif;color:#F4F1EA;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pm-l .br{height:4px;border-radius:4px;background:#ffffff14;margin-top:6px;overflow:hidden}.pm-l .br i{display:block;height:100%;background:#FF6A33;border-radius:4px}.pm-l .br i.v{background:#1BA40C}.pm-l .n{font:600 13px/1.2 "Geist Mono",monospace;color:#B9B6AE;text-align:right}.pm-l .g{display:block;font:500 11px Geist,sans-serif;color:#9A978F;margin-top:3px}.pm-l .g.v{color:#1BA40C}
+.pm-0{margin:10px 0 0;color:#9A978F;font:500 13px Geist,sans-serif}
 </style>
 </head>
 <body>
@@ -1771,7 +1778,7 @@ const isRegia=()=>false; // v89: lo schermo TV non si usa più (#classifica apre
 const isAdmin=()=>location.hash==="#admin";
 const CARTELLA=[0,1,6,3,23,5,2,10,7,20,4,13,24,9,16,21,14,12,17,18,25,11,22,19,15,8]; // ordine delle card, uguale per tutti (rarità mischiate)
 const MAXP=8; // pronostici massimi a testa
-const APP_V=102; // versione dell'app: se version.json ne ha una più nuova, l'app si aggiorna da sola
+const APP_V=103; // versione dell'app: se version.json ne ha una più nuova, l'app si aggiorna da sola
 let sb=null,user=null,me=null,live=new Set(),regia=false,players=[];
 
 function toast(t){const e=$("toast");e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,3200)}
@@ -2321,7 +2328,26 @@ function adminRender(){
   $("ad-pill").textContent=aperte?"Scelte aperte":"Scelte chiuse";$("ad-pill").classList.toggle("off",!aperte);
   $("ad-st").textContent=aperte?"Gli ospiti stanno scegliendo":"Pronostici bloccati";
   $("ad-sth").textContent=chi+" su "+players.length+" hanno già scelto. "+(aperte?"Chiudi le scelte quando parte lo show: da lì nessuno può più cambiare i suoi pronostici.":"Puoi riaprirle se qualcuno è arrivato tardi.");
-  {const inc=players.map(p=>({n:p.nome,k:(p.segni||[]).filter(Boolean).length})).filter(x=>x.k<MAXP).sort((a,b)=>a.k-b.k);const bx=$("ad-inc");bx.hidden=!aperte||!inc.length;bx.textContent="";if(aperte&&inc.length){const t=document.createElement("b");t.textContent=inc.length===1?"1 persona non ha finito i pronostici":inc.length+" persone non hanno finito i pronostici";const l=document.createElement("small");l.textContent=inc.slice(0,12).map(x=>x.n+" "+x.k+"/"+MAXP).join(" · ")+(inc.length>12?" · e altre "+(inc.length-12):"");bx.append(t,l)}}
+  {// v103: chi deve finire (proposta A scelta da lei): numeri, filtri, lista con personaggio, barra N/8 e voto GOTY
+    const bx=$("ad-inc"),L=players.map(p=>({p,k:Math.min(MAXP,(p.segni||[]).filter(Boolean).length),g:(p.goty||[]).some(c=>c>=0)}));
+    const ok=L.filter(x=>x.k>=MAXP).length,da=L.length-ok,gv=L.filter(x=>x.g).length;
+    bx.hidden=!L.length;bx.textContent="";
+    if(L.length){
+      if(!window.__admF)window.__admF=da?"da":"tutti";const F=window.__admF;
+      const k=document.createElement("div");k.className="pm-k";
+      [["ok",ok,"Cartella pronta"],["no",da,"Da finire"],["",gv+"/"+L.length,"Voto GOTY"]].forEach(([c,n,t])=>{const d=document.createElement("div");if(c)d.className=c;const b=document.createElement("b");b.textContent=n;const s=document.createElement("span");s.textContent=t;d.append(b,s);k.append(d)});
+      const f=document.createElement("div");f.className="pm-f";
+      [["da","Da finire · "+da],["tutti","Tutti · "+L.length],["goty","Senza GOTY · "+(L.length-gv)]].forEach(([v,t])=>{const b=document.createElement("button");b.type="button";b.textContent=t;b.setAttribute("aria-pressed",String(F===v));b.addEventListener("click",()=>{window.__admF=v;adminRender()});f.append(b)});
+      const sel=L.filter(x=>F==="da"?x.k<MAXP:F==="goty"?!x.g:true).sort((a,b)=>a.k-b.k||String(a.p.nome).localeCompare(String(b.p.nome)));
+      bx.append(k,f);
+      if(!sel.length){const e=document.createElement("p");e.className="pm-0";e.textContent=F==="da"?"Tutti hanno la cartella pronta.":F==="goty"?"Tutti hanno votato il GOTY.":"Ancora nessun giocatore.";bx.append(e)}
+      else{const ul=document.createElement("ul");ul.className="pm-l";
+        sel.forEach(x=>{const li=document.createElement("li");li.innerHTML=avatarSVG(x.p.avatar,"av");
+          const m=document.createElement("div");const nm=document.createElement("div");nm.className="nm";nm.textContent=x.p.nome;const br=document.createElement("div");br.className="br";const i=document.createElement("i");i.style.width=(x.k/MAXP*100)+"%";if(x.k>=MAXP)i.className="v";br.append(i);m.append(nm,br);
+          const n=document.createElement("div");n.className="n";n.textContent=x.k+"/"+MAXP;const g=document.createElement("span");g.className="g"+(x.g?" v":"");g.textContent=x.g?"GOTY ✓":"GOTY —";n.append(g);
+          li.append(m,n);ul.append(li)});
+        bx.append(ul)}
+    }}
   $("ad-scelte-t").textContent=aperte?"Chiudi le scelte":"Riapri le scelte";$("ad-scelte").className="cta"+(aperte?" stop":"");
   const cl=classifica(players);
   $("ad-p").textContent=players.length;$("ad-m").textContent=live.size+"/"+N;$("ad-l").textContent=cl.reduce((a,x)=>a+x.scelti,0);
