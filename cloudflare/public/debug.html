@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Ikb4D82T6rH4WH91+zbKyti07926n3mFhCddckwy6tM=' 'sha256-2wdCtTQ2KWbwoBZpZCAbz1embJyZvB9kZb58jLIyYIw=' 'sha256-Yrsy6hQbkpjbsHp8DsRLR2Qb13LeaMwKIxxkbqHfEks='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' wss://*.workers.dev; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Ikb4D82T6rH4WH91+zbKyti07926n3mFhCddckwy6tM=' 'sha256-2wdCtTQ2KWbwoBZpZCAbz1embJyZvB9kZb58jLIyYIw=' 'sha256-6xgz3HyVevPSSFFQYgTWy4NAnHPmrfpbCL5rQLO79r8='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' wss://*.workers.dev; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Santa Officina × Game Awards (debug)</title>
@@ -1344,6 +1344,8 @@ body{background:#0B0B0D!important}
 /* v99: barra pronostici rossa (0-3), arancio (4-7), verde (8/8) */
 #segs.segs[data-lv="r"]::after{background:#C62828}#segs.segs[data-lv="o"]::after{background:#FF4400}
 #xpt[data-lv="r"]>span+span{color:#E05252}#xpt[data-lv="o"]>span+span{color:#FF6A33}
+/* v99: a scelte chiuse le card non scelte si spengono */
+html body #tab-bingo #card .cell.off{opacity:.4!important}
 /* v99: admin, chi non ha finito i pronostici */
 .adm-inc{margin-top:12px;padding:12px 14px;border-radius:12px;background:#FF440014;box-shadow:inset 0 0 0 1px #FF440055;font:500 13.5px/1.4 Geist,sans-serif;color:#F4F1EA}
 .adm-inc b{display:block;color:#FF6A33!important;font:800 14px/1.3 Geist,sans-serif!important;letter-spacing:0!important;margin:0!important}.adm-inc small{display:block;margin-top:6px;color:#B9B6AE;font-size:12.5px}
@@ -1906,7 +1908,7 @@ function render(){
   const st=stato(me);
   me.cartella.forEach((m,i)=>{
     const seg=!!me.segni[m],cf=live.has(m);
-    const cls="cell"+(seg&&cf?" on lock":"")+(seg&&!cf?" wait":"")+(!seg&&cf?" miss":"");
+    const cls="cell"+(seg&&cf?" on lock":"")+(seg&&!cf?" wait":"")+(!seg&&cf?" miss":"")+(!seg&&!cf&&(!aperte||finita)?" off":"");
     const cmf=!seg&&!cf&&aperte&&!finita&&pieno(me.segni,m);const key=cls+"|"+m+(cmf?"|f":"");
     if(reuse){const o=card.children[i];if(o.dataset.k===key)return;o.remove();}
     const b=document.createElement("button");b.type="button";b.dataset.k=key;
@@ -1919,7 +1921,7 @@ function render(){
   });
   const all=players.filter(p=>p.id!==me.id).concat([me]);const cl=classifica(all);const pos=cl.findIndex(x=>x.p===me);const mine=cl[pos];
   $("pt").textContent=mine.pt;$("ptt").textContent=mine.pt===1?"punto":"punti";
-  const sp=spesi(me.segni),spOk=(me.segni||[]).reduce((a,v,i)=>a+(v&&live.has(i)?PUNTI[i]:0),0);const sg=$("segs");const nOk=(me.segni||[]).filter((v,i)=>v&&live.has(i)).length;sg.style.setProperty("--fill",(mine.scelti/MAXP*100)+"%");{const lv=mine.scelti>=MAXP?"g":mine.scelti>=4?"o":"r";sg.dataset.lv=lv;$("xpt").dataset.lv=lv}sg.style.setProperty("--ok",(nOk/MAXP*100)+"%");lastScelti=mine.scelti;{$("xpt").innerHTML="";const a=document.createElement("span");a.textContent=mine.scelti+"/"+MAXP+" momenti";const b=document.createElement("span");b.textContent=mine.scelti>=MAXP?"cartella completa":"ne mancano "+(MAXP-mine.scelti);$("xpt").append(a,b)}
+  const sp=spesi(me.segni),spOk=(me.segni||[]).reduce((a,v,i)=>a+(v&&live.has(i)?PUNTI[i]:0),0);const sg=$("segs");const nOk=(me.segni||[]).filter((v,i)=>v&&live.has(i)).length;sg.style.setProperty("--fill",(mine.scelti/MAXP*100)+"%");{const lv=(!aperte||finita)?"c":mine.scelti>=MAXP?"g":mine.scelti>=4?"o":"r";sg.dataset.lv=lv;$("xpt").dataset.lv=lv}sg.style.setProperty("--ok",(nOk/MAXP*100)+"%");lastScelti=mine.scelti;{$("xpt").innerHTML="";const a=document.createElement("span");a.textContent=mine.scelti+"/"+MAXP+" momenti";const b=document.createElement("span");b.textContent=mine.scelti>=MAXP?"cartella completa":"ne mancano "+(MAXP-mine.scelti);if(!aperte||finita){a.textContent=mine.scelti===1?"1 pronostico in gioco":mine.scelti+" pronostici in gioco";b.textContent="scelte chiuse"}$("xpt").append(a,b)}
   const h=$("howto");h.classList.toggle("closed",!aperte||finita);
   h.hidden=aperte&&!finita;h.innerHTML=finita?"<b>Serata finita!</b> Grazie di aver giocato.":aperte?"Scegli fino a <b>"+MAXP+" momenti</b>: più è difficile, più vale. Quando un momento succede non si può più cambiare.":"<b>Scelte chiuse.</b> Ora guarda lo show.";
   $("rank").innerHTML="<b>"+st.conf+"</b> "+(st.conf===1?"indovinato":"indovinati"); // v79 classifica a sorpresa: la posizione si scopre a fine serata
