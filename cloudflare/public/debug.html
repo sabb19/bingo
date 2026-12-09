@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Ikb4D82T6rH4WH91+zbKyti07926n3mFhCddckwy6tM=' 'sha256-2wdCtTQ2KWbwoBZpZCAbz1embJyZvB9kZb58jLIyYIw=' 'sha256-6xgz3HyVevPSSFFQYgTWy4NAnHPmrfpbCL5rQLO79r8='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' wss://*.workers.dev; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Ikb4D82T6rH4WH91+zbKyti07926n3mFhCddckwy6tM=' 'sha256-2wdCtTQ2KWbwoBZpZCAbz1embJyZvB9kZb58jLIyYIw=' 'sha256-WCYehBZNJUHPmspLNbfniZ4l3yonNlcCrVANDvsHTLw='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' wss://*.workers.dev; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Santa Officina × Game Awards (debug)</title>
@@ -335,6 +335,17 @@ button{font:inherit;color:inherit;cursor:pointer}
 .adm-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px;align-items:start}
 @media (max-width:760px){.adm-grid{grid-template-columns:1fr}}
 .adm-box{background:var(--s);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.ap-off{display:none!important}
+#ad-fin .adm-fine{border-top:0!important;padding-top:0!important}
+.adm-tabs{position:sticky;top:calc(-20px - env(safe-area-inset-top,0px));z-index:4;display:flex;gap:6px;margin:calc(14px - env(safe-area-inset-top,0px)) -16px 14px;padding:calc(10px + env(safe-area-inset-top,0px)) 16px 10px;background:var(--n);overflow-x:auto;scrollbar-width:none}
+.adm-tabs[hidden]{display:none}
+.adm-tabs button{all:unset;flex:1 0 auto;text-align:center;cursor:pointer;padding:10px 12px;border-radius:999px;background:var(--s);color:var(--m);font:700 13px/1 Geist,sans-serif;letter-spacing:0;transition:opacity .2s}
+.adm-tabs button.on{background:#F4F1EA;color:#0B0B0D}
+.adm-tabs button:active{opacity:.7}
+.adm-n{display:inline-grid;place-items:center;width:20px;height:20px;margin-right:8px;border-radius:50%;background:#1BA40C;color:#fff;font:800 11px/1 Geist,sans-serif;font-style:normal;letter-spacing:0;vertical-align:1px}
+.adm-zp{margin:26px 2px 8px;font:600 11px/1.2 Geist,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#E05252}
+.adm-dz{box-shadow:inset 0 0 0 1px #C6282855}
+#admin [data-ap]+[data-ap]{margin-top:14px}
 .adm-box h3{margin:0;font-family:var(--px);font-weight:600;letter-spacing:.06em;font-size:12px;text-transform:uppercase;color:var(--l)}
 .adm-hint{margin:0;font-size:13px;color:var(--m);line-height:1.4}
 .adm-mom,.adm-rank{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
@@ -1544,27 +1555,31 @@ document.querySelectorAll(".op-st").forEach(setup);theme();
       <div class="pgh"><p class="ey">Admin · solo per chi gestisce</p><h2 class="pg-t">Pannello <span class="hl">admin</span>.</h2></div>
       <div class="stats"><span><b id="ad-p">0</b>giocatori</span><span class="lv"><b id="ad-m">0/21</b>confermati</span><span><b id="ad-l">0</b>pronostici</span></div>
     </header>
+    <nav class="adm-tabs" id="ad-tabs" aria-label="Sezioni admin"><button type="button" data-at="serata">Serata</button><button type="button" data-at="momenti">Momenti</button><button type="button" data-at="rank">Classifica</button><button type="button" data-at="set">Impostazioni</button></nav>
     <p class="adm-no" id="ad-no" hidden>Questa pagina è solo per chi organizza la serata.</p>
-    <section class="adm-box" id="ad-ges"><h3>Gestione serata</h3>
+    <section class="adm-box" id="ad-ges" data-ap="serata"><h3><i class="adm-n">1</i>Prima dello show · scelte</h3>
       <div class="adm-ges"><div class="st"><span class="pill" id="ad-pill">Scelte aperte</span><b id="ad-st">Gli ospiti stanno scegliendo</b><p class="adm-hint" id="ad-sth"></p><div class="adm-inc" id="ad-inc" hidden></div></div>
       <button class="cta stop" type="button" id="ad-scelte"><span id="ad-scelte-t">Chiudi le scelte</span><span class="px">&#9632;</span></button></div>
+</section>
+    <section class="adm-box" id="ad-goty" data-ap="serata" hidden><h3><i class="adm-n">2</i>Durante lo show · GOTY della sala</h3><p class="adm-hint" id="ad-goty-h"></p><ol class="adm-goty" id="ad-goty-l"></ol></section>
+    <section class="adm-box" id="ad-fin" data-ap="serata" hidden><h3><i class="adm-n">3</i>Dopo lo show · fine serata</h3>
       <div class="adm-ges adm-fine"><div class="st"><b id="ad-fst">Fine serata</b><p class="adm-hint" id="ad-fsh">Quando finisce lo show chiudi la serata: tutto si blocca e si chiudono anche le votazioni del GOTY.</p></div>
       <button class="cta" type="button" id="ad-fine"><span id="ad-fine-t">Chiudi la serata</span><span class="px">&#9733;</span></button></div>
       <div class="confirm" id="ad-fconf" hidden><p>Chiudere la serata? Le scelte e i momenti si bloccano, la classifica diventa definitiva (la vedi solo tu) e si chiudono le votazioni del GOTY. Puoi riaprirla se serve.</p><div class="row"><button class="btn" id="ad-fyes" type="button">Sì, chiudi</button><button class="btn alt" id="ad-fno" type="button">No</button></div></div>
     </section>
-    <section class="adm-box" id="ad-goty" hidden><h3>Il GOTY della sala</h3><p class="adm-hint" id="ad-goty-h"></p><ol class="adm-goty" id="ad-goty-l"></ol></section>
-    <section class="adm-box" id="ad-prova"><h3>Prova le schermate</h3><p class="adm-hint">Rivedi le schermate come le vede un ospite nuovo. Non cambia niente: niente accesso, niente salvataggi.</p><div class="pv-grid"><button class="btn" type="button" data-pv="0">Tutto da capo</button><button class="btn alt" type="button" data-pv="0" data-solo="1">Scarica l&#39;app</button><button class="btn alt" type="button" data-pv="1" data-solo="1">Accedi</button><button class="btn alt" type="button" data-pv="2" data-solo="1">Crea il mostro</button><button class="btn alt" type="button" data-pv="3" data-solo="1">Come si gioca</button></div></section>
+    <section class="adm-box" id="ad-prova" data-ap="set"><h3>Prova le schermate</h3><p class="adm-hint">Rivedi le schermate come le vede un ospite nuovo. Non cambia niente: niente accesso, niente salvataggi.</p><div class="pv-grid"><button class="btn" type="button" data-pv="0">Tutto da capo</button><button class="btn alt" type="button" data-pv="0" data-solo="1">Scarica l&#39;app</button><button class="btn alt" type="button" data-pv="1" data-solo="1">Accedi</button><button class="btn alt" type="button" data-pv="2" data-solo="1">Crea il mostro</button><button class="btn alt" type="button" data-pv="3" data-solo="1">Come si gioca</button></div></section>
     <div class="adm-grid" id="ad-body">
-      <section class="adm-box"><h3>Momenti della cartella</h3><p class="adm-hint">Quando un momento succede sul palco toccalo due volte: la seconda conferma. Da lì nessuno può più sceglierlo, e chi l'aveva scelto prende i suoi punti (1, 2, 5 o 10). Se sbagli, toccalo di nuovo due volte per annullarlo.</p><ol class="adm-mom" id="ad-mom"></ol></section>
-      <section class="adm-box"><h3>Classifica</h3><p class="adm-hint">Vince chi fa più punti con i pronostici confermati. Comune 1 punto, Raro 2, Epico 6, Leggendario 15. Ognuno sceglie fino a 8 momenti. A pari punti passa avanti chi ha indovinato la card più rara, poi chi ha chiuso i pronostici per primo. Tocca ⋯ accanto a un nome per rinominarlo o toglierlo.</p><ol class="adm-rank" id="ad-rank"></ol><div id="ad-escw" hidden><h3 style="margin-top:18px">Tolti dalla serata</h3><ol class="adm-esc" id="ad-esc"></ol></div></section>
+      <section class="adm-box" data-ap="momenti"><h3>Momenti della cartella</h3><p class="adm-hint">Quando un momento succede sul palco toccalo due volte: la seconda conferma. Da lì nessuno può più sceglierlo, e chi l'aveva scelto prende i suoi punti (1, 2, 6 o 15). Se sbagli, toccalo di nuovo due volte per annullarlo.</p><ol class="adm-mom" id="ad-mom"></ol></section>
+      <section class="adm-box" data-ap="rank"><h3>Classifica</h3><p class="adm-hint">Vince chi fa più punti con i pronostici confermati. Comune 1 punto, Raro 2, Epico 6, Leggendario 15. Ognuno sceglie fino a 8 momenti. A pari punti passa avanti chi ha indovinato la card più rara, poi chi ha chiuso i pronostici per primo. Tocca ⋯ accanto a un nome per rinominarlo o toglierlo.</p><ol class="adm-rank" id="ad-rank"></ol><div id="ad-escw" hidden><h3 style="margin-top:18px">Tolti dalla serata</h3><ol class="adm-esc" id="ad-esc"></ol></div></section>
     </div>
-    <section class="adm-box" id="ad-adm" hidden><h3>Admin</h3>
+    <section class="adm-box" id="ad-adm" data-ap="set" hidden><h3>Admin</h3>
       <p class="adm-hint" id="ad-adm-h">Chi è in questa lista entra nel pannello admin con il suo account Google.</p>
       <ul class="adm-mail" id="ad-adm-l"></ul>
       <form class="adm-add" id="ad-adm-f" hidden><input id="ad-adm-e" type="email" inputmode="email" autocomplete="off" placeholder="email Google del nuovo admin" maxlength="120"><button class="btn" type="submit">Aggiungi</button></form>
     </section>
-    <section class="adm-box" id="ad-azz" hidden><h3>Azzera la serata</h3><p class="adm-hint">Da fare la mattina del 10 dicembre, dopo le prove. Toglie le conferme dei momenti, i pronostici e i voti del GOTY, e riapre scelte e votazioni. Giocatori e personaggi restano. Solo tu lo vedi.</p><button class="btn" id="ad-reset" type="button">Azzera la serata</button><div class="confirm" id="ad-conf" hidden><p>Azzerare la serata? Tolgo le conferme dei momenti, i pronostici e i voti del GOTY. Giocatori e personaggi restano.</p><div class="row"><button class="btn" id="ad-yes" type="button">Sì, azzera</button><button class="btn alt" id="ad-no2" type="button">No</button></div></div></section>
-    <section class="adm-box" id="ad-svuota" hidden><h3>Cancella tutti i dati</h3><p class="adm-hint">Da fare entro il 9 gennaio 2027, come promesso nella privacy. Cancella tutti i giocatori, le cartelle, i momenti e gli accessi (tranne il tuo). La lista admin resta.</p><button class="btn lg-red" id="ad-sv" type="button">Cancella tutti i dati</button><div class="confirm" id="ad-sv-conf" hidden><p><b>Cancellare tutto?</b> Non si può annullare.</p><div class="row"><button class="btn lg-red" id="ad-sv-yes" type="button">Sì, cancella tutto</button><button class="btn alt" id="ad-sv-no" type="button">No</button></div></div></section>
+    <p class="adm-zp" id="ad-zp" data-ap="set" hidden>Zona pericolosa · solo admin principale</p>
+    <section class="adm-box adm-dz" id="ad-azz" data-ap="set" hidden><h3>Azzera la serata</h3><p class="adm-hint">Da fare la mattina del 10 dicembre, dopo le prove. Toglie le conferme dei momenti, i pronostici e i voti del GOTY, e riapre scelte e votazioni. Giocatori e personaggi restano. Solo tu lo vedi.</p><button class="btn" id="ad-reset" type="button">Azzera la serata</button><div class="confirm" id="ad-conf" hidden><p>Azzerare la serata? Tolgo le conferme dei momenti, i pronostici e i voti del GOTY. Giocatori e personaggi restano.</p><div class="row"><button class="btn" id="ad-yes" type="button">Sì, azzera</button><button class="btn alt" id="ad-no2" type="button">No</button></div></div></section>
+    <section class="adm-box adm-dz" id="ad-svuota" data-ap="set" hidden><h3>Cancella tutti i dati</h3><p class="adm-hint">Da fare entro il 9 gennaio 2027, come promesso nella privacy. Cancella tutti i giocatori, le cartelle, i momenti e gli accessi (tranne il tuo). La lista admin resta.</p><button class="btn lg-red" id="ad-sv" type="button">Cancella tutti i dati</button><div class="confirm" id="ad-sv-conf" hidden><p><b>Cancellare tutto?</b> Non si può annullare.</p><div class="row"><button class="btn lg-red" id="ad-sv-yes" type="button">Sì, cancella tutto</button><button class="btn alt" id="ad-sv-no" type="button">No</button></div></div></section>
     <div class="scr-foot"><button id="ad-out" type="button">Vai alla mia cartella</button></div>
   </div>
 </section>
@@ -2296,7 +2311,7 @@ function tvGoty(bd){const w=document.createElement("div");w.className="tvg attes
 // ---------- pannello admin ----------
 function adminRender(){
   if($("admin").hidden)return;if(regia&&!adminLetti){adminLetti=true;loadAdmin()}$("ad-adm").hidden=!regia;
-  $("ad-no").hidden=regia;$("ad-body").hidden=!regia;$("ad-reset").hidden=!regia;$("ad-ges").hidden=!regia;$("ad-goty").hidden=!regia;if(regia)adminGoty();
+  $("ad-no").hidden=regia;$("ad-body").hidden=!regia;$("ad-tabs").hidden=!regia;$("ad-fin").hidden=!regia;$("ad-reset").hidden=!regia;$("ad-ges").hidden=!regia;$("ad-goty").hidden=!regia;if(regia)adminGoty();
   $("ad-fine-t").textContent=finita?"Riapri la serata":"Chiudi la serata";$("ad-fine").className="cta"+(finita?" stop":"");
   $("ad-fst").textContent=finita?"Serata chiusa":"Fine serata";$("ad-fsh").textContent=finita?"La classifica è definitiva: la vedi solo tu, qui sotto. Riaprila solo se hai sbagliato.":"Quando finisce lo show chiudi la serata: tutto si blocca e si chiudono anche le votazioni del GOTY.";
   const chi=players.filter(p=>(p.segni||[]).some(Boolean)).length;
@@ -2351,10 +2366,12 @@ async function togli(p){
   loadEsclusi();loadPlayers()}
 async function riammetti(e){const {error}=await sb.from("esclusi").delete().eq("user_id",e.user_id);if(error){toast("Non riuscito: "+error.message);return}toast((e.nome||"Il giocatore")+" può rientrare");loadEsclusi()}
 $("ad-out").addEventListener("click",()=>{location.hash=""});
+let adTab="serata";function adTabs(){document.querySelectorAll("#admin [data-ap]").forEach(x=>x.classList.toggle("ap-off",x.dataset.ap!==adTab));document.querySelectorAll("#ad-tabs button").forEach(b=>b.classList.toggle("on",b.dataset.at===adTab))}
+$("ad-tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;adTab=b.dataset.at;adTabs();$("admin").scrollTop=0});adTabs();
 // ---------- v32: lista admin per email ----------
 let adminLetti=false,principale=false,adminList=[],togliArmata=null;
 async function loadAdmin(){try{const p=await sb.rpc("sono_principale");principale=!!p.data;const {data,error}=await sb.rpc("admin_lista");if(!error)adminList=data||[]}catch(e){}renderAdmin()}
-function renderAdmin(){$("ad-svuota").hidden=!principale;$("ad-azz").hidden=!principale;if(!principale)$("ad-conf").hidden=true;const l=$("ad-adm-l");l.textContent="";$("ad-adm-f").hidden=!principale;
+function renderAdmin(){$("ad-zp").hidden=!principale;$("ad-svuota").hidden=!principale;$("ad-azz").hidden=!principale;if(!principale)$("ad-conf").hidden=true;const l=$("ad-adm-l");l.textContent="";$("ad-adm-f").hidden=!principale;
   $("ad-adm-h").textContent=principale?"Chi è in questa lista entra nel pannello admin con il suo account Google. Solo tu, come admin principale, puoi aggiungere e togliere.":"Chi è in questa lista entra nel pannello admin con il suo account Google. Solo l'admin principale può cambiarla.";
   adminList.forEach(a=>{const li=document.createElement("li");const e=document.createElement("span");e.textContent=a.email;li.append(e);
     if(a.principale){const b=document.createElement("em");b.textContent="PRINCIPALE";li.append(b)}
