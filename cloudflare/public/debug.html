@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Ikb4D82T6rH4WH91+zbKyti07926n3mFhCddckwy6tM=' 'sha256-2wdCtTQ2KWbwoBZpZCAbz1embJyZvB9kZb58jLIyYIw=' 'sha256-Xqd32xY30zuCI9DsnBYdFl5o1mJkOmonVMyQ1b92fIE='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' wss://*.workers.dev; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Ikb4D82T6rH4WH91+zbKyti07926n3mFhCddckwy6tM=' 'sha256-2wdCtTQ2KWbwoBZpZCAbz1embJyZvB9kZb58jLIyYIw=' 'sha256-scs5lcrZQX9DN9H/jgMb6+Wi5lj1fphNADhlMEEXfCE='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' wss://*.workers.dev; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Santa Officina × Game Awards (debug)</title>
@@ -1395,6 +1395,9 @@ html body #tab-bingo #card .cell.off{opacity:.4!important}
 .rf.anim .rf-v,.rf.anim .rf-me{animation:rfup .7s 1.7s cubic-bezier(.2,.8,.2,1) both}
 .rf.anim .rf-c{animation:rfup .7s var(--d) cubic-bezier(.2,.8,.2,1) both}
 @media (prefers-reduced-motion:reduce){.rf.anim *{animation:none!important}.rf-bg img{transition:none}}
+/* v102: Forma ed Extra in griglia, tutto visibile senza scorrere */
+.strip,.full .strip{display:grid!important;grid-template-columns:repeat(4,1fr);margin-left:0!important;margin-right:0!important;padding-left:0!important;padding-right:0!important;overflow:visible!important}
+.strip button{width:auto!important;height:auto!important;aspect-ratio:1}
 </style>
 </head>
 <body>
@@ -1410,7 +1413,7 @@ html body #tab-bingo #card .cell.off{opacity:.4!important}
     <ol class="passi">
       <li><b class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3.5" width="12" height="15" rx="2"/><path d="M8 21h10a2 2 0 0 0 2-2V7"/><path d="M7.5 11l2 2 3.5-4"/></svg></b><div><strong>Scegli 8 momenti</strong><span>Quelli che secondo te succederanno stasera.</span></div></li>
       <li><b class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".8" fill="currentColor"/></svg></b><div><strong>Rischia o vai sul sicuro</strong><span>Più è difficile, più vale: +1, +2, +6 o +15.</span></div></li>
-      <li><b class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="11.5" rx="2"/><path d="M9 20h6"/></svg></b><div><strong>Guarda lo show</strong><span>Quando succede sul palco, vinci i punti<br>del momento.</span></div></li>
+      <li><b class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="11.5" rx="2"/><path d="M9 20h6"/></svg></b><div><strong>Guarda lo show</strong><span>Quando succede sul palco, vinci i&nbsp;punti&nbsp;del&nbsp;momento.</span></div></li>
     </ol>
     <p class="nota">* Prima dell'inizio le scelte si chiudono.</p>
     <button class="cta" type="button" id="intro-go"><span>Alla cartella</span><span class="arr" aria-hidden="true"><svg class="ar-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></svg></span></button>
@@ -1621,16 +1624,16 @@ document.querySelectorAll(".op-st").forEach(setup);theme();
 const MOMENTI=[
  "Geoff dice «World Premiere»",
  "Trailer di Persona 6",
- "Annunciano Half-Life 3",
+ "Annunciano Half\u2011Life 3",
  "Un gioco esce stasera, a sorpresa",
  "SOUL è un videogioco",
  "Miss Piggy sul palco",
- "Trailer di Kingdom Hearts 4",
+ "Trailer di Kingdom Hearts\u00a04",
  "Esce una demo giocabile stasera",
  "Annunciano un nuovo gioco live service",
  "Trailer del nuovo gioco FromSoftware",
  "Annunciano un remake o un remaster",
- "Annunciano Bloodborne Remastered",
+ "GTA 6 arriva su PC",
  "Control Resonant vince almeno 3 premi",
  "GTA 6 vince il Game of the Year",
  "Un indie vince più di un premio",
@@ -1645,7 +1648,7 @@ const MOMENTI=[
  "Phantom Blade Zero vince almeno 2 premi",
  "Ocarina of Time vince più premi di GTA 6",
  "Trailer di The Elder Scrolls VI"
-];
+].map(t=>t.replace(/ (\S{1,4})$/,"\u00a0$1")); // v101: l'ultima parola corta non resta da sola a capo
 const PUNTI=[1,2,15,1,6,2,6,2,1,2,1,15,6,1,2,6,1,1,2,2,1,2,2,6,15,15];
 // v80 budget: ognuno ha 24 coin, ogni momento costa quanto vale (stesso limite nel server), max 8 momenti
 const BUDGET=24;
@@ -1769,7 +1772,7 @@ const isRegia=()=>false; // v89: lo schermo TV non si usa più (#classifica apre
 const isAdmin=()=>location.hash==="#admin";
 const CARTELLA=[0,1,6,3,23,5,2,10,7,20,4,13,24,9,16,21,14,12,17,18,25,11,22,19,15,8]; // ordine delle card, uguale per tutti (rarità mischiate)
 const MAXP=8; // pronostici massimi a testa
-const APP_V=101; // versione dell'app: se version.json ne ha una più nuova, l'app si aggiorna da sola
+const APP_V=102; // versione dell'app: se version.json ne ha una più nuova, l'app si aggiorna da sola
 let sb=null,user=null,me=null,live=new Set(),regia=false,players=[];
 
 function toast(t){const e=$("toast");e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,3200)}
