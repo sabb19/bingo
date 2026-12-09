@@ -1322,6 +1322,8 @@ body{background:#0B0B0D!important}
 @media (prefers-reduced-motion:reduce){#tab-bingo #card .cell .nw i{animation:none!important}}
 /* v81 card 2 per riga */
 #tab-bingo #card{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}#tab-bingo #card .cell{aspect-ratio:1/0.82!important;padding:14px!important}#tab-bingo #card .cell .t{font-size:15.5px!important}
+/* v104: la card cresce se il testo è lungo, l etichetta rarità resta sempre visibile */
+#tab-bingo #card .cell{aspect-ratio:auto!important;min-height:calc((100vw - 66px)/2*.82)!important}#tab-bingo #card .cell .n,#tab-bingo #card .cell .rk{flex-shrink:0!important}
 /* v82 neon: un giro solo quando scegli, poi bordo verde fisso */
 #tab-bingo #card .cell.wait .nw,#tab-bingo #card .cell.on .nw{animation:nwfade 1.3s ease-out forwards!important}
 #tab-bingo #card .cell .nw i{animation:giro1 1.3s cubic-bezier(.4,0,.2,1) forwards!important;background:conic-gradient(transparent 0deg,transparent 250deg,#1BA40C 320deg,#9DFF8F 355deg,transparent 360deg)!important}
