@@ -5,9 +5,9 @@
 import { DurableObject } from "cloudflare:workers";
 
 // admin principale: impronta SHA-256 della sua email (PRINCIPALE_SHA) o impostazione segreta ADMIN_EMAIL. L'email in chiaro non sta nel codice: il repository è pubblico.
-const N = 27, MAXP = 8, MAX_ADMIN = 20;
+const N = 26, MAXP = 8, MAX_ADMIN = 20;
 // punti di ogni momento (stesso ordine dell'app): Comune 1, Raro 2, Epico 6, Leggendario 15.
-const PUNTI = [1,2,15,1,6,2,6,2,1,2,1,15,6,1,2,6,1,1,1,2,2,1,2,2,6,15,15];
+const PUNTI = [1,2,15,1,6,2,6,2,1,2,1,15,6,1,2,6,1,1,2,2,1,2,2,6,15,15];
 // v83: niente coin, 8 momenti liberi a testa (punti 1/2/6/15)
 const SESS_GIORNI = 60;
 const PRINCIPALE_SHA = "e9b1f2d01e64657713d512ad7f3a756aa61b951dee4b92ed033cd9ee3e76b8f8"; // impronta dell'email dell'admin principale
@@ -93,6 +93,21 @@ export class Serata extends DurableObject {
       this.goty = tutto.get("goty") || { mostrati: {}, attuale: -1, ufficiali: {} };
       // v89: prima della v88 "mostrati" voleva dire "mostrato in TV"; ora vuol dire "votazioni chiuse". Le prove vecchie con la TV non devono chiudere i voti.
       if (!this.goty.v88) { this.goty = { mostrati: {}, attuale: -1, ufficiali: {}, v88: true }; this.ctx.storage.put("goty", this.goty); }
+      // v101: la cartella passa da 27 a 26 card (tolta la 18 "DLC o espansione"). Conversione una volta sola dei dati salvati:
+      // si toglie la casella 18 da pronostici e cartella e gli indici dopo la 18 scalano di uno, così nessuno perde i suoi pronostici.
+      if (!tutto.get("v101")) {
+        const sc = v => v > 18 ? v - 1 : v, put = { v101: true };
+        for (const [k, g] of tutto) if (k.startsWith("g:") && g) {
+          if (Array.isArray(g.segni) && g.segni.length === 27) g.segni = g.segni.filter((_, i) => i !== 18);
+          if (Array.isArray(g.cartella) && g.cartella.length === 27) g.cartella = g.cartella.filter(v => v !== 18).map(sc);
+          put[k] = g;
+        }
+        const m = {};
+        for (const [id, at] of Object.entries(this.momenti)) if (+id !== 18) m[sc(+id)] = at;
+        this.momenti = m; put.momenti = m;
+        const ks = Object.keys(put); // al massimo 128 chiavi per scrittura
+        for (let i = 0; i < ks.length; i += 100) await ctx.storage.put(Object.fromEntries(ks.slice(i, i + 100).map(k => [k, put[k]])));
+      }
       for (const [k, v] of tutto) {
         if (k.startsWith("g:")) this.giocatori.set(k.slice(2), v);
         else if (k.startsWith("x:")) this.esclusi.set(k.slice(2), v);
