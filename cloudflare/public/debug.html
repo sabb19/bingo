@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Ikb4D82T6rH4WH91+zbKyti07926n3mFhCddckwy6tM=' 'sha256-2wdCtTQ2KWbwoBZpZCAbz1embJyZvB9kZb58jLIyYIw=' 'sha256-Tw+iKD0hmSw66Hrf49YRWRzEPMze1ocCbbxwj84Y4xY='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' wss://*.workers.dev; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Ikb4D82T6rH4WH91+zbKyti07926n3mFhCddckwy6tM=' 'sha256-2wdCtTQ2KWbwoBZpZCAbz1embJyZvB9kZb58jLIyYIw=' 'sha256-Xqd32xY30zuCI9DsnBYdFl5o1mJkOmonVMyQ1b92fIE='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' wss://*.workers.dev; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Santa Officina × Game Awards (debug)</title>
@@ -1555,7 +1555,7 @@ document.querySelectorAll(".op-st").forEach(setup);theme();
   <div class="adm">
     <header class="adm-head">
       <div class="pgh"><p class="ey">Admin · solo per chi gestisce</p><h2 class="pg-t">Pannello <span class="hl">admin</span>.</h2></div>
-      <div class="stats"><span><b id="ad-p">0</b>giocatori</span><span class="lv"><b id="ad-m">0/27</b>confermati</span><span><b id="ad-l">0</b>pronostici</span></div>
+      <div class="stats"><span><b id="ad-p">0</b>giocatori</span><span class="lv"><b id="ad-m">0/26</b>confermati</span><span><b id="ad-l">0</b>pronostici</span></div>
     </header>
     <nav class="adm-tabs" id="ad-tabs" aria-label="Sezioni admin"><button type="button" data-at="serata">Serata</button><button type="button" data-at="momenti">Momenti</button><button type="button" data-at="rank">Classifica</button><button type="button" data-at="set">Impostazioni</button></nav>
     <p class="adm-no" id="ad-no" hidden>Questa pagina è solo per chi organizza la serata.</p>
@@ -1617,37 +1617,36 @@ document.querySelectorAll(".op-st").forEach(setup);theme();
 <script src="vendor/qrcode-1.0.0.min.js"></script>
 <script>
 (function(){
-// 27 momenti uguali per tutti. Punti per rarità: Comune 1, Raro 2, Epico 5, Leggendario 10. Si scelgono 8 pronostici: 3 Comuni, 3 Rari, 1 Epico, 1 Leggendario.
+// 26 momenti uguali per tutti. Punti per rarità: Comune 1, Raro 2, Epico 5, Leggendario 10. Si scelgono 8 pronostici: 3 Comuni, 3 Rari, 1 Epico, 1 Leggendario.
 const MOMENTI=[
  "Geoff dice «World Premiere»",
- "Kojima compare, sul palco o in video",
+ "Trailer di Persona 6",
  "Annunciano Half-Life 3",
  "Un gioco esce stasera, a sorpresa",
- "Il flautista sul palco",
+ "SOUL è un videogioco",
  "Miss Piggy sul palco",
- "Sandfall mostra il suo nuovo gioco",
- "Si vede un trailer di The Witcher 4",
+ "Trailer di Kingdom Hearts 4",
+ "Esce una demo giocabile stasera",
  "Annunciano un nuovo gioco live service",
- "FromSoftware annuncia un gioco nuovo",
+ "Trailer del nuovo gioco FromSoftware",
  "Annunciano un remake o un remaster",
  "Annunciano Bloodborne Remastered",
- "Si vede un nuovo trailer di The Elder Scrolls 6: Sentinel",
+ "Control Resonant vince almeno 3 premi",
  "GTA 6 vince il Game of the Year",
- "Torna una saga ferma da più di 10 anni",
+ "Un indie vince più di un premio",
  "Ocarina of Time vince il Game of the Year",
  "Un trailer finisce con «2027»",
  "Un attore di Hollywood sul palco",
- "Annunciano un DLC o un'espansione",
  "GTA 6 vince almeno 3 premi",
  "Il trailer di un film o una serie tratta da un videogioco",
- "Si vede il trailer di un gioco Capcom",
+ "Annunciano un nuovo gacha",
  "Ocarina of Time vince Miglior colonna sonora",
  "007 First Light vince almeno un premio",
  "Phantom Blade Zero vince almeno 2 premi",
  "Ocarina of Time vince più premi di GTA 6",
- "Resident Evil Requiem vince il Game of the Year"
+ "Trailer di The Elder Scrolls VI"
 ];
-const PUNTI=[1,2,15,1,6,2,6,2,1,2,1,15,6,1,2,6,1,1,1,2,2,1,2,2,6,15,15];
+const PUNTI=[1,2,15,1,6,2,6,2,1,2,1,15,6,1,2,6,1,1,2,2,1,2,2,6,15,15];
 // v80 budget: ognuno ha 24 coin, ogni momento costa quanto vale (stesso limite nel server), max 8 momenti
 const BUDGET=24;
 const RARITA={1:"Comune",2:"Raro",6:"Epico",15:"Leggendario"};
@@ -1754,7 +1753,7 @@ if(DEBUG){(function(){
       if(!db.admin)db.admin=[{email:"debug",principale:true}];
       if(n==="admin_lista")return {data:db.admin.slice(),error:null};
       if(n==="aggiungi_admin"){const e=String(arg.nuova).trim().toLowerCase();if(!db.admin.some(a=>a.email===e))db.admin.push({email:e,principale:false});save();return {error:null}}
-      if(n==="togli_admin"){db.admin=db.admin.filter(a=>a.principale||a.email!==arg.vecchia);save();return {error:null}}if(n==="cancella_account"){const id=(window.__giocatore&&window.__giocatore.id)||U.id;db.giocatori=db.giocatori.filter(g=>g.id!==id);db.esclusi=(db.esclusi||[]).filter(x=>x.user_id!==id);save();emit("giocatori");return {error:null}}if(n==="svuota_tutto"){db.giocatori=[];db.momenti=[];db.esclusi=[];db.serata=[{id:1,scelte_aperte:true,finita:false}];save();emit("giocatori");emit("momenti");emit("serata");return {error:null}}if(n==="azzera_serata"){db.momenti=[];db.giocatori.forEach(g=>{g.segni=Array(27).fill(false)});db.serata=[{id:1,scelte_aperte:true,finita:false}];save();emit("momenti");emit("giocatori");emit("serata");return {error:null}}return {data:null}},
+      if(n==="togli_admin"){db.admin=db.admin.filter(a=>a.principale||a.email!==arg.vecchia);save();return {error:null}}if(n==="cancella_account"){const id=(window.__giocatore&&window.__giocatore.id)||U.id;db.giocatori=db.giocatori.filter(g=>g.id!==id);db.esclusi=(db.esclusi||[]).filter(x=>x.user_id!==id);save();emit("giocatori");return {error:null}}if(n==="svuota_tutto"){db.giocatori=[];db.momenti=[];db.esclusi=[];db.serata=[{id:1,scelte_aperte:true,finita:false}];save();emit("giocatori");emit("momenti");emit("serata");return {error:null}}if(n==="azzera_serata"){db.momenti=[];db.giocatori.forEach(g=>{g.segni=Array(26).fill(false)});db.serata=[{id:1,scelte_aperte:true,finita:false}];save();emit("momenti");emit("giocatori");emit("serata");return {error:null}}return {data:null}},
     from:q,removeChannel(){},
     channel(){const c={on(_e,o,fn){subs.push({t:o.table,fn});return c},subscribe(cb){setTimeout(()=>cb("SUBSCRIBED"),50);return c}};return c}
   };
@@ -1764,13 +1763,13 @@ if(DEBUG){(function(){
 
 const SB_URL=""; // v33: il server è Cloudflare, stesso indirizzo del sito (vedi cloud.js)
 const SB_KEY="";
-const SIZE=4,N=27;
+const SIZE=4,N=26;
 const $=id=>document.getElementById(id);
 const isRegia=()=>false; // v89: lo schermo TV non si usa più (#classifica apre l'app normale)
 const isAdmin=()=>location.hash==="#admin";
-const CARTELLA=[0,1,6,3,24,5,2,10,7,21,4,13,25,9,16,22,14,12,17,19,26,11,18,23,20,15,8]; // ordine delle card, uguale per tutti (rarità mischiate)
+const CARTELLA=[0,1,6,3,23,5,2,10,7,20,4,13,24,9,16,21,14,12,17,18,25,11,22,19,15,8]; // ordine delle card, uguale per tutti (rarità mischiate)
 const MAXP=8; // pronostici massimi a testa
-const APP_V=100; // versione dell'app: se version.json ne ha una più nuova, l'app si aggiorna da sola
+const APP_V=101; // versione dell'app: se version.json ne ha una più nuova, l'app si aggiorna da sola
 let sb=null,user=null,me=null,live=new Set(),regia=false,players=[];
 
 function toast(t){const e=$("toast");e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,3200)}
@@ -1820,7 +1819,7 @@ $("google").addEventListener("click",async()=>{
 });
 
 // ---------- v38: privacy, termini, dove vanno i dati, cancella account ----------
-const LEGALE=Object.assign({menu:["Privacy.",'<p class="lg-lead">Tutto su dati, privacy e regole della serata.</p><div class="acc-list lg-menu"><button type="button" data-lg="dati">Dove vanno i tuoi dati</button><button type="button" data-lg="privacy">Informativa privacy</button><button type="button" data-lg="termini">Termini della serata</button></div>']},{"privacy": ["Informativa privacy.", "\n<p class=\"lg-lead\">Come usiamo i tuoi dati nell'app \"Il Bingo dei Game Awards\" di Santa Officina, per la serata del 10 dicembre 2026.<\/p>\n<h3>Chi li tratta<\/h3>\n<p>Santa Officina, che organizza la serata, è titolare del trattamento. Per qualsiasi domanda sui tuoi dati scrivi a <a href=\"mailto:ruinastudio@gmail.com\">ruinastudio@gmail.com<\/a>.<\/p>\n<h3>Quali dati<\/h3>\n<ul>\n<li><b>Dall'accesso con Google:<\/b> nome, email e il codice che identifica il tuo account Google. Non vediamo mai la tua password.<\/li>\n<li><b>Nel gioco:<\/b> il nome che scegli, il tuo mostriciattolo, i pronostici, i punti e il tuo voto per il GOTY della sala.<\/li>\n<li><b>Tecnici:<\/b> un cookie per restare collegato e l'indirizzo IP, che il server registra per pochi giorni per sicurezza.<\/li>\n<\/ul>\n<h3>A cosa servono<\/h3>\n<p>Solo a farti giocare: farti entrare, salvare la tua cartella, calcolare la classifica e riconoscere chi organizza. La base è il servizio che chiedi usando l'app (art. 6.1.b GDPR) e, per i log di sicurezza, il nostro interesse a tenere l'app protetta (art. 6.1.f).<\/p>\n<h3>Chi li vede<\/h3>\n<p>Gli admin vedono il nome che scegli, il mostriciattolo, i punti e i momenti indovinati. Gli altri partecipanti vedono solo il risultato complessivo del GOTY della sala, mai il tuo voto. La tua email non è mostrata a nessuno: serve solo per l'accesso e per riconoscere gli admin.<\/p>\n<h3>Dove sono<\/h3>\n<p>App e dati sono su Cloudflare, con i dati salvati nell'Unione Europea. Google gestisce solo l'accesso, secondo la sua informativa privacy. Non usiamo pubblicità né statistiche, non tracciamo nessuno e non vendiamo o cediamo i dati. Caratteri e librerie arrivano dal nostro server, non da siti esterni.<\/p>\n<h3>Per quanto<\/h3>\n<p>Fino a 30 giorni dopo la serata, cioè entro il 9 gennaio 2027. Poi cancelliamo tutto. L'accesso resta valido al massimo 60 giorni. Puoi cancellare il tuo account prima, quando vuoi, da Account.<\/p>\n<h3>I tuoi diritti<\/h3>\n<p>Puoi chiedere di vedere, correggere, cancellare o portare via i tuoi dati, o di limitarne l'uso o opporti. Il mostriciattolo lo cambi da \"Modifica personaggio\". Per cambiare il nome chiedi a chi organizza. Per cancellare tutto c'è \"Cancella account\". Per il resto scrivi a <a href=\"mailto:ruinastudio@gmail.com\">ruinastudio@gmail.com<\/a>. Puoi anche fare reclamo al Garante per la protezione dei dati personali (garanteprivacy.it).<\/p>\n<h3>Età<\/h3>\n<p>Per giocare devi avere almeno 14 anni.<\/p>\n<h3>Cookie<\/h3>\n<p>Usiamo solo un cookie tecnico per tenerti collegato, e la memoria del telefono per piccole preferenze, per esempio se hai già visto \"Come si gioca\". Niente cookie di profilazione o di terze parti.<\/p>\n<p class=\"lg-agg\">Ultimo aggiornamento: 9 dicembre 2026.<\/p>\n"], "termini": ["Termini della serata.", "\n<p class=\"lg-lead\">Le regole per usare l'app \"Il Bingo dei Game Awards\" di Santa Officina.<\/p>\n<h3>Che cos'è<\/h3>\n<p>Un gioco gratuito tra amici per seguire insieme The Game Awards 2026, giovedì 10 dicembre. Non si paga niente e non si vince denaro: non è una scommessa né un concorso a premi.<\/p>\n<h3>Non è ufficiale<\/h3>\n<p>L'app non è collegata né approvata da The Game Awards o dalle aziende e dai giochi nominati. I loro nomi e marchi appartengono ai rispettivi proprietari e sono usati solo per indicare i momenti dello show.<\/p>\n<h3>Come si gioca<\/h3>\n<ul>\n<li>Scegli fino a 8 momenti tra i 27 della cartella: più è difficile, più vale (+1, +2, +6 o +15).<\/li>\n<li>Le scelte si chiudono prima dell'inizio dello show.<\/li>\n<li>I momenti successi li conferma chi organizza. La sua decisione vale per la classifica.<\/li>\n<li>A pari punti passa avanti chi ha indovinato il momento più raro, poi chi ha chiuso i pronostici per primo.<\/li>\n<\/ul>\n<h3>Account<\/h3>\n<p>Un account a persona, con Google. Usa un nome rispettoso: chi organizza può cambiarlo o toglierti dalla serata se serve.<\/p>\n<h3>Funzionamento<\/h3>\n<p>L'app è offerta così com'è, per una serata tra amici. Facciamo del nostro meglio, ma può avere errori o fermarsi. Non rispondiamo di eventuali danni causati dall'uso dell'app, salvo quanto la legge non permette di escludere.<\/p>\n<h3>Cambi<\/h3>\n<p>Possiamo aggiornare queste regole. La versione nuova sarà sempre qui.<\/p>\n<h3>Contatti<\/h3>\n<p>Per domande scrivi a <a href=\"mailto:ruinastudio@gmail.com\">ruinastudio@gmail.com<\/a>.<\/p>\n<p class=\"lg-agg\">Ultimo aggiornamento: 9 dicembre 2026.<\/p>\n"], "dati": ["Dove vanno i tuoi dati.", "\n<p class=\"lg-lead\">In breve: tre posti, e nient'altro.<\/p>\n<div class=\"lg-cards\">\n<div class=\"lg-card\"><b>01<\/b><strong>Il tuo telefono<\/strong><span>Piccole preferenze, per esempio se hai già visto \"Come si gioca\". Restano solo sul telefono.<\/span><\/div>\n<div class=\"lg-card\"><b>02<\/b><strong>Cloudflare · Unione Europea<\/strong><span>Il tuo account e il gioco: nome, mostriciattolo, pronostici e punti, più l'email per l'accesso. Lì gira l'app.<\/span><\/div>\n<div class=\"lg-card\"><b>03<\/b><strong>Google<\/strong><span>Solo l'accesso. Google sa che sei entrato in questa app, noi non vediamo la tua password.<\/span><\/div>\n<\/div>\n<h3>Dove non vanno<\/h3>\n<p>Niente pubblicità, niente statistiche, nessun tracciamento. Nessuno vende o riceve i tuoi dati.<\/p>\n<h3>Fino a quando<\/h3>\n<p>Fino al 9 gennaio 2027, poi cancelliamo tutto. Puoi cancellare il tuo account prima, quando vuoi.<\/p>\n"], "cancella": ["Cancella account.", "\n<p class=\"lg-lead\">Cancelliamo subito, e per sempre, tutto quello che riguarda il tuo account.<\/p>\n<ul>\n<li>Il tuo nome e il tuo mostriciattolo.<\/li>\n<li>I tuoi pronostici e i tuoi punti: sparisci dalla classifica.<\/li>\n<li>Il tuo accesso, su tutti i telefoni.<\/li>\n<\/ul>\n<p>Non si può annullare. Se rientri con Google ricominci da zero, con una cartella nuova.<\/p>\n"]});
+const LEGALE=Object.assign({menu:["Privacy.",'<p class="lg-lead">Tutto su dati, privacy e regole della serata.</p><div class="acc-list lg-menu"><button type="button" data-lg="dati">Dove vanno i tuoi dati</button><button type="button" data-lg="privacy">Informativa privacy</button><button type="button" data-lg="termini">Termini della serata</button></div>']},{"privacy": ["Informativa privacy.", "\n<p class=\"lg-lead\">Come usiamo i tuoi dati nell'app \"Il Bingo dei Game Awards\" di Santa Officina, per la serata del 10 dicembre 2026.<\/p>\n<h3>Chi li tratta<\/h3>\n<p>Santa Officina, che organizza la serata, è titolare del trattamento. Per qualsiasi domanda sui tuoi dati scrivi a <a href=\"mailto:ruinastudio@gmail.com\">ruinastudio@gmail.com<\/a>.<\/p>\n<h3>Quali dati<\/h3>\n<ul>\n<li><b>Dall'accesso con Google:<\/b> nome, email e il codice che identifica il tuo account Google. Non vediamo mai la tua password.<\/li>\n<li><b>Nel gioco:<\/b> il nome che scegli, il tuo mostriciattolo, i pronostici, i punti e il tuo voto per il GOTY della sala.<\/li>\n<li><b>Tecnici:<\/b> un cookie per restare collegato e l'indirizzo IP, che il server registra per pochi giorni per sicurezza.<\/li>\n<\/ul>\n<h3>A cosa servono<\/h3>\n<p>Solo a farti giocare: farti entrare, salvare la tua cartella, calcolare la classifica e riconoscere chi organizza. La base è il servizio che chiedi usando l'app (art. 6.1.b GDPR) e, per i log di sicurezza, il nostro interesse a tenere l'app protetta (art. 6.1.f).<\/p>\n<h3>Chi li vede<\/h3>\n<p>Gli admin vedono il nome che scegli, il mostriciattolo, i punti e i momenti indovinati. Gli altri partecipanti vedono solo il risultato complessivo del GOTY della sala, mai il tuo voto. La tua email non è mostrata a nessuno: serve solo per l'accesso e per riconoscere gli admin.<\/p>\n<h3>Dove sono<\/h3>\n<p>App e dati sono su Cloudflare, con i dati salvati nell'Unione Europea. Google gestisce solo l'accesso, secondo la sua informativa privacy. Non usiamo pubblicità né statistiche, non tracciamo nessuno e non vendiamo o cediamo i dati. Caratteri e librerie arrivano dal nostro server, non da siti esterni.<\/p>\n<h3>Per quanto<\/h3>\n<p>Fino a 30 giorni dopo la serata, cioè entro il 9 gennaio 2027. Poi cancelliamo tutto. L'accesso resta valido al massimo 60 giorni. Puoi cancellare il tuo account prima, quando vuoi, da Account.<\/p>\n<h3>I tuoi diritti<\/h3>\n<p>Puoi chiedere di vedere, correggere, cancellare o portare via i tuoi dati, o di limitarne l'uso o opporti. Il mostriciattolo lo cambi da \"Modifica personaggio\". Per cambiare il nome chiedi a chi organizza. Per cancellare tutto c'è \"Cancella account\". Per il resto scrivi a <a href=\"mailto:ruinastudio@gmail.com\">ruinastudio@gmail.com<\/a>. Puoi anche fare reclamo al Garante per la protezione dei dati personali (garanteprivacy.it).<\/p>\n<h3>Età<\/h3>\n<p>Per giocare devi avere almeno 14 anni.<\/p>\n<h3>Cookie<\/h3>\n<p>Usiamo solo un cookie tecnico per tenerti collegato, e la memoria del telefono per piccole preferenze, per esempio se hai già visto \"Come si gioca\". Niente cookie di profilazione o di terze parti.<\/p>\n<p class=\"lg-agg\">Ultimo aggiornamento: 9 dicembre 2026.<\/p>\n"], "termini": ["Termini della serata.", "\n<p class=\"lg-lead\">Le regole per usare l'app \"Il Bingo dei Game Awards\" di Santa Officina.<\/p>\n<h3>Che cos'è<\/h3>\n<p>Un gioco gratuito tra amici per seguire insieme The Game Awards 2026, giovedì 10 dicembre. Non si paga niente e non si vince denaro: non è una scommessa né un concorso a premi.<\/p>\n<h3>Non è ufficiale<\/h3>\n<p>L'app non è collegata né approvata da The Game Awards o dalle aziende e dai giochi nominati. I loro nomi e marchi appartengono ai rispettivi proprietari e sono usati solo per indicare i momenti dello show.<\/p>\n<h3>Come si gioca<\/h3>\n<ul>\n<li>Scegli fino a 8 momenti tra i 26 della cartella: più è difficile, più vale (+1, +2, +6 o +15).<\/li>\n<li>Le scelte si chiudono prima dell'inizio dello show.<\/li>\n<li>I momenti successi li conferma chi organizza. La sua decisione vale per la classifica.<\/li>\n<li>A pari punti passa avanti chi ha indovinato il momento più raro, poi chi ha chiuso i pronostici per primo.<\/li>\n<\/ul>\n<h3>Account<\/h3>\n<p>Un account a persona, con Google. Usa un nome rispettoso: chi organizza può cambiarlo o toglierti dalla serata se serve.<\/p>\n<h3>Funzionamento<\/h3>\n<p>L'app è offerta così com'è, per una serata tra amici. Facciamo del nostro meglio, ma può avere errori o fermarsi. Non rispondiamo di eventuali danni causati dall'uso dell'app, salvo quanto la legge non permette di escludere.<\/p>\n<h3>Cambi<\/h3>\n<p>Possiamo aggiornare queste regole. La versione nuova sarà sempre qui.<\/p>\n<h3>Contatti<\/h3>\n<p>Per domande scrivi a <a href=\"mailto:ruinastudio@gmail.com\">ruinastudio@gmail.com<\/a>.<\/p>\n<p class=\"lg-agg\">Ultimo aggiornamento: 9 dicembre 2026.<\/p>\n"], "dati": ["Dove vanno i tuoi dati.", "\n<p class=\"lg-lead\">In breve: tre posti, e nient'altro.<\/p>\n<div class=\"lg-cards\">\n<div class=\"lg-card\"><b>01<\/b><strong>Il tuo telefono<\/strong><span>Piccole preferenze, per esempio se hai già visto \"Come si gioca\". Restano solo sul telefono.<\/span><\/div>\n<div class=\"lg-card\"><b>02<\/b><strong>Cloudflare · Unione Europea<\/strong><span>Il tuo account e il gioco: nome, mostriciattolo, pronostici e punti, più l'email per l'accesso. Lì gira l'app.<\/span><\/div>\n<div class=\"lg-card\"><b>03<\/b><strong>Google<\/strong><span>Solo l'accesso. Google sa che sei entrato in questa app, noi non vediamo la tua password.<\/span><\/div>\n<\/div>\n<h3>Dove non vanno<\/h3>\n<p>Niente pubblicità, niente statistiche, nessun tracciamento. Nessuno vende o riceve i tuoi dati.<\/p>\n<h3>Fino a quando<\/h3>\n<p>Fino al 9 gennaio 2027, poi cancelliamo tutto. Puoi cancellare il tuo account prima, quando vuoi.<\/p>\n"], "cancella": ["Cancella account.", "\n<p class=\"lg-lead\">Cancelliamo subito, e per sempre, tutto quello che riguarda il tuo account.<\/p>\n<ul>\n<li>Il tuo nome e il tuo mostriciattolo.<\/li>\n<li>I tuoi pronostici e i tuoi punti: sparisci dalla classifica.<\/li>\n<li>Il tuo accesso, su tutti i telefoni.<\/li>\n<\/ul>\n<p>Non si può annullare. Se rientri con Google ricominci da zero, con una cartella nuova.<\/p>\n"]});
 let lgCur="";
 function apriLegale(k){const p=LEGALE[k];lgCur=k;$("lg-back").innerHTML=(["dati","privacy","termini"].includes(k)?"&larr; Privacy":"&larr; Account");if(!p)return;$("lg-ttl").textContent=p[0];$("lg-body").innerHTML=p[1];
   $("lg-del").hidden=k!=="cancella";$("lg-del-conf").hidden=true;$("lg-del-err").hidden=true;$("lg-del-go").hidden=false;$("legal").hidden=false;$("legal").scrollTop=0}
@@ -2448,10 +2447,10 @@ if(DEBUG){
 // ---------- installazione ----------
 const standalone=()=>matchMedia("(display-mode: standalone)").matches||matchMedia("(display-mode: fullscreen)").matches||navigator.standalone===true;
 const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
-let skipInst=false;try{skipInst=sessionStorage.getItem("sq-skip-inst")==="1"}catch(e){}
+let skipInst=false;try{sessionStorage.removeItem("sq-skip-inst")}catch(e){}
 let promptEv=null;
 function needInstall(){return !standalone()&&!skipInst&&!isRegia()&&!isAdmin()}
-function showInstall(guide){$("install").hidden=false;$("inst-skip").hidden=false;$("inst-skip").textContent=guide?"Torna all'app":"Continua nel browser"}
+function showInstall(guide){$("install").hidden=false;$("inst-skip").hidden=!guide;$("inst-skip").textContent="Torna all'app"} // v101: niente "Continua nel browser", si gioca solo dall'app
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();promptEv=e});
 function layoutInst(ios){$("sh-ios").hidden=!ios;$("sh-and").hidden=true;$("inst-go").hidden=ios}
 layoutInst(isIOS);
