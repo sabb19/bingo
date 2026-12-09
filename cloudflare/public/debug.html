@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Ikb4D82T6rH4WH91+zbKyti07926n3mFhCddckwy6tM=' 'sha256-2wdCtTQ2KWbwoBZpZCAbz1embJyZvB9kZb58jLIyYIw=' 'sha256-kSDpStg6vlo4NgkNQaeKpKPD00jZs8WyUL3tOIK/L7k='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' wss://*.workers.dev; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Ikb4D82T6rH4WH91+zbKyti07926n3mFhCddckwy6tM=' 'sha256-2wdCtTQ2KWbwoBZpZCAbz1embJyZvB9kZb58jLIyYIw=' 'sha256-zfLHARfxatCzJJ++Tn/Es26hRHG8hohKrhgxFLtJXR8='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' wss://*.workers.dev; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Santa Officina × Game Awards (debug)</title>
@@ -2260,7 +2260,7 @@ function renderGoty(){
   const t=el("div","rf-tx");
   t.append(el("p","rf-ey",pari.length>1?"I GOTY della sala sono":"Il GOTY della sala è"),el("div","rf-pc",top.pc+"%"),el("div","rf-nm",pari.map(x=>x.n).join(" e ")),
     el("div","rf-v",(pari.length>1?"Pareggio · "+top.v+(top.v===1?" voto":" voti")+" ciascuno":top.v+(top.v===1?" voto":" voti"))+" su "+tot));
-  if(pari.some(x=>x.c===mv[p]))t.append(el("div","rf-me","Il tuo voto"));
+  if(pari.some(x=>x.c===mv[p]))t.append(el("div","rf-me","✓ Hai votato anche tu questo gioco")); // v104: prima diceva solo "Il tuo voto" e sembrava vuoto
   inn.append(t);
   const row=el("div","rf-row");
   pc.slice(pari.length).forEach((x,k)=>{const c=el("div","rf-c"+(mv[p]===x.c?" me":""));c.style.setProperty("--d",(2.1+k*.1)+"s");
