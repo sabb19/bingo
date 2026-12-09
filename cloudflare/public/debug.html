@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Ikb4D82T6rH4WH91+zbKyti07926n3mFhCddckwy6tM=' 'sha256-2wdCtTQ2KWbwoBZpZCAbz1embJyZvB9kZb58jLIyYIw=' 'sha256-txR26E3NpckUglKZciEAhgr82dHmRdTo3w/IMaQTWsk='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' wss://*.workers.dev; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Ikb4D82T6rH4WH91+zbKyti07926n3mFhCddckwy6tM=' 'sha256-2wdCtTQ2KWbwoBZpZCAbz1embJyZvB9kZb58jLIyYIw=' 'sha256-kSDpStg6vlo4NgkNQaeKpKPD00jZs8WyUL3tOIK/L7k='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' wss://*.workers.dev; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Santa Officina × Game Awards (debug)</title>
@@ -1662,8 +1662,8 @@ const BUDGET=24;
 const RARITA={1:"Comune",2:"Raro",6:"Epico",15:"Leggendario"};
 const RARITA_PL={1:"Comuni",2:"Rari",6:"Epici",15:"Leggendari"};
 // v79 I GOTY della sala: 8 premi dei TGA 2026 (fonte: candidature annunciate il 17/11/2026), stesso ordine del server
-const GOTY=[["Game of the Year", ["007 First Light", "CONTROL Resonant", "Grand Theft Auto VI", "The Legend of Zelda: Ocarina of Time", "Phantom Blade Zero", "Resident Evil Requiem"]]]; // solo il Game of the Year
-const GIMG={"007 First Light": "007", "CONTROL Resonant": "control", "Grand Theft Auto VI": "gta", "The Legend of Zelda: Ocarina of Time": "zelda", "Phantom Blade Zero": "phantom", "Resident Evil Requiem": "re"}; // foto in public/goty/
+const GOTY=[["Game of the Year", ["007 First Light", "CONTROL Resonant", "Grand Theft Auto VI", "The Legend of Zelda: Ocarina of Time", "Phantom Blade Zero", "Resident Evil Requiem"]]].map(([t,c])=>[t,c.map(n=>n.replace(/ (\S{1,4})$/,"\u00a0$1"))]); // solo il Game of the Year. v104: l'ultima parola corta non resta sola a capo (Auto VI, of Time)
+const GIMG={"007 First Light": "007", "CONTROL Resonant": "control", "Grand Theft Auto VI": "gta", "The Legend of Zelda: Ocarina of Time": "zelda", "Phantom Blade Zero": "phantom", "Resident Evil Requiem": "re"};for(const k of Object.keys(GIMG))GIMG[k.replace(/ (\S{1,4})$/,"\u00a0$1")]=GIMG[k]; // v104: stessi nomi con lo spazio fisso // foto in public/goty/
 const TIER={1:1,2:2,6:3,15:5}; // codice per lo stile delle card (stelline)
 const spesi=sg=>(sg||[]).reduce((a,v,i)=>a+(v?PUNTI[i]:0),0);
 const pieno=(sg,i)=>(sg||[]).filter(Boolean).length>=MAXP;
@@ -1779,7 +1779,7 @@ const isRegia=()=>false; // v89: lo schermo TV non si usa più (#classifica apre
 const isAdmin=()=>location.hash==="#admin";
 const CARTELLA=[0,1,6,3,23,5,2,10,7,20,4,13,24,9,16,21,14,12,17,18,25,11,22,19,15,8]; // ordine delle card, uguale per tutti (rarità mischiate)
 const MAXP=8; // pronostici massimi a testa
-const APP_V=103; // versione dell'app: se version.json ne ha una più nuova, l'app si aggiorna da sola
+const APP_V=104; // versione dell'app: se version.json ne ha una più nuova, l'app si aggiorna da sola
 let sb=null,user=null,me=null,live=new Set(),regia=false,players=[];
 
 function toast(t){const e=$("toast");e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,3200)}
