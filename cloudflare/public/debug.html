@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Ikb4D82T6rH4WH91+zbKyti07926n3mFhCddckwy6tM=' 'sha256-2wdCtTQ2KWbwoBZpZCAbz1embJyZvB9kZb58jLIyYIw=' 'sha256-wfSTnjDxWD5QccDY9tiY3nT6OdzIi6kU5+9L70+HRIM='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' wss://*.workers.dev; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Ikb4D82T6rH4WH91+zbKyti07926n3mFhCddckwy6tM=' 'sha256-2wdCtTQ2KWbwoBZpZCAbz1embJyZvB9kZb58jLIyYIw=' 'sha256-xHKnnxxpgH6Wq29wsfejK4WuAOfiumG0/841HUbZYko='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' wss://*.workers.dev; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Santa Officina × Game Awards (debug)</title>
@@ -1407,6 +1407,8 @@ html body #tab-bingo #card .cell.off{opacity:.4!important}
 .pm-f{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px}.pm-f button{border:0;border-radius:99px;padding:7px 12px;background:#ffffff10;color:#F4F1EA;font:600 13px Geist,sans-serif;cursor:pointer}.pm-f button[aria-pressed="true"]{background:#F4F1EA;color:#0B0B0D}
 .pm-l{list-style:none;margin:0;padding:0}.pm-l li{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #ffffff10}.pm-l li svg{width:36px!important;height:36px!important;display:block}.pm-l .nm{font:600 15px/1.2 Geist,sans-serif;color:#F4F1EA;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pm-l .br{height:4px;border-radius:4px;background:#ffffff14;margin-top:6px;overflow:hidden}.pm-l .br i{display:block;height:100%;background:#FF6A33;border-radius:4px}.pm-l .br i.v{background:#1BA40C}.pm-l .n{font:600 13px/1.2 "Geist Mono",monospace;color:#B9B6AE;text-align:right}.pm-l .g{display:block;font:500 11px Geist,sans-serif;color:#9A978F;margin-top:3px}.pm-l .g.v{color:#1BA40C}
 .pm-0{margin:10px 0 0;color:#9A978F;font:500 13px Geist,sans-serif}
+/* v105: nome mancante */
+.nm-f.bad{border-bottom-color:#E5484D!important}.nm-f.bad>span:first-child>span:first-child{color:#E5484D}.err.nm-e{margin:8px 0 0!important;color:#E5484D;font-size:13.5px}
 </style>
 </head>
 <body>
@@ -1477,6 +1479,7 @@ document.querySelectorAll(".op-st").forEach(setup);theme();
       <div class="preview" id="preview"></div>
       <button class="dice" id="dice" type="button" aria-label="Player a caso"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 9h.01M15 9h.01M12 12h.01M9 15h.01M15 15h.01" stroke-width="2.6"/></svg></button></div>
     <label class="nm-f" id="nm-f"><span><span>Nome</span><span class="nm-lk">Bloccato</span></span><input id="nome" name="nome" autocomplete="nickname" maxlength="24" placeholder="Il tuo nome"></label>
+    <p class="err nm-e" id="nm-err" role="alert" hidden>Scrivi il tuo nome per entrare.</p>
     <div class="editor" id="editor"></div>
     <p class="nota" id="nm-nota">* Il nome si sceglie una volta sola. Il player puoi cambiarlo quando vuoi dall'Account.</p>
     <button class="cta" type="submit" id="reg-go"><span id="reg-go-t">Entra in partita</span><span class="arr" aria-hidden="true"><svg class="ar-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></svg></span></button>
@@ -1908,10 +1911,12 @@ function buildEditor(){
 $("dice").addEventListener("click",()=>{draft=avRandom();buildEditor();$("naming").scrollLeft=0;document.documentElement.scrollLeft=0});
 $("edit-av").addEventListener("click",()=>{if(me)openEditor(me.nome,me.avatar,true)});
 function regErr(t){const e=$("name-err");e.hidden=false;e.textContent=t;toast(t)}
+function nomeErr(on){$("nm-f").classList.toggle("bad",on);$("nm-err").hidden=!on;$("nome").setAttribute("aria-invalid",on?"true":"false");if(on){$("nm-f").scrollIntoView({block:"center",behavior:"smooth"});$("nome").focus({preventScroll:true})}}
+$("nome").addEventListener("input",()=>{if($("nome").value.trim())nomeErr(false)});
 let regBusy=false;
 $("f").addEventListener("submit",async e=>{
   e.preventDefault();if(regBusy)return;const n=$("nome").value.trim();
-  if(!n){regErr("Scrivi il tuo nome per entrare.");$("nome").focus();return}
+  if(!n){nomeErr(true);return} // v105: errore una volta sola sotto il campo, niente toast
   regBusy=true;$("reg-go").disabled=true;
   try{await salvaReg(n)}catch(x){regErr("Qualcosa non ha funzionato: "+((x&&x.message)||x)+". Riprova.")}
   finally{regBusy=false;$("reg-go").disabled=false}
